@@ -49,7 +49,7 @@ test("analytics shows measured values and the confusion matrix", async ({ page, 
   await expect(page.getByRole("row", { name: /^Billing & Payments/ }).getByRole("cell").first()).toHaveText(String(matrix.matrix[0][0])); await expect(page.getByText("Results do not demonstrate real-world accuracy")).toBeVisible();
 });
 test("command palette finds emails, and shortcuts stay out of inputs", async ({ page }) => {
-  await page.goto("/"); await page.keyboard.press("ControlOrMeta+k"); await page.getByPlaceholder(/Search emails by subject/).fill("Production server"); await page.getByRole("option", { name: /Production server/ }).first().click(); await expect(page).toHaveURL(/\/inbox\/\d+/);
+  await page.goto("/"); await expect(page.getByRole("navigation", { name: "Main" })).toBeVisible(); await page.keyboard.press("ControlOrMeta+k"); await page.getByPlaceholder(/Search emails by subject/).fill("Production server"); await page.getByRole("option", { name: /Production server/ }).first().click(); await expect(page).toHaveURL(/\/inbox\/\d+/);
   await page.goto("/inbox"); await page.getByRole("searchbox", { name: "Search emails" }).fill("jk"); await expect(page).toHaveURL(/q=jk/);
 });
 test("theme choice survives a reload, and no email data is stored", async ({ page }) => {

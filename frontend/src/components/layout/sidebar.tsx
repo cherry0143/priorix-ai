@@ -8,6 +8,7 @@ import { Button } from "../ui/core";
 import { Tooltip } from "../ui/overlays";
 import { Logo, LogoMark } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
+import { UserMenu } from "./user-menu";
 
 export interface NavItem { to: string; label: string; icon: LucideIcon; end?: boolean }
 export const NAVIGATION: { heading?: string; items: NavItem[] }[] = [
@@ -63,6 +64,7 @@ export function SidebarContent({ collapsed, onNavigate, mobile }: { collapsed: b
         ))}
       </nav>
       <div className={cn("shrink-0 space-y-1 border-t p-3", collapsed && "flex flex-col items-center")}>
+        <UserMenu collapsed={collapsed} />
         <BackendStatus collapsed={collapsed} />
         <div className={cn("flex items-center justify-between", collapsed && "flex-col gap-1")}>
           <ThemeToggle />

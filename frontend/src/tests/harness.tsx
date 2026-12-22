@@ -27,7 +27,7 @@ const defaults: Handler = ({ path, method }) => {
   if (path.endsWith("/similar")) return { body: { email_id: 1, minimum_cosine: 0.6, items: [] } };
   if (path.endsWith("/export.csv")) return { body: "id,received_at\n1,2026-12-14T04:30:00+00:00\n" };
   const table: Record<string, unknown> = { "/api/v1/emails": emails, "/api/v1/dashboard": dashboard, "/api/v1/categories": categories, "/api/v1/analytics": analytics, "/api/v1/analytics/confusion-matrix": confusion,
-    "/api/v1/analytics/misclassifications": misclassifications, "/api/v1/simulation/status": simulation, "/ready": ready, "/api/v1/workflow-rules": [], "/api/v1/workflows": workflows };
+    "/api/v1/analytics/misclassifications": misclassifications, "/api/v1/simulation/status": simulation, "/ready": ready, "/api/v1/auth/session": { user: { id: 1, email: "asha@example.com", is_admin: true }, signup_open: false }, "/api/v1/workflow-rules": [], "/api/v1/workflows": workflows };
   return path in table ? { body: table[path] } : undefined;
 };
 

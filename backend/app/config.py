@@ -53,6 +53,10 @@ class Settings(BaseSettings):
         "http://localhost:3000",
         "http://localhost:5173",
     ]
+    # The first account can always be created; this lets other people create their own.
+    allow_signup: bool = False
+    session_days: int = Field(14, ge=1, le=90)
+
     max_request_bytes: int = 12 * 1024 * 1024
     max_upload_bytes: int = 10 * 1024 * 1024
     max_upload_rows: int = 5000

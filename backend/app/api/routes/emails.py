@@ -29,9 +29,9 @@ EXPORT_COLUMNS = ("id", "sender", "subject", "received_at", "conversation_id", "
                   "is_duplicate", "human_corrected")
 
 
-def _run_job(container: Container, job_id: str, sources: list[EmailInput]) -> None:
+def _run_job(container: Container, owner_id: int, job_id: str, sources: list[EmailInput]) -> None:
     """Process a parsed upload and record progress on the job row."""
-    with container.session_factory() as session, container.session_factory() as progress:
+    with container.session_for(owner_id) as session, container.session_for(owner_id) as progress:
         job = progress.get(IngestionJob, job_id)
         rejected, base_errors = job.failed, list(job.errors)
 
@@ -67,10 +67,10 @@ def upload(container: ContainerDep, session: SessionDep, tasks: BackgroundTasks,
     session.add(job)
     session.commit()
     if background:
-        tasks.add_task(_run_job, container, job.id, sources)
+        tasks.add_task(_run_job, container, job.owner_id, job.id, sources)
         response.status_code = 202
     else:
-        _run_job(container, job.id, sources)
+        _run_job(container, job.owner_id, job.id, sources)
         session.refresh(job)
     return job
 
@@ -110,14 +110,14 @@ def analyze(request: AnalyzeRequest, container: ContainerDep, session: SessionDe
     return {"stored": False, "already_existed": False, **review}
 
 
-def filters(container: ContainerDep, search: Annotated[str | None, Query(max_length=200, description="Text in subject, body or sender")] = None,
+def filters(container: ContainerDep, session: SessionDep, search: Annotated[str | None, Query(max_length=200, description="Text in subject, body or sender")] = None,
             category: str | None = None, priority: PriorityLevel | None = None, department: str | None = None,
             needs_review: bool | None = None, conversation_id: int | None = None,
             received_from: UTCDatetime | None = None, received_to: UTCDatetime | None = None,
             unresolved: Annotated[bool | None, Query(description="Whether the case is still open at the current (or simulated) time")] = None,
             deadline_status: Annotated[DeadlineStatus | None, Query(description="Open cases whose deadline has passed, or falls within 48 hours")] = None) -> EmailFilter:
     return EmailFilter(search, category, priority, department, needs_review, conversation_id, received_from, received_to, unresolved, deadline_status,
-                       container.clock.now())
+                       container.simulation.now(session))
 
 
 def _list_items(session: Session, rows: list[Email], corrected: set[int], now: datetime) -> list[dict]:
@@ -144,7 +144,7 @@ FilterDep = Annotated[EmailFilter, Depends(filters)]
 def list_emails(session: SessionDep, container: ContainerDep, criteria: FilterDep, sort: Literal["received_at", "priority", "sender", "id"] = "received_at",
                 order: Literal["asc", "desc"] = "desc", page: Annotated[int, Query(ge=1)] = 1, page_size: Annotated[int, Query(ge=1, le=100)] = 20):
     rows, total, corrected = email_repository.list_emails(session, criteria, sort, order == "desc", page, page_size)
-    return paginate(_list_items(session, rows, corrected, container.clock.now()), total, page, page_size)
+    return paginate(_list_items(session, rows, corrected, container.simulation.now(session)), total, page, page_size)
 
 
 @router.get("/export.csv", summary="Export filtered emails without their bodies", response_class=Response)
@@ -172,7 +172,7 @@ def similar(email: EmailDep, container: ContainerDep, session: SessionDep, limit
     if vectors is None:
         raise UnavailableError("Embedding model is unavailable, so similarity search cannot run", {"component": "embedding_model"})
     session.commit()
-    hits = container.pipeline.index.search(vectors[0], email.received_at, email.id, threshold, limit)
+    hits = container.pipeline.index.search(email.owner_id, vectors[0], email.received_at, email.id, threshold, limit)
     found = {e.id: e for e in session.scalars(select(Email).where(Email.id.in_([h.email_id for h in hits])))}
     return {"email_id": email.id, "minimum_cosine": threshold, "items": [{
         "email_id": h.email_id, "score": h.score, "subject": found[h.email_id].subject, "sender": found[h.email_id].sender,

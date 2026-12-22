@@ -45,7 +45,7 @@ Nothing here is simulated in the frontend.
 | Email volume over time | No endpoint. Built from the timestamps in the CSV export, which contains no email bodies |
 | Priority breakdown after a recalculation | Only the arrival breakdown is stored. The review says so when the current score differs |
 | History of simulated changes, and which tasks became overdue in a step | Not available. Totals before and after are shown; changes are shown from each response and kept in memory only |
-| Trend percentages, read state, assigned users, attachments, sign-in | Not available, so not shown |
+| Trend percentages, read state, assigned users, attachments | Not available, so not shown |
 
 ## Added to the backend for this frontend
 

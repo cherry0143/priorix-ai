@@ -71,3 +71,23 @@ class LocalOnly:
             return ipaddress.ip_address(value).is_loopback
         except ValueError:
             return False
+
+
+class SameSiteWrites:
+    """Refuse changes sent by another website using the visitor's sign-in cookie.
+
+    Browsers report where a request comes from in Sec-Fetch-Site, which survives proxies and tunnels.
+    Other local pages count as same-site, so those must also be on the CORS list. Tools that send no
+    such header are not browsers and carry no cookie of a visitor.
+    """
+
+    def __init__(self, app: ASGIApp, origins: list[str]):
+        self.app, self.origins = app, set(origins)
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] == "http" and scope["method"] not in ("GET", "HEAD", "OPTIONS"):
+            headers = dict(scope["headers"])
+            site, origin = headers.get(b"sec-fetch-site", b""), headers.get(b"origin", b"").decode("latin-1")
+            if site == b"cross-site" or (site == b"same-site" and origin not in self.origins):
+                return await _reject(send, 403, "cross_site", "This change was sent from another website")
+        await self.app(scope, receive, send)

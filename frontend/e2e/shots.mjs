@@ -1,4 +1,4 @@
-// Visual review helper: node e2e/shots.mjs <output dir> [name filter]. Needs the app on port 3000.
+// Visual review helper: node e2e/shots.mjs <output dir> [name filter]. Needs the app on port 3000 and the sign-in saved by `npm run e2e`.
 import { chromium } from "@playwright/test";
 import { mkdirSync } from "node:fs";
 
@@ -10,7 +10,7 @@ const sizes = { desktop: [1440, 900], laptop: [1366, 768], small: [1280, 720], t
 const jobs = [...pages.map(([n, u]) => [`${n}`, u, "desktop", "light"]), ...pages.map(([n, u]) => [`${n}-dark`, u, "desktop", "dark"]), ...pages.map(([n, u]) => [`${n}-mobile`, u, "mobile", "light"]), ...pages.map(([n, u]) => [`${n}-tablet`, u, "tablet", "light"]), ...pages.map(([n, u]) => [`${n}-small`, u, "small", "light"]), ...pages.map(([n, u]) => [`${n}-laptop`, u, "laptop", "light"]), ...pages.map(([n, u]) => [`${n}-laptop-dark`, u, "laptop", "dark"])].filter(([n]) => new RegExp(filter).test(n));
 const browser = await chromium.launch({ channel: "chrome" });
 const run = async ([name, url, size, scheme]) => {
-  const context = await browser.newContext({ viewport: { width: sizes[size][0], height: sizes[size][1] }, colorScheme: scheme, reducedMotion: "reduce" }), page = await context.newPage(), problems = [];
+  const context = await browser.newContext({ storageState: ".e2e/signed-in.json", viewport: { width: sizes[size][0], height: sizes[size][1] }, colorScheme: scheme, reducedMotion: "reduce" }), page = await context.newPage(), problems = [];
   page.on("console", (m) => { if (["error", "warning"].includes(m.type()) && !m.text().includes("Reduced Motion")) problems.push(m.text().slice(0, 200)); });
   page.on("pageerror", (e) => problems.push(`pageerror ${e.message.slice(0, 200)}`));
   page.on("response", (r) => { if (r.status() >= 400) problems.push(`${r.status()} ${r.url()}`); });

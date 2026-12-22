@@ -2,11 +2,11 @@ from __future__ import annotations
 
 from typing import Annotated
 
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, Depends, Query
 from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session, contains_eager, selectinload
 
-from app.api.deps import ContainerDep, SessionDep, paginate
+from app.api.deps import ContainerDep, SessionDep, paginate, require_admin
 from app.core.exceptions import InvalidInputError, NotFoundError
 from app.models import Email, Workflow, WorkflowRule
 from app.repositories.email_repository import DeadlineStatus, deadline_condition, deadlines_of
@@ -36,7 +36,7 @@ def list_workflows(session: SessionDep, container: ContainerDep, state: State | 
         pattern = "%" + search.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
         conditions.append(or_(*(c.ilike(pattern, escape="\\") for c in (Workflow.recommended_action, Email.subject, Email.sender))))
     if deadline_status:
-        conditions += [deadline_condition(deadline_status, container.clock.now()), Workflow.state != "RESOLVED"]
+        conditions += [deadline_condition(deadline_status, container.simulation.now(session)), Workflow.state != "RESOLVED"]
     total = session.scalar(select(func.count(Workflow.id)).join(Email).where(*conditions))
     rows = session.scalars(select(Workflow).join(Email).where(*conditions).options(selectinload(Workflow.events), contains_eager(Workflow.email)).order_by(Workflow.id.desc())
                            .offset((page - 1) * page_size).limit(page_size))
@@ -68,7 +68,7 @@ def list_rules(session: SessionDep):
     return list(session.scalars(select(WorkflowRule).order_by(WorkflowRule.action_type)))
 
 
-@router.patch("/workflow-rules/{rule_id}", response_model=WorkflowRuleOut, summary="Change a routing rule")
+@router.patch("/workflow-rules/{rule_id}", response_model=WorkflowRuleOut, dependencies=[Depends(require_admin)], summary="Change a routing rule")
 def update_rule(rule_id: int, request: WorkflowRuleUpdate, container: ContainerDep, session: SessionDep):
     """Affects emails analysed from now on; existing recommendations are unchanged."""
     rule = session.get(WorkflowRule, rule_id)

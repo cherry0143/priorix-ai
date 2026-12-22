@@ -5,10 +5,10 @@ from datetime import datetime
 from sqlalchemy import ForeignKey, Index, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from app.database import Base, UTCDateTime
+from app.database import Base, Owned, UTCDateTime
 
 
-class Conversation(Base):
+class Conversation(Owned, Base):
     """Thread identity only. Counts, status and durations are derived from messages and
     timestamped events so that they can be computed correctly for any point in time."""
 

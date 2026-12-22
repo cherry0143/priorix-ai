@@ -4,12 +4,14 @@ from __future__ import annotations
 import logging
 
 from sqlalchemy import select
+from sqlalchemy.orm import Session
 
 from app.config import Settings
 from app.core.clock import Clock
 from app.core.model_registry import ModelRegistry
 from app.database import build_engine, build_session_factory, init_database
 from app.models import ModelMetadata
+from app.services.accounts import LoginGuard
 from app.services.embedding_service import EmbeddingService
 from app.services.entity_extractor import EntityExtractor
 from app.services.pipeline import AnalysisPipeline
@@ -24,6 +26,7 @@ class Container:
                  extractor: EntityExtractor | None = None):
         self.settings = settings
         self.clock = clock or Clock()
+        self.login_guard = LoginGuard()
         self.engine = build_engine(settings.database_url)
         self.session_factory = build_session_factory(self.engine)
         self.registry = ModelRegistry(settings.artifacts_dir)
@@ -49,7 +52,12 @@ class Container:
                                               details=model.metadata, loaded_at=self.clock.real_now()))
             session.commit()
             self.pipeline.index.refresh(session)
-            self.simulation.restore(session)
+
+    def session_for(self, owner_id: int) -> Session:
+        """A database session that reads and writes only this user's data."""
+        session = self.session_factory()
+        session.info["owner_id"] = owner_id
+        return session
 
     def stop(self) -> None:
         self.engine.dispose()

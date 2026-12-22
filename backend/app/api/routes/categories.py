@@ -1,9 +1,9 @@
 from __future__ import annotations
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
 from sqlalchemy import func, select
 
-from app.api.deps import ContainerDep, SessionDep
+from app.api.deps import ContainerDep, SessionDep, require_admin
 from app.core.exceptions import ConflictError, InvalidInputError, NotFoundError
 from app.models import Category
 from app.schemas.category import CategoryCreate, CategoryOut, CategoryUpdate
@@ -17,7 +17,7 @@ def list_categories(session: SessionDep, active_only: bool = False):
     return list(session.scalars(query.where(Category.is_active) if active_only else query))
 
 
-@router.post("", response_model=CategoryOut, status_code=201, summary="Create a category")
+@router.post("", response_model=CategoryOut, dependencies=[Depends(require_admin)], status_code=201, summary="Create a category")
 def create_category(request: CategoryCreate, container: ContainerDep, session: SessionDep):
     """Applies to the next analysed email without a restart. New categories are matched by
     meaning, so give a description or example phrases."""
@@ -33,7 +33,7 @@ def create_category(request: CategoryCreate, container: ContainerDep, session: S
     return category
 
 
-@router.patch("/{category_id}", response_model=CategoryOut, summary="Update or disable a category")
+@router.patch("/{category_id}", response_model=CategoryOut, dependencies=[Depends(require_admin)], summary="Update or disable a category")
 def update_category(category_id: int, request: CategoryUpdate, container: ContainerDep, session: SessionDep):
     category = session.get(Category, category_id)
     if category is None:

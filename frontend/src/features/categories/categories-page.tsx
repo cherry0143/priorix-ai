@@ -7,6 +7,7 @@ import { EmptyState, errorMessage, ErrorState, PageHeader, RowsSkeleton } from "
 import { Button, Card, describe, Field, Input, Textarea } from "@/components/ui/core";
 import { ConfirmationDialog, Dialog, Switch, Tooltip } from "@/components/ui/overlays";
 import { useCategories, useConfusion, useDepartments, useSaveCategory } from "@/hooks/queries";
+import { useIsAdmin } from "@/hooks/session";
 import { formatHours, plural } from "@/lib/formatters";
 import { categorySchema, type CategoryForm } from "@/lib/validation";
 import { ApiError } from "@/services/api-client";
@@ -45,14 +46,15 @@ function CategoryEditor({ category, open, onClose }: { category: Category | null
 }
 
 export default function CategoriesPage() {
+  const admin = useIsAdmin();
   const query = useCategories(), trained = useConfusion("category").data?.labels, save = useSaveCategory(), [editing, setEditing] = useState<Category | null>(null), [open, setOpen] = useState(false), [disabling, setDisabling] = useState<Category | null>(null);
   const toggle = (c: Category, is_active: boolean) => save.mutate({ id: c.id, body: { is_active } }, { onSuccess: () => toast.success(`${c.name} ${is_active ? "enabled" : "disabled"}`), onError: (e) => toast.error(errorMessage(e)) });
   const edit = (c: Category | null) => { setEditing(c); setOpen(true); };
   return (
     <>
-      <PageHeader title="Categories" description={query.data ? `${plural(query.data.filter((c) => c.is_active).length, "active category", "active categories")}. Changes apply to the next email.` : "Loading categories"} actions={<Button onClick={() => edit(null)}><Plus />Create category</Button>} />
+      <PageHeader title="Categories" description={query.data ? `${plural(query.data.filter((c) => c.is_active).length, "active category", "active categories")}. ${admin ? "Changes apply to the next email." : "Only the administrator can change them."}` : "Loading categories"} actions={admin && <Button onClick={() => edit(null)}><Plus />Create category</Button>} />
       <Card className="overflow-clip">
-        {query.isPending ? <RowsSkeleton rows={8} /> : query.isError ? <ErrorState error={query.error} onRetry={() => void query.refetch()} /> : !query.data.length ? <EmptyState icon={Tags} title="No categories" action={<Button onClick={() => edit(null)}>Create category</Button>} />
+        {query.isPending ? <RowsSkeleton rows={8} /> : query.isError ? <ErrorState error={query.error} onRetry={() => void query.refetch()} /> : !query.data.length ? <EmptyState icon={Tags} title="No categories" action={admin && <Button onClick={() => edit(null)}>Create category</Button>} />
           : <div className="overflow-x-auto"><table className="w-full text-left text-[13px]"><thead className="text-xs text-muted"><tr className="border-b [&>th]:px-3 [&>th]:py-2.5 [&>th]:font-medium [&>th:first-child]:pl-5 [&>th:last-child]:pr-5"><th>Category</th><th className="hidden xl:table-cell">Example phrases</th><th className="hidden md:table-cell">Department</th><th className="hidden lg:table-cell">Default action</th><th className="hidden sm:table-cell">SLA</th><th className="hidden sm:table-cell">Matched by</th><th>Active</th><th><span className="sr-only">Edit</span></th></tr></thead>
             <tbody>{query.data.map((c) => (
               <tr key={c.id} className={cn("border-b align-top last:border-0 [&>td]:px-3 [&>td]:py-2 [&>td:first-child]:pl-5 [&>td:last-child]:pr-5", !c.is_active && "text-muted")}>
@@ -60,8 +62,8 @@ export default function CategoriesPage() {
                 <td className="hidden max-w-72 text-xs text-muted xl:table-cell">{c.example_phrases[0] ? <>“{c.example_phrases[0]}”{c.example_phrases.length > 1 && <Tooltip content={<ul className="space-y-1">{c.example_phrases.map((p) => <li key={p}>{p}</li>)}</ul>}><button type="button" className="ml-1 font-medium text-primary-ink">+{c.example_phrases.length - 1} more</button></Tooltip>}</> : "None"}</td>
                 <td className="hidden whitespace-nowrap md:table-cell">{c.default_department}</td><td className="hidden lg:table-cell">{c.default_action}</td><td className="tnum hidden whitespace-nowrap sm:table-cell">{formatHours(c.sla_hours)}</td>
                 <td className="hidden sm:table-cell">{trained ? trained.includes(c.name) ? <span className="whitespace-nowrap text-muted">Trained classifier</span> : <span className="font-medium">Meaning</span> : "–"}</td>
-                <td><Switch aria-label={`${c.name} active`} checked={c.is_active} disabled={save.isPending} onCheckedChange={(on) => (on ? toggle(c, true) : setDisabling(c))} /></td>
-                <td><Button variant="ghost" size="icon-sm" aria-label={`Edit ${c.name}`} onClick={() => edit(c)}><Pencil /></Button></td></tr>))}</tbody></table></div>}
+                <td><Switch aria-label={`${c.name} active`} checked={c.is_active} disabled={!admin || save.isPending} onCheckedChange={(on) => (on ? toggle(c, true) : setDisabling(c))} /></td>
+                <td>{admin && <Button variant="ghost" size="icon-sm" aria-label={`Edit ${c.name}`} onClick={() => edit(c)}><Pencil /></Button>}</td></tr>))}</tbody></table></div>}
       </Card>
       <CategoryEditor category={editing} open={open} onClose={() => setOpen(false)} />
       <ConfirmationDialog open={disabling !== null} onOpenChange={(o) => { if (!o) setDisabling(null); }} title={`Disable ${disabling?.name ?? "category"}?`} description="New emails will no longer be assigned to it. Emails already classified keep their category, and you can enable it again at any time." confirmLabel="Disable category" onConfirm={() => { if (disabling) toggle(disabling, false); }} />

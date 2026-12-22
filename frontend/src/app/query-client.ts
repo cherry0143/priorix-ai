@@ -1,8 +1,12 @@
-import { QueryClient } from "@tanstack/react-query";
+import { MutationCache, QueryCache, QueryClient } from "@tanstack/react-query";
+import { keys } from "@/lib/query-keys";
 import { ApiError } from "@/services/api-client";
 
-export const createQueryClient = () =>
-  new QueryClient({
+export function createQueryClient(): QueryClient {
+  // The sign-in ended: ask the backend who is signed in, which leads to the sign-in page.
+  const onError = (error: unknown) => { if (error instanceof ApiError && error.code === "not_signed_in") void client.invalidateQueries({ queryKey: keys.session }); };
+  const client = new QueryClient({
+    queryCache: new QueryCache({ onError }), mutationCache: new MutationCache({ onError }),
     defaultOptions: {
       queries: {
         staleTime: 30_000,
@@ -15,3 +19,5 @@ export const createQueryClient = () =>
       mutations: { retry: false },
     },
   });
+  return client;
+}

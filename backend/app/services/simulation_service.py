@@ -16,33 +16,39 @@ class SimulationService:
     def __init__(self, clock: Clock, pipeline: AnalysisPipeline):
         self.clock, self.pipeline = clock, pipeline
 
-    def restore(self, session: Session) -> None:
-        """Continue an active simulation after a restart."""
-        if state := session.get(SimulationState, 1):
-            self.clock.set_simulated(state.simulated_time)
+    @staticmethod
+    def _state(session: Session) -> SimulationState | None:
+        return session.get(SimulationState, session.info["owner_id"])
+
+    def is_active(self, session: Session) -> bool:
+        return self._state(session) is not None
+
+    def now(self, session: Session) -> datetime:
+        """The user's simulated time while they run a simulation, otherwise real time."""
+        state = self._state(session)
+        return state.simulated_time if state else self.clock.real_now()
 
     def status(self, session: Session) -> dict:
-        state = session.get(SimulationState, 1)
+        state = self._state(session)
         return {
             "active": state is not None,
-            "current_time": self.clock.now(),
+            "current_time": self.now(session),
             "real_time": self.clock.real_now(),
             "simulation_started_from": state.base_time if state else None,
             "advanced_hours": round((state.simulated_time - state.base_time).total_seconds() / 3600, 4) if state else 0.0,
         }
 
     def advance(self, session: Session, request: SimulationAdvance) -> dict:
-        state = session.get(SimulationState, 1)
+        state = self._state(session)
         if state is None:
             base = self._start(session, request)
-            state = SimulationState(id=1, base_time=base, simulated_time=base)
+            state = SimulationState(owner_id=session.info["owner_id"], base_time=base, simulated_time=base)
             session.add(state)
         before = state.simulated_time
         after = before + timedelta(hours=request.hours)
         first, second = self.pipeline.recalculate(session, [before, after])
         state.simulated_time = after
         session.commit()
-        self.clock.set_simulated(after)
         items = []
         for a, b in zip(first, second):
             items.append({
@@ -61,10 +67,9 @@ class SimulationService:
         }
 
     def reset(self, session: Session) -> dict:
-        if state := session.get(SimulationState, 1):
+        if state := self._state(session):
             session.delete(state)
             session.commit()
-        self.clock.reset()
         return self.status(session)
 
     def _start(self, session: Session, request: SimulationAdvance) -> datetime:

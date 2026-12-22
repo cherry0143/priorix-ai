@@ -12,7 +12,7 @@ Terminal 1, backend:
 
 ```bash
 cd backend
-.venv/bin/python -m scripts.seed_database   # first time only: loads the 300 demo emails
+.venv/bin/python -m scripts.seed_database   # optional: loads 300 demo emails into the demo account
 .venv/bin/python -m app                     # http://localhost:8000
 ```
 
@@ -23,6 +23,9 @@ cd frontend
 npm install
 npm run dev                                 # http://localhost:5173
 ```
+
+The first visit asks you to create an account, which starts empty. To see the demo emails, set a password for the demo account with
+`.venv/bin/python -m scripts.set_password demo@priorix.local` in `backend`, then sign in as `demo@priorix.local`.
 
 On Windows use `.venv\Scripts\python` for the backend. Open the app through `localhost`, not `127.0.0.1`: the backend's CORS list names `localhost:5173` and `localhost:3000`.
 
@@ -37,13 +40,13 @@ One temporary public link, free, with everything still running on this computer.
 2. In `frontend`, run `npm run share`. It builds the app and serves it with the API on http://127.0.0.1:4173.
 3. In a third terminal, run `cloudflared tunnel --url http://127.0.0.1:4173` and share the `https://….trycloudflare.com` address it prints.
 
-There is no sign-in: anyone with the link can read, add and change data, so use only the fictional demo emails. Press Ctrl+C in the third terminal to close the link.
+Create your account before sharing: the first person to sign up becomes the administrator, and sign-up then closes. Visitors need an account; set `PRIORIX_ALLOW_SIGNUP=true` in the backend's `.env` to let them create one. Press Ctrl+C in the third terminal to close the link.
 
 ### Fixed address on Vercel
 
 Vercel hosts the screens only; the backend stays on this computer behind the open tunnel (not one limited with `--allowed-mail`).
 With the three steps above running: `npm run vercel:config -- https://your-words.trycloudflare.com`, then `npx vercel --prod`.
-A quick tunnel gets a new address each time it starts, so repeat both commands after a restart. The site has no sign-in.
+A quick tunnel gets a new address each time it starts, so repeat both commands after a restart.
 
 ## Commands
 
@@ -63,6 +66,7 @@ After a backend API change: `curl -s localhost:8000/openapi.json -o openapi.json
 
 | Path | Screen |
 |---|---|
+| `/login`, `/signup` | Sign in, or create an account while sign-up is open |
 | `/` | Overview: counts, priority mix, daily volume, most urgent emails, department load |
 | `/inbox` | Smart Inbox: search, filters, sorting, table or split view, CSV import and export |
 | `/inbox/:id` | Email review: score, factors with evidence, entities, what-if, tasks, corrections |
@@ -94,7 +98,7 @@ See [API_INTEGRATION.md](API_INTEGRATION.md), [DESIGN_SYSTEM.md](DESIGN_SYSTEM.m
 
 ## Privacy
 
-Only display choices are kept in `localStorage`. Email content stays in memory, is rendered as plain text and is never logged. Links inside emails are not clickable. There is no sign-in because the backend has none; do not expose either server publicly.
+Only display choices are kept in `localStorage`. Email content stays in memory, is rendered as plain text and is never logged. Links inside emails are not clickable. The sign-in is an HttpOnly cookie that page scripts cannot read. Signing out drops everything loaded from memory.
 
 ## Troubleshooting
 

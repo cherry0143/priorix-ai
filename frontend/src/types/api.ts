@@ -22,6 +22,8 @@ export type WorkflowUpdate = Schemas["WorkflowUpdate"];
 export type Feedback = Schemas["FeedbackOut"];
 export type FeedbackCreate = Schemas["FeedbackCreate"];
 export type Dashboard = Schemas["Dashboard"];
+export type SessionInfo = Schemas["SessionOut"];
+export type Credentials = Schemas["LoginRequest"];
 export type AnalyzeRequest = Schemas["AnalyzeRequest"];
 
 export type PriorityLevel = "LOW" | "MEDIUM" | "HIGH" | "CRITICAL";

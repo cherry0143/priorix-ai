@@ -1,10 +1,10 @@
 # Test report
 
-Run on 22 December 2026, Python 3.11, macOS (Apple Silicon), versions from `requirements.txt`.
+Tests and smoke test run on 23 December 2026, the leakage audit on 22 December, Python 3.11, macOS (Apple Silicon), versions from `requirements.txt`.
 
 | Command | Result |
 |---|---|
-| `python -m pytest --cov=app --cov=training` | **272 passed**, 0 failed, 0 skipped; coverage was 90% at the last measurement, before the five newest tests |
+| `python -m pytest --cov=app --cov=training` | **293 passed**, 0 failed, 0 skipped; coverage was 90% at the last measurement, before the 26 newest tests |
 | `python -m scripts.smoke_test` against a live server | **21 of 21 checks passed** |
 | `python -m training.leakage_audit` | **PASS** (14 verified, 3 not verifiable) |
 
@@ -12,7 +12,7 @@ Run on 22 December 2026, Python 3.11, macOS (Apple Silicon), versions from `requ
 |---|---|---|
 | `tests/unit` | 151 | Preprocessing, entities, dates, money, actions, signals, incident check, calibration, category policy, priority engine, conversations |
 | `tests/leakage` | 42 | Forbidden columns, planted overlaps, vocabulary isolation, label independence, temporal visibility, self-matching, corrections |
-| `tests/integration` | 63 | Every endpoint, deadline and case filters, simulated counts, audit details, invalid input, uploads, rollback, limits, restart, missing and tampered models, CORS, local-only access |
+| `tests/integration` | 84 | Sign-in, locked routes, separation of users, database upgrades, every endpoint, deadline and case filters, simulated counts, audit details, invalid input, uploads, rollback, limits, restart, missing and tampered models, CORS, local-only access |
 | `tests/evaluation` | 16 | The ten business scenarios, demo data integrity, metric definitions |
 
 ## Live measurements

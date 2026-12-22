@@ -4,7 +4,7 @@ from __future__ import annotations
 import logging
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
@@ -12,12 +12,13 @@ from fastapi.responses import JSONResponse
 from sqlalchemy.exc import SQLAlchemyError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from app.api.routes import analytics, categories, conversations, emails, feedback, health, simulation, workflows
+from app.api.deps import get_user
+from app.api.routes import analytics, auth, categories, conversations, emails, feedback, health, simulation, workflows
 from app.config import Settings, get_settings
 from app.container import Container
 from app.core.exceptions import PriorixError
 from app.core.logging_config import configure_logging
-from app.middleware import LocalOnly, RequestSizeLimit
+from app.middleware import LocalOnly, RequestSizeLimit, SameSiteWrites
 from app.schemas.common import ErrorResponse
 
 logger = logging.getLogger("priorix")
@@ -68,18 +69,20 @@ def create_app(settings: Settings | None = None, container: Container | None = N
     app = FastAPI(
         title=settings.app_name, version="1.0.0", lifespan=lifespan,
         description="Email classification, extraction, explainable priority and workflow recommendations. "
-                    "Local development service: it has no authentication and must not be exposed publicly.",
+                    "Every route except health and accounts needs a signed-in user, and returns only that user's data.",
         responses={code: {"model": ErrorResponse} for code in (422, 500)},
     )
     _register_error_handlers(app)
     app.add_middleware(RequestSizeLimit, max_bytes=settings.max_request_bytes)
-    app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins, allow_credentials=False,
+    app.add_middleware(SameSiteWrites, origins=settings.cors_origins)
+    app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins, allow_credentials=True,
                        allow_methods=["GET", "POST", "PATCH"], allow_headers=["Content-Type", "Accept"])
     if settings.local_only:
         app.add_middleware(LocalOnly)
     app.include_router(health.router)
+    app.include_router(auth.router, prefix=API_PREFIX)
     for module in (emails, conversations, categories, workflows, feedback, analytics, simulation):
-        app.include_router(module.router, prefix=API_PREFIX)
+        app.include_router(module.router, prefix=API_PREFIX, dependencies=[Depends(get_user)], responses={401: {"model": ErrorResponse}})
     return app
 
 

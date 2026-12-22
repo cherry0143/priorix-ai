@@ -31,7 +31,7 @@ def reset(container: ContainerDep, session: SessionDep) -> dict:
 @router.post("/recalculate", summary="Refresh stored priorities of open cases at the real current time")
 def recalculate(container: ContainerDep, session: SessionDep) -> dict:
     """Appends to the priority history. Refused during a simulation so the two never mix."""
-    if container.clock.is_simulated:
+    if container.simulation.is_active(session):
         raise ConflictError("Reset the simulation before recalculating stored priorities")
     with container.pipeline.write_lock:
         changes = container.pipeline.refresh_priorities(session, "scheduled_recalculation")

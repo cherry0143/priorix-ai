@@ -2,12 +2,13 @@ import { defineConfig, devices } from "@playwright/test";
 
 /** Runs the real frontend against the real backend on a throwaway database (see e2e/start-backend.mjs). */
 export default defineConfig({
-  testDir: "./e2e", testMatch: "*.spec.ts", workers: 6, timeout: 30_000, retries: 0, reporter: [["list"]],
+  testDir: "./e2e", workers: 6, timeout: 30_000, retries: 0, reporter: [["list"]],
   use: { baseURL: "http://localhost:3000", trace: "retain-on-failure", ...devices["Desktop Chrome"], channel: "chrome", viewport: { width: 1440, height: 900 }, contextOptions: { reducedMotion: "reduce" } },
   projects: [
-    { name: "read-only", fullyParallel: true, testMatch: /(contract|layout|browse)\.spec\.ts/ },
+    { name: "sign-in", testMatch: /sign-in\.setup\.ts/ },
+    { name: "read-only", fullyParallel: true, testMatch: /(contract|layout|browse|account)\.spec\.ts/, dependencies: ["sign-in"], use: { storageState: ".e2e/signed-in.json" } },
     // These change data, so they run after the read-only checks and one at a time.
-    { name: "mutating", workers: 1, testMatch: /journey\.spec\.ts/, dependencies: ["read-only"] },
+    { name: "mutating", workers: 1, testMatch: /journey\.spec\.ts/, dependencies: ["read-only"], use: { storageState: ".e2e/signed-in.json" } },
   ],
   webServer: [
     { command: "node e2e/start-backend.mjs", url: "http://localhost:8099/ready", timeout: 90_000, reuseExistingServer: false, gracefulShutdown: { signal: "SIGTERM", timeout: 5000 } },

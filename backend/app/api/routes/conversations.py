@@ -23,7 +23,7 @@ def list_conversations(container: ContainerDep, session: SessionDep, status: Lit
     rows = session.execute(
         select(Conversation.id, Conversation.thread_id, Conversation.subject).join(Email).group_by(Conversation.id)
         .having(func.count(Email.id) >= min_messages).order_by(last.desc(), Conversation.id.desc())).all()
-    now = container.clock.now()
+    now = container.simulation.now(session)
     if status is None:  # status is derived, so only a status filter needs every case
         shown = rows[(page - 1) * page_size:page * page_size]
         cases, total = load_cases(session, [r.id for r in shown]), len(rows)
@@ -39,7 +39,7 @@ def get_conversation(conversation_id: int, container: ContainerDep, session: Ses
     conversation = session.get(Conversation, conversation_id)
     if conversation is None:
         raise NotFoundError(f"Conversation {conversation_id} does not exist")
-    now = container.clock.now()
+    now = container.simulation.now(session)
     case = load_cases(session, [conversation_id])[conversation_id]
     return {
         "id": conversation.id, "thread_id": conversation.thread_id, "subject": conversation.subject, "as_of": now, **summarize(case, now),

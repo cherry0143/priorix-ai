@@ -17,13 +17,27 @@ Runnable requests are in [postman_collection.json](postman_collection.json).
 
 | Status | Codes |
 |---|---|
-| 403 | `local_only` |
+| 401 | `not_signed_in`, `invalid_credentials` |
+| 403 | `local_only`, `forbidden` (administrator only, or sign-up closed), `cross_site` |
 | 404 | `not_found` |
 | 409 | `conflict` (invalid state change, duplicate category, recalculation during a simulation) |
 | 413 | `payload_too_large` |
 | 422 | `validation_error`, `invalid_input` |
+| 429 | `too_many_attempts` (5 sign-in attempts per account in 15 minutes) |
 | 500 | `internal_error`, `database_error` |
 | 503 | `service_unavailable` (a model or report is missing) |
+
+## Accounts
+
+Everything except `/health`, `/ready` and `/api/v1/auth/*` needs the `priorix_session` cookie, and returns only that user's data. Another user's id answers 404.
+
+| Method and path | Purpose |
+|---|---|
+| `GET /api/v1/auth/session` | The signed-in user or `null`, and whether sign-up is open |
+| `POST /api/v1/auth/signup` | `{"email", "password"}`; 10 to 128 characters. The first account is the administrator |
+| `POST /api/v1/auth/login`, `POST /api/v1/auth/logout` | Sign in, sign out |
+
+Categories and workflow rules are shared; only the administrator can change them. With curl, use `-c cookies.txt` when signing in and `-b cookies.txt` afterwards.
 
 ## Endpoints
 

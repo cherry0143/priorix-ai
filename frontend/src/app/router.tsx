@@ -2,9 +2,10 @@ import { FileQuestion, RefreshCw } from "lucide-react";
 import type { ComponentType } from "react";
 import { createBrowserRouter, Link, type RouteObject } from "react-router";
 import { EmptyState } from "@/components/common/states";
-import { AppShell, type RouteHandle } from "@/components/layout/app-shell";
+import type { RouteHandle } from "@/components/layout/app-shell";
 import { PageLoader } from "@/components/layout/logo";
 import { Button } from "@/components/ui/core";
+import { RequireUser } from "@/features/account/require-user";
 
 const RouteError = () => (
   <div role="alert"><EmptyState icon={RefreshCw} title="This page stopped working" action={<Button onClick={() => window.location.reload()}>Reload page</Button>}>Your data is safe on the backend. Reloading usually fixes it.</EmptyState></div>
@@ -14,8 +15,11 @@ const NotFound = () => <EmptyState icon={FileQuestion} title="Page not found" ac
 const page = (path: string, handle: RouteHandle, load: () => Promise<{ default: ComponentType }>): RouteObject => ({
   path, handle, errorElement: <RouteError />, hydrateFallbackElement: <PageLoader />, lazy: async () => ({ Component: (await load()).default }),
 });
-export const routes: RouteObject[] = [{
-  element: <AppShell />, hydrateFallbackElement: <PageLoader />,
+const accountPage = (path: string, name: "LoginPage" | "SignupPage"): RouteObject => ({
+  path, errorElement: <RouteError />, hydrateFallbackElement: <PageLoader />, lazy: async () => ({ Component: (await import("@/features/account/account-pages"))[name] }),
+});
+export const routes: RouteObject[] = [accountPage("/login", "LoginPage"), accountPage("/signup", "SignupPage"), {
+  element: <RequireUser />, hydrateFallbackElement: <PageLoader />,
   children: [
     page("/", { title: "Overview" }, () => import("@/features/dashboard/dashboard-page")),
     page("/inbox", { title: "Smart Inbox" }, () => import("@/features/inbox/inbox-page")),

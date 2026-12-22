@@ -11,11 +11,13 @@ import numpy as np
 import pytest
 from fastapi.testclient import TestClient
 
+from app.api.deps import SESSION_COOKIE
 from app.config import Settings
 from app.container import Container
 from app.core.clock import Clock
 from app.main import create_app
 from app.schemas.email import EmailInput
+from app.services import accounts
 from app.services.embedding_service import EmbeddingService
 from app.services.entity_extractor import EntityExtractor
 
@@ -96,15 +98,33 @@ def container(settings, make_container):
     return built
 
 
+def cookie_for(container, email="owner@example.com", is_admin=True) -> dict:
+    """A signed-in browser, without the deliberately slow password hashing."""
+    with container.session_factory() as db:
+        user = accounts.find_user(db, email) or accounts.create_user(db, email, None, container.clock.real_now(), is_admin)
+        token = accounts.sign_in(db, user, container.clock.real_now(), timedelta(days=1))
+        db.commit()
+    return {SESSION_COOKIE: token}
+
+
 @pytest.fixture
-def client(settings, container):
+def anonymous(settings, container):
     with TestClient(create_app(settings, container)) as test_client:
         yield test_client
 
 
 @pytest.fixture
+def client(settings, container):
+    with TestClient(create_app(settings, container), cookies=cookie_for(container)) as test_client:
+        yield test_client
+
+
+@pytest.fixture
 def session(container):
+    cookie_for(container)
     with container.session_factory() as db:
+        owner = accounts.find_user(db, "owner@example.com")
+    with container.session_for(owner.id) as db:
         yield db
 
 

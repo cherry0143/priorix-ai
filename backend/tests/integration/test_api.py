@@ -7,6 +7,7 @@ from sqlalchemy import func, select
 from app.main import create_app
 from app.models import Email, ExtractedEntity, Prediction, Workflow
 from app.services.embedding_service import EmbeddingService
+from tests.conftest import cookie_for
 
 EMAIL = {"sender": "Asha Rao <Asha.Rao@example.com>", "recipients": ["support@example.com"], "subject": "Refund for ORD-10101",
          "body": "Please refund my payment of ₹24,500 before 5 PM tomorrow.\n\nRegards,\nAsha Rao", "received_at": "2026-12-14T10:00:00+05:30", "message_id": "<m1@example.com>"}
@@ -169,7 +170,9 @@ def test_invalid_files_are_rejected(client, content):
 
 def test_upload_limits(settings, make_container):
     small = settings.model_copy(update={"max_upload_rows": 2, "max_request_bytes": 3000})
-    with TestClient(create_app(small, make_container(small))) as client:
+    container = make_container(small)
+    with TestClient(create_app(small, container)) as client:
+        client.cookies.update(cookie_for(container))
         error(upload(client, HEADER + ROWS), 413, "payload_too_large")
         error(upload(client, HEADER + "x" * 5000), 413, "payload_too_large")
 
@@ -354,10 +357,10 @@ def test_analytics_return_measured_files(client, fixture_run):
     assert len(errors["most_frequent"]) <= 1
 
 
-def test_data_survives_a_restart(client, settings, make_container):
+def test_data_survives_a_restart(client, container, settings, make_container):
     email = analyze(client).json()
     client.post("/api/v1/simulation/advance", json={"hours": 5})
-    with TestClient(create_app(settings, make_container(settings))) as restarted:
+    with TestClient(create_app(settings, make_container(settings, clock=container.clock)), cookies=client.cookies) as restarted:
         assert restarted.get(f"/api/v1/emails/{email['id']}").json()["prediction"] == email["prediction"]
         assert restarted.get("/api/v1/simulation/status").json()["advanced_hours"] == 5
 
@@ -371,7 +374,9 @@ class NoEmbeddings(EmbeddingService):
 
 def test_missing_models_are_declared_not_hidden(settings, make_container, tmp_path):
     empty = settings.model_copy(update={"artifacts_dir": tmp_path / "none"})
-    with TestClient(create_app(empty, make_container(empty, embeddings=NoEmbeddings("missing")))) as client:
+    container = make_container(empty, embeddings=NoEmbeddings("missing"))
+    with TestClient(create_app(empty, container)) as client:
+        client.cookies.update(cookie_for(container))
         report = client.get("/ready")
         assert report.status_code == 200 and report.json()["status"] == "degraded"
         assert not report.json()["components"]["classification_model"]["ready"] and not report.json()["components"]["embedding_model"]["ready"]
@@ -397,7 +402,7 @@ def test_unexpected_errors_hide_details(settings, container, monkeypatch):
         raise RuntimeError("secret internal detail")
 
     monkeypatch.setattr(container.pipeline, "analyze", explode)
-    with TestClient(create_app(settings, container), raise_server_exceptions=False) as client:
+    with TestClient(create_app(settings, container), raise_server_exceptions=False, cookies=cookie_for(container)) as client:
         response = analyze(client)
     error(response, 500, "internal_error")
     assert "secret" not in response.text and "Traceback" not in response.text

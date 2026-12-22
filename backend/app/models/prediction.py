@@ -55,11 +55,11 @@ class PriorityHistory(Base):
 
 
 class SimulationState(Base):
-    """Single-row simulation clock, separate from operational tables."""
+    """One simulation clock per user, separate from operational tables."""
 
     __tablename__ = "simulation_state"
 
-    id: Mapped[int] = mapped_column(primary_key=True)
+    owner_id: Mapped[int] = mapped_column(ForeignKey("users.id"), primary_key=True)
     base_time: Mapped[datetime] = mapped_column(UTCDateTime)
     simulated_time: Mapped[datetime] = mapped_column(UTCDateTime)
 

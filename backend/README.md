@@ -3,7 +3,7 @@
 Email intelligence, priority prediction and workflow recommendations. FastAPI, SQLite, scikit-learn, spaCy and MiniLM, running
 locally on a CPU with no paid API.
 
-Hackathon project for local use. It has no authentication; add authentication, authorization and TLS before any deployment.
+Hackathon project for local use. It has accounts and per-user data; add TLS and a security review before any real deployment.
 
 ## What it does
 
@@ -100,7 +100,7 @@ Each full run is recorded in `artifacts/metrics/test_set_usage.json`.
 ## Run
 
 ```bash
-python -m scripts.seed_database        # create tables and load the 300 demo emails
+python -m scripts.seed_database        # optional: load the 300 demo emails into the demo account
 python -m app                          # http://127.0.0.1:8000
 ```
 
@@ -110,17 +110,29 @@ The demo emails run from 16 November to mid-December 2026. For a visible time si
 `{"hours": 24, "start_at": "2026-11-25T10:00:00+05:30"}`. Regenerate the demo files with `python -m scripts.generate_demo_data`.
 
 ```bash
-curl -s http://127.0.0.1:8000/api/v1/emails/analyze -H 'Content-Type: application/json' -d '{"sender":"a@example.com","subject":"Server","body":"Our production server has stopped responding.","received_at":"2026-12-14T10:00:00+05:30"}'
+# After signing in with -c cookies.txt; see API_DOCUMENTATION.md
+curl -s -b cookies.txt http://127.0.0.1:8000/api/v1/emails/analyze -H 'Content-Type: application/json' -d '{"sender":"a@example.com","subject":"Server","body":"Our production server has stopped responding.","received_at":"2026-12-14T10:00:00+05:30"}'
 ```
 
 More examples: [API_DOCUMENTATION.md](API_DOCUMENTATION.md) and [postman_collection.json](postman_collection.json).
+
+## Accounts and data
+
+- The first account created in the app becomes the administrator; sign-up then closes. `PRIORIX_ALLOW_SIGNUP=true` keeps it open.
+- Each user has their own emails, conversations, tasks, corrections and simulated time. Categories and routing rules are shared, and only the administrator changes them.
+- `python -m scripts.set_password you@example.com` sets or resets a password and signs that account out everywhere.
+- The demo emails belong to `demo@priorix.local`, which cannot sign in until you set its password that way. `seed_database --owner you@example.com` loads them into another account.
+- Passwords are stored as Argon2 hashes and sign-in cookies as SHA-256 hashes. `app/database.py` limits every query to the signed-in user.
+
+The schema is versioned in `app/migrations`. When the server starts on an older database it first saves a copy beside it (`priorix-before-0002-….db`), then upgrades it completely or not at all.
+Stop the running server before starting a newer one. To go back, stop the server and put the copy in place of `priorix.db`, removing the `-shm` and `-wal` files.
 
 ## Test
 
 ```bash
 python -m pytest
 python -m pytest --cov=app --cov=training
-python -m scripts.smoke_test           # needs a running server
+python -m scripts.smoke_test --email you@example.com   # needs a running server and the administrator's password
 ```
 
 Tests train small models on the synthetic fixture in a temporary directory and use a temporary database.
@@ -172,7 +184,7 @@ Speed on an Apple Silicon laptop with 16 GB: 300 emails uploaded and analysed in
 - Category accuracy is modest, and about four in five demo emails are flagged for review.
 - The training data is synthetic IT support mail; organisational email differs from it.
 - Demo labels are provisional and need independent human annotation.
-- English only. No authentication. SQLite allows one writer at a time.
+- English only. No password reset by email. SQLite allows one writer at a time.
 - The optional external LLM integration was not built.
 
 ## Dependency versions

@@ -15,6 +15,12 @@ export const analyzeSchema = z.object({
 }).refine((v) => v.subject.trim() || v.body.trim(), { path: ["body"], message: "Enter a subject or a message" });
 export type AnalyzeForm = z.infer<typeof analyzeSchema>;
 
+const credentials = { email: z.string().trim().regex(address, "Enter a valid email address"), password: z.string().min(1, "Enter your password"), repeat: z.string() };
+export const loginSchema = z.object(credentials);
+export const signupSchema = z.object({ ...credentials, password: z.string().min(10, "Use at least 10 characters").max(128, "Use at most 128 characters") })
+  .refine((v) => v.password === v.repeat, { path: ["repeat"], message: "The passwords do not match" });
+export type SignupForm = z.infer<typeof signupSchema>;
+
 export const categorySchema = z.object({
   name: z.string().trim().min(2, "Use at least 2 characters").max(120, "Use at most 120 characters"),
   description: z.string().trim().max(2000, "Use at most 2,000 characters"),

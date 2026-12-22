@@ -26,7 +26,7 @@ export class ApiError extends Error {
 }
 
 const FALLBACK: Record<number, string> = {
-  400: "The request was not valid.", 401: "You need to sign in to do this.", 403: "The backend only accepts requests from this computer.", 404: "This item no longer exists.",
+  400: "The request was not valid.", 401: "You need to sign in to do this.", 403: "You do not have permission to do this.", 404: "This item no longer exists.",
   409: "This change conflicts with the current state.", 413: "The file or text is too large.", 422: "Some of the values are not valid.", 429: "Too many requests. Wait a moment and try again.",
   500: "The backend hit an unexpected problem.", 503: "A model or report the backend needs is not available.",
 };
@@ -57,7 +57,7 @@ export async function request<T>(path: string, { query, body, signal, method = b
   let response: Response;
   try {
     response = await fetch(url, {
-      method, signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+      method, credentials: "include", signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
       headers: body !== undefined && !form ? { "Content-Type": "application/json" } : undefined,
       body: body === undefined ? undefined : form ? body : JSON.stringify(body),
     });

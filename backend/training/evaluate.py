@@ -104,7 +104,9 @@ SCENARIO_FILES = {
 def evaluate_scenarios(settings: Settings, name: str) -> tuple[dict, dict]:
     """Run the full system in time order on an isolated in-memory database."""
     from app.container import Container
+    from app.models import DEMO_EMAIL
     from app.repositories.email_repository import latest_prediction
+    from app.services.accounts import create_user
     from app.services.csv_io import parse_upload
 
     inputs, labels = SCENARIO_FILES[name]
@@ -118,6 +120,9 @@ def evaluate_scenarios(settings: Settings, name: str) -> tuple[dict, dict]:
     container.start()
     rows = []
     with container.session_factory() as session:
+        owner = create_user(session, DEMO_EMAIL, None, container.clock.real_now())
+        session.commit()
+    with container.session_for(owner.id) as session:
         started = time.perf_counter()
         emails, _, failures = container.pipeline.ingest(session, sources)
         elapsed = time.perf_counter() - started

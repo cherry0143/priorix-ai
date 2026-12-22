@@ -3,13 +3,17 @@ from __future__ import annotations
 from collections.abc import Iterator
 from typing import Annotated
 
-from fastapi import Depends, Request
+from fastapi import Depends, Request, Security
+from fastapi.security import APIKeyCookie
 from sqlalchemy.orm import Session
 
 from app.container import Container
-from app.core.exceptions import NotFoundError
-from app.models import Email
+from app.core.exceptions import ForbiddenError, NotFoundError, NotSignedInError
+from app.models import Email, User
 from app.repositories import email_repository
+from app.services import accounts
+
+SESSION_COOKIE = "priorix_session"
 
 
 def get_container(request: Request) -> Container:
@@ -19,8 +23,42 @@ def get_container(request: Request) -> Container:
 ContainerDep = Annotated[Container, Depends(get_container)]
 
 
-def get_session(container: ContainerDep) -> Iterator[Session]:
-    session = container.session_factory()
+TokenDep = Annotated[str | None, Security(APIKeyCookie(name=SESSION_COOKIE, auto_error=False))]
+
+
+def get_optional_user(container: ContainerDep, token: TokenDep) -> User | None:
+    with container.session_factory() as session:
+        return accounts.user_of(session, token, container.clock.real_now())
+
+
+OptionalUserDep = Annotated[User | None, Depends(get_optional_user)]
+
+
+def get_user(user: OptionalUserDep) -> User:
+    if user is None:
+        raise NotSignedInError("Sign in to continue")
+    return user
+
+
+UserDep = Annotated[User, Depends(get_user)]
+
+
+def require_admin(user: UserDep) -> None:
+    if not user.is_admin:
+        raise ForbiddenError("Only the administrator can change this")
+
+
+def get_public_session(container: ContainerDep) -> Iterator[Session]:
+    """For the account routes only: no user, so no emails or other personal rows are visible."""
+    with container.session_factory() as session:
+        yield session
+
+
+PublicSessionDep = Annotated[Session, Depends(get_public_session)]
+
+
+def get_session(container: ContainerDep, user: UserDep) -> Iterator[Session]:
+    session = container.session_for(user.id)
     try:
         yield session
     except Exception:

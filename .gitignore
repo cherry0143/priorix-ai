@@ -6,3 +6,6 @@
 
 # Private evaluation notes, kept on this computer only
 PRIORIX_AI_First_Evaluation_QA.pdf
+
+# Local database copies can contain real emails.
+db-backup/

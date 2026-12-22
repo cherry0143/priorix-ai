@@ -45,7 +45,7 @@ test("task status changes persist in the table and on the board", async ({ page 
 test.describe("rejected change", () => {
   test.use({ allow: [/409/] });
   test("a refused status change is rolled back", async ({ page }) => {
-    await page.route("**/api/v1/workflows/*", (route) => (route.request().method() === "PATCH" ? route.fulfill({ status: 409, contentType: "application/json", headers: { "Access-Control-Allow-Origin": "*" }, body: JSON.stringify({ error: { code: "conflict", message: "Cannot move from CLASSIFIED to RESOLVED", details: null } }) }) : route.continue()));
+    await page.route("**/api/v1/workflows/*", (route) => (route.request().method() === "PATCH" ? route.fulfill({ status: 409, contentType: "application/json", headers: { "Access-Control-Allow-Origin": "http://localhost:3000", "Access-Control-Allow-Credentials": "true" }, body: JSON.stringify({ error: { code: "conflict", message: "Cannot move from CLASSIFIED to RESOLVED", details: null } }) }) : route.continue()));
     await page.goto("/workflows?state=CLASSIFIED"); const row = page.locator("tbody tr").first(); await row.getByRole("combobox").filter({ visible: true }).selectOption("RESOLVED"); await expect(page.getByText("Cannot move from CLASSIFIED to RESOLVED")).toBeVisible(); await expect(row.getByText("Classified", { exact: true })).toBeVisible();
   });
 });

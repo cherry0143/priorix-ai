@@ -1,19 +1,19 @@
 # Frontend integration (React)
 
-1. Start the backend: `python -m app` in `backend/`. Load demo data with `python -m scripts.seed_database`.
+1. Start the backend: `python -m app` in `backend/`. Load demo data into your account with `python -m scripts.seed_database --owner you@example.com`.
 2. The defaults allow `http://localhost:3000` and `http://localhost:5173`. For another origin set `PRIORIX_CORS_ORIGINS` in `.env` and restart.
-3. Open the frontend and API through `localhost` or `127.0.0.1`. With `PRIORIX_LOCAL_ONLY=true` other hosts receive 403.
+3. Open the frontend and API through the same name, `localhost`; the sign-in cookie is not sent between `localhost` and `127.0.0.1`. With `PRIORIX_LOCAL_ONLY=true` other hosts receive 403.
 4. Generate types: `npx openapi-typescript http://127.0.0.1:8000/openapi.json -o src/api/schema.d.ts`.
    The large review responses are plain objects in the schema, so use the field tables in [API_DOCUMENTATION.md](API_DOCUMENTATION.md).
 
 ## Client
 
 ```ts
-const BASE = import.meta.env.VITE_API_URL ?? "http://127.0.0.1:8000";
+const BASE = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
 
 export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   const json = init.body && !(init.body instanceof FormData);
-  const response = await fetch(BASE + path, { ...init, headers: json ? { "Content-Type": "application/json" } : {} });
+  const response = await fetch(BASE + path, { ...init, credentials: "include", headers: json ? { "Content-Type": "application/json" } : {} });
   const body = await response.json();
   if (!response.ok) throw Object.assign(new Error(body.error.message), body.error, { status: response.status });
   return body;
@@ -32,6 +32,7 @@ export const upload = (file: File) => {
 
 | Screen | Calls |
 |---|---|
+| Sign in | `GET /auth/session` first; `POST /auth/login`, `/auth/signup`, `/auth/logout`. Any 401 `not_signed_in` means the sign-in ended |
 | Dashboard | `GET /dashboard`, `GET /ready` for a status badge |
 | Inbox | `GET /emails` with filters; `sort=priority&order=desc` |
 | Email review | `GET /emails/{id}`, `/explain`, `/similar` |

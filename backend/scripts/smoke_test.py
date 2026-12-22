@@ -1,10 +1,13 @@
 """End-to-end check against a running server: `python -m scripts.smoke_test --url http://127.0.0.1:8000`.
 
+Signs in as the administrator given with --email; the password is asked for, or read from PRIORIX_SMOKE_PASSWORD.
 Uses unique message IDs. It adds a few fictional emails and one disabled category to the server's database.
 """
 from __future__ import annotations
 
 import argparse
+import getpass
+import os
 import sys
 import uuid
 
@@ -14,7 +17,12 @@ import httpx
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--url", default="http://127.0.0.1:8000")
-    client = httpx.Client(base_url=parser.parse_args().url, timeout=60)
+    parser.add_argument("--email", required=True)
+    args = parser.parse_args()
+    client = httpx.Client(base_url=args.url, timeout=60)
+    password = os.environ.get("PRIORIX_SMOKE_PASSWORD") or getpass.getpass(f"Password for {args.email}: ")
+    if (login := client.post("/api/v1/auth/login", json={"email": args.email, "password": password})).status_code != 200:
+        raise SystemExit(login.json()["error"]["message"])
     run, results = uuid.uuid4().hex[:8], []
 
     def check(name: str, passed: bool, detail="") -> None:

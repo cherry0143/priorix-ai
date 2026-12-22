@@ -37,7 +37,8 @@ It found 6 of 15 hidden critical emails, so it must not be used as an emergency 
 
 ## Limits
 
-A local demonstration: there is no sign-in, so do not expose it publicly with real emails. All demo emails are fictional.
+Each person signs in and sees only their own emails and tasks. Open the app and create the first account before you share a link: that account becomes the administrator, and sign-up then closes.
+Served over plain HTTP on one computer, so it is still a demonstration and not a hardened deployment. All demo emails are fictional.
 
 ## Data
 

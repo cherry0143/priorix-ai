@@ -1,5 +1,5 @@
 """In-memory cosine search over committed emails. Results never include the query email,
-later emails, or anything not yet received at the query time."""
+later emails, other users' emails, or anything not yet received at the query time."""
 from __future__ import annotations
 
 import threading
@@ -26,16 +26,17 @@ class SimilarityIndex:
         self._last_id = 0
         self._count = 0
         self._ids = np.empty(0, dtype=np.int64)
+        self._owners = np.empty(0, dtype=np.int64)
         self._times = np.empty(0, dtype=np.float64)
         self._matrix = np.empty((0, 0), dtype=np.float32)
 
     def refresh(self, session: Session) -> None:
-        """Append emails committed since the last call. Call only after a commit."""
+        """Append emails committed since the last call, for all users. Call only after a commit."""
         with self._lock:
             rows = session.execute(
-                select(Email.id, Email.received_at, Embedding.vector)
+                select(Email.id, Email.owner_id, Email.received_at, Embedding.vector)
                 .join(Embedding, (Embedding.text_hash == Email.text_hash) & (Embedding.model_name == self.model_name))
-                .where(Email.id > self._last_id).order_by(Email.id)
+                .where(Email.id > self._last_id).order_by(Email.id), execution_options={"all_owners": True}
             ).all()
             if not rows:
                 return
@@ -45,10 +46,12 @@ class SimilarityIndex:
                 capacity = max(needed, 2 * len(self._matrix), 256)
                 self._matrix = self._grow(self._matrix, (capacity, vectors.shape[1]))
                 self._ids = self._grow(self._ids, (capacity,))
+                self._owners = self._grow(self._owners, (capacity,))
                 self._times = self._grow(self._times, (capacity,))
             window = slice(self._count, needed)
             self._matrix[window] = vectors
             self._ids[window] = [r.id for r in rows]
+            self._owners[window] = [r.owner_id for r in rows]
             self._times[window] = [r.received_at.timestamp() for r in rows]
             self._count, self._last_id = needed, rows[-1].id
 
@@ -59,7 +62,7 @@ class SimilarityIndex:
             grown[:len(array)] = array
         return grown
 
-    def search(self, vector: np.ndarray, received_before: datetime, exclude_id: int | None,
+    def search(self, owner_id: int, vector: np.ndarray, received_before: datetime, exclude_id: int | None,
                minimum: float, limit: int = 10) -> list[SimilarEmail]:
         with self._lock:
             if not self._count:
@@ -72,7 +75,7 @@ class SimilarityIndex:
                 earlier &= ids != exclude_id
             else:
                 earlier |= times == moment
-            candidates = np.flatnonzero(earlier)
+            candidates = np.flatnonzero(earlier & (self._owners[:self._count] == owner_id))
             if not len(candidates):
                 return []
             scores = self._matrix[candidates] @ vector

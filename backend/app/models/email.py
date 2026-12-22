@@ -6,17 +6,21 @@ from sqlalchemy import JSON, Boolean, Float, ForeignKey, Index, Integer, LargeBi
 from sqlalchemy import UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from app.database import Base, UTCDateTime
+from app.database import Base, Owned, UTCDateTime
 
 
-class Email(Base):
+class Email(Owned, Base):
     __tablename__ = "emails"
-    __table_args__ = (Index("ix_emails_conversation_received", "conversation_id", "received_at"),)
+    __table_args__ = (
+        Index("ix_emails_conversation_received", "conversation_id", "received_at"),
+        UniqueConstraint("owner_id", "ingest_key", name="uq_emails_owner_ingest_key"),
+        UniqueConstraint("owner_id", "message_id", name="uq_emails_owner_message_id"),
+    )
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    # Idempotency key: Message-ID when present, otherwise a hash of the message itself.
-    ingest_key: Mapped[str] = mapped_column(String(80), unique=True)
-    message_id: Mapped[str | None] = mapped_column(String(300), unique=True)
+    # Idempotency key, unique per owner: Message-ID when present, otherwise a hash of the message itself.
+    ingest_key: Mapped[str] = mapped_column(String(80))
+    message_id: Mapped[str | None] = mapped_column(String(300))
     in_reply_to: Mapped[str | None] = mapped_column(String(300), index=True)
     references: Mapped[list] = mapped_column(JSON, default=list)
     sender: Mapped[str] = mapped_column(String(320), index=True)
@@ -81,7 +85,7 @@ class Embedding(Base):
     vector: Mapped[bytes] = mapped_column(LargeBinary)
 
 
-class IngestionJob(Base):
+class IngestionJob(Owned, Base):
     __tablename__ = "ingestion_jobs"
 
     id: Mapped[str] = mapped_column(String(32), primary_key=True)

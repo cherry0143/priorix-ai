@@ -44,7 +44,7 @@ def _counts(session, column) -> list[dict]:
 @router.get("/dashboard", response_model=Dashboard, summary="Operational counts")
 def dashboard(container: ContainerDep, session: SessionDep):
     """Counts of stored predictions; human corrections are counted separately."""
-    now = container.clock.now()
+    now = container.simulation.now(session)
     ids = list(session.scalars(select(Conversation.id)))
     # During a simulation, a case whose first message is still in the future does not exist yet.
     started = [c for c in load_cases(session, ids).values() if any(m.received_at <= now for m in c.messages)]

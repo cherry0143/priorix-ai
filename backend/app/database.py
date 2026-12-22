@@ -1,16 +1,34 @@
-"""SQLAlchemy engine, session factory and shared column types."""
+"""SQLAlchemy engine, migrations, shared column types and per-user data separation."""
 from __future__ import annotations
 
+import logging
+import sqlite3
+from contextlib import closing
 from datetime import datetime, timezone
+from pathlib import Path
 
-from sqlalchemy import DateTime, Engine, create_engine, event
-from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
+from alembic import command
+from alembic.config import Config
+from alembic.runtime.migration import MigrationContext
+from alembic.script import ScriptDirectory
+from sqlalchemy import DateTime, Engine, ForeignKey, create_engine, event, inspect, select
+from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, sessionmaker, with_loader_criteria
 from sqlalchemy.pool import StaticPool
 from sqlalchemy.types import TypeDecorator
 
 
+logger = logging.getLogger("priorix")
+BASELINE = "0001"  # the schema of databases created before migrations existed
+
+
 class Base(DeclarativeBase):
     pass
+
+
+class Owned:
+    """A row that belongs to one user. See `_only_own_rows`."""
+
+    owner_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
 
 
 class UTCDateTime(TypeDecorator):
@@ -50,11 +68,78 @@ def build_engine(url: str) -> Engine:
     return engine
 
 
+def _only_own_rows(state) -> None:
+    """Restrict every ORM query to the session's user, so a route cannot forget to.
+
+    Covers emails, conversations, uploads, tasks and corrections. Other rows (predictions, entities,
+    events) are only ever looked up through one of those. Without a user, nothing is returned.
+    Code that must see all users says so with `execution_options(all_owners=True)`.
+    """
+    if state.is_column_load or state.is_relationship_load or state.execution_options.get("all_owners"):
+        return
+    from app.models import Conversation, Email, Feedback, IngestionJob, Workflow
+
+    owner = state.session.info.get("owner_id")
+    own_emails = select(Email.id).where(Email.owner_id == owner)
+    state.statement = state.statement.options(
+        *(with_loader_criteria(model, model.owner_id == owner, include_aliases=True) for model in (Email, Conversation, IngestionJob)),
+        *(with_loader_criteria(model, model.email_id.in_(own_emails), include_aliases=True) for model in (Workflow, Feedback)))
+
+
+def _stamp_owner(session: Session, *_) -> None:
+    for row in session.new:
+        if isinstance(row, Owned) and row.owner_id is None:
+            row.owner_id = session.info.get("owner_id")
+
+
 def build_session_factory(engine: Engine) -> sessionmaker[Session]:
-    return sessionmaker(engine, expire_on_commit=False)
+    factory = sessionmaker(engine, expire_on_commit=False)
+    event.listen(factory, "do_orm_execute", _only_own_rows)
+    event.listen(factory, "before_flush", _stamp_owner)
+    return factory
+
+
+def _back_up(engine: Engine, revision: str) -> None:
+    path = engine.url.database
+    if engine.dialect.name != "sqlite" or not path or path == ":memory:":
+        return
+    source = Path(path)
+    target = source.with_name(f"{source.stem}-before-{revision}-{datetime.now():%Y%m%d-%H%M%S}.db")
+    with closing(sqlite3.connect(source)) as old, closing(sqlite3.connect(target)) as new:
+        old.backup(new)
+    logger.warning("Database will be upgraded. A copy was saved as %s", target)
 
 
 def init_database(engine: Engine) -> None:
-    from app import models  # noqa: F401  (registers every table)
-
-    Base.metadata.create_all(engine)
+    """Create the tables, or upgrade an older database after saving a copy of it."""
+    config = Config()
+    config.set_main_option("script_location", str(Path(__file__).parent / "migrations"))
+    latest = ScriptDirectory.from_config(config).get_current_head()
+    with engine.connect() as connection:
+        current = MigrationContext.configure(connection).get_current_revision()
+        if current == latest:
+            return
+        existing = inspect(connection).has_table("emails")
+        connection.rollback()
+        if existing:
+            _back_up(engine, latest)
+        sqlite = engine.dialect.name == "sqlite"
+        if sqlite:  # rebuilding a table drops the old one, which must not touch rows that refer to it
+            connection.exec_driver_sql("PRAGMA foreign_keys=OFF")
+            connection.commit()
+            connection.exec_driver_sql("BEGIN IMMEDIATE")  # all or nothing; the driver would otherwise commit each table change
+        config.attributes["connection"] = connection
+        try:
+            if existing and current is None:
+                command.stamp(config, BASELINE)
+            command.upgrade(config, "head")
+            if sqlite and (broken := connection.exec_driver_sql("PRAGMA foreign_key_check").fetchall()):
+                raise RuntimeError(f"Database upgrade stopped: {len(broken)} rows refer to missing rows")
+            connection.commit()
+        except BaseException:
+            connection.rollback()
+            raise
+        finally:
+            if sqlite:
+                connection.exec_driver_sql("PRAGMA foreign_keys=ON")
+                connection.commit()

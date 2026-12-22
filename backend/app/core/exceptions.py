@@ -17,6 +17,26 @@ class NotFoundError(PriorixError):
     code = "not_found"
 
 
+class NotSignedInError(PriorixError):
+    status_code = 401
+    code = "not_signed_in"
+
+
+class InvalidCredentialsError(PriorixError):
+    status_code = 401
+    code = "invalid_credentials"
+
+
+class ForbiddenError(PriorixError):
+    status_code = 403
+    code = "forbidden"
+
+
+class TooManyAttemptsError(PriorixError):
+    status_code = 429
+    code = "too_many_attempts"
+
+
 class ConflictError(PriorixError):
     status_code = 409
     code = "conflict"
