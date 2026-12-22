@@ -1,0 +1,8 @@
+.DS_Store
+.env
+.env.local
+.vscode/
+.idea/
+
+# Private evaluation notes, kept on this computer only
+PRIORIX_AI_First_Evaluation_QA.pdf

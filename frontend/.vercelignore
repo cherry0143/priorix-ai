@@ -1,0 +1,12 @@
+node_modules
+dist
+dist-share
+test-results
+.e2e
+.e2e-dist
+.env
+.env.*
+!.env.example
+e2e
+src/tests
+playwright.config.ts

@@ -1,0 +1,26 @@
+{
+    "status": "ready",
+    "components": {
+        "database": {
+            "ready": true
+        },
+        "classification_model": {
+            "ready": true,
+            "version": "classifier-20261222T084559-9b79c32c",
+            "trained_on_real_dataset": true
+        },
+        "priority_model": {
+            "ready": true,
+            "version": "priority-20261222T084621-98f88ce3",
+            "trained_on_real_dataset": true
+        },
+        "nlp_model": {
+            "ready": true,
+            "model": "en_core_web_sm"
+        },
+        "embedding_model": {
+            "ready": true,
+            "model": "sentence-transformers/all-MiniLM-L6-v2"
+        }
+    }
+}

@@ -1,0 +1,20 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+.env
+*.db
+*.db-shm
+*.db-wal
+
+# Dataset contents are CC-BY-NC and are not redistributed; splits and reports hold IDs and counts only.
+data/raw/*
+data/processed/*
+data/fixture_run/
+!data/**/.gitkeep
+
+# Fitted vocabularies derive from the dataset; retrain locally.
+artifacts/models/*
+!artifacts/models/.gitkeep

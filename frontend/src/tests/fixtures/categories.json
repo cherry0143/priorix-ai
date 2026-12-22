@@ -1,0 +1,171 @@
+[
+    {
+        "id": 5,
+        "name": "Billing and Payments",
+        "description": "Invoices, charges, refunds and payment problems",
+        "example_phrases": [
+            "Please send a copy of the invoice",
+            "I was charged twice and want a refund",
+            "Payment for the invoice is pending"
+        ],
+        "default_department": "Finance",
+        "default_action": "Verify transaction",
+        "sla_hours": 48.0,
+        "is_active": true,
+        "created_at": "2026-12-22T09:20:04.384472Z",
+        "updated_at": "2026-12-22T09:20:04.384472Z"
+    },
+    {
+        "id": 3,
+        "name": "Customer Service",
+        "description": "Complaints, feedback and account assistance for customers",
+        "example_phrases": [
+            "I am unhappy with the service I received",
+            "Please update my customer details"
+        ],
+        "default_department": "Customer Service",
+        "default_action": "Respond to the customer",
+        "sla_hours": 48.0,
+        "is_active": true,
+        "created_at": "2026-12-22T09:20:04.384472Z",
+        "updated_at": "2026-12-22T09:20:04.384472Z"
+    },
+    {
+        "id": 10,
+        "name": "General Inquiry",
+        "description": "General questions that fit no other category",
+        "example_phrases": [
+            "What are your office hours?",
+            "General information for everyone"
+        ],
+        "default_department": "Administration",
+        "default_action": "Review and route manually",
+        "sla_hours": 72.0,
+        "is_active": true,
+        "created_at": "2026-12-22T09:20:04.384472Z",
+        "updated_at": "2026-12-22T09:20:04.384472Z"
+    },
+    {
+        "id": 9,
+        "name": "Human Resources",
+        "description": "Leave, payroll, recruitment and employee matters",
+        "example_phrases": [
+            "I would like to apply for leave",
+            "There is a mistake in my salary slip",
+            "Submit your tax documents to HR"
+        ],
+        "default_department": "HR",
+        "default_action": "Review employee request",
+        "sla_hours": 72.0,
+        "is_active": true,
+        "created_at": "2026-12-22T09:20:04.384472Z",
+        "updated_at": "2026-12-22T09:20:04.384472Z"
+    },
+    {
+        "id": 4,
+        "name": "IT Support",
+        "description": "Internal IT needs such as access, passwords, devices and networks",
+        "example_phrases": [
+            "Please give me access to the shared folder",
+            "My laptop cannot connect to the VPN"
+        ],
+        "default_department": "IT",
+        "default_action": "Create IT helpdesk ticket",
+        "sla_hours": 24.0,
+        "is_active": true,
+        "created_at": "2026-12-22T09:20:04.384472Z",
+        "updated_at": "2026-12-22T09:20:04.384472Z"
+    },
+    {
+        "id": 11,
+        "name": "Procurement",
+        "description": "Vendor onboarding, purchase orders, tenders and supplier contracts",
+        "example_phrases": [
+            "Request to register our company as an approved supplier",
+            "Please issue the purchase order for the approved quotation",
+            "Submission of vendor documents for a tender",
+            "Delivery status of goods ordered under our purchase order"
+        ],
+        "default_department": "Procurement",
+        "default_action": "Verify vendor request",
+        "sla_hours": 72.0,
+        "is_active": true,
+        "created_at": "2026-12-22T09:20:04.384472Z",
+        "updated_at": "2026-12-22T09:20:04.384472Z"
+    },
+    {
+        "id": 2,
+        "name": "Product Support",
+        "description": "Help with using, configuring or understanding a product",
+        "example_phrases": [
+            "How do I use this feature?",
+            "Where is this option in the product?"
+        ],
+        "default_department": "Product",
+        "default_action": "Assign a product specialist",
+        "sla_hours": 48.0,
+        "is_active": true,
+        "created_at": "2026-12-22T09:20:04.384472Z",
+        "updated_at": "2026-12-22T09:20:04.384472Z"
+    },
+    {
+        "id": 6,
+        "name": "Returns and Exchanges",
+        "description": "Returning, exchanging or replacing purchased goods",
+        "example_phrases": [
+            "The item arrived damaged, please replace it",
+            "I want to return my order"
+        ],
+        "default_department": "Operations",
+        "default_action": "Verify return eligibility",
+        "sla_hours": 72.0,
+        "is_active": true,
+        "created_at": "2026-12-22T09:20:04.384472Z",
+        "updated_at": "2026-12-22T09:20:04.384472Z"
+    },
+    {
+        "id": 8,
+        "name": "Sales and Pre-Sales",
+        "description": "Pricing, quotations, demos and purchase enquiries",
+        "example_phrases": [
+            "Please send a quotation for your product",
+            "We would like a product demo and pricing"
+        ],
+        "default_department": "Sales",
+        "default_action": "Assign representative",
+        "sla_hours": 48.0,
+        "is_active": true,
+        "created_at": "2026-12-22T09:20:04.384472Z",
+        "updated_at": "2026-12-22T09:20:04.384472Z"
+    },
+    {
+        "id": 7,
+        "name": "Service Outages and Maintenance",
+        "description": "Service disruption, downtime and maintenance",
+        "example_phrases": [
+            "The service is down for all users",
+            "The website has been unreachable since morning"
+        ],
+        "default_department": "IT",
+        "default_action": "Open an incident",
+        "sla_hours": 8.0,
+        "is_active": true,
+        "created_at": "2026-12-22T09:20:04.384472Z",
+        "updated_at": "2026-12-22T09:20:04.384472Z"
+    },
+    {
+        "id": 1,
+        "name": "Technical Support",
+        "description": "Errors, crashes and malfunctions in software or devices",
+        "example_phrases": [
+            "The application shows an error and crashes",
+            "A feature stopped working after the update"
+        ],
+        "default_department": "IT",
+        "default_action": "Create support ticket",
+        "sla_hours": 24.0,
+        "is_active": true,
+        "created_at": "2026-12-22T09:20:04.384472Z",
+        "updated_at": "2026-12-22T09:20:04.384472Z"
+    }
+]

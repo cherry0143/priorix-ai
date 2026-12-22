@@ -1,0 +1,354 @@
+{
+    "id": 220,
+    "email": {
+        "message_id": "<m0170.b5cbe3f5@example.com>",
+        "sender": "lakshmi.patel@example.com",
+        "recipients": [
+            "accounts@example.com"
+        ],
+        "subject": "Repeated debits",
+        "body": "Hello,\n\nCustomers are being charged twice for every order since the gateway change. We have about 300 complaints on social media.\n\nLakshmi Patel\nKaveri Instruments",
+        "received_at": "2026-12-07T06:56:00Z",
+        "is_auto_reply": false
+    },
+    "prediction": {
+        "id": 220,
+        "category": "Technical Support",
+        "department": "IT",
+        "category_engine": "trained_classifier",
+        "category_details": {
+            "probability": 0.2149,
+            "margin": 0.0073,
+            "semantic_similarity": 0.4836,
+            "alternatives": [
+                {
+                    "category": "Product Support",
+                    "probability": 0.2076
+                },
+                {
+                    "category": "Billing and Payments",
+                    "probability": 0.1808
+                },
+                {
+                    "category": "Customer Service",
+                    "probability": 0.1301
+                }
+            ],
+            "policy": "Highest calibrated probability; review below 0.35 or margin below 0.2",
+            "model_evidence": [
+                {
+                    "term": "are being",
+                    "contribution": 0.1218,
+                    "original_phrase": "are being"
+                },
+                {
+                    "term": "being",
+                    "contribution": 0.0746,
+                    "original_phrase": "being"
+                },
+                {
+                    "term": "media",
+                    "contribution": 0.0683,
+                    "original_phrase": "media"
+                },
+                {
+                    "term": "instruments",
+                    "contribution": 0.0664,
+                    "original_phrase": "Instruments"
+                },
+                {
+                    "term": "social media",
+                    "contribution": 0.0639,
+                    "original_phrase": "social media"
+                },
+                {
+                    "term": "repeated",
+                    "contribution": 0.0633,
+                    "original_phrase": "Repeated"
+                },
+                {
+                    "term": "social",
+                    "contribution": 0.0566,
+                    "original_phrase": "social"
+                },
+                {
+                    "term": "have",
+                    "contribution": 0.0383,
+                    "original_phrase": "have"
+                }
+            ]
+        },
+        "classifier_version": "classifier-20261222T084559-9b79c32c",
+        "priority": {
+            "level": "CRITICAL",
+            "score": 86.33,
+            "raw_score": 45.5,
+            "factors": {
+                "ml_urgency": {
+                    "points": 15.5,
+                    "max_points": 25,
+                    "explanation": "Expected urgency = P(high) + 0.5 x P(medium)",
+                    "evidence": [
+                        {
+                            "type": "model",
+                            "probabilities": {
+                                "high": 0.4634,
+                                "low": 0.2236,
+                                "medium": 0.313
+                            }
+                        }
+                    ],
+                    "enabled": true
+                },
+                "business_impact": {
+                    "points": 25.0,
+                    "max_points": 25,
+                    "explanation": "Strongest impact signal, +0.1 for each further distinct signal",
+                    "evidence": [
+                        {
+                            "type": "rule",
+                            "signal": "payment_failure_at_scale",
+                            "phrase": "Customers are being charged twice",
+                            "evidence": "Customers are being charged twice for every order since the gateway change.",
+                            "severity": 1.0,
+                            "critical": true
+                        },
+                        {
+                            "type": "rule",
+                            "signal": "money_wrongly_taken_or_owed",
+                            "phrase": "charged twice",
+                            "evidence": "Customers are being charged twice for every order since the gateway change.",
+                            "severity": 0.35,
+                            "critical": false
+                        }
+                    ],
+                    "enabled": true
+                },
+                "deadline": {
+                    "points": 0.0,
+                    "max_points": 20,
+                    "explanation": "No requested deadline found",
+                    "evidence": [],
+                    "enabled": true
+                },
+                "follow_ups": {
+                    "points": 0.0,
+                    "max_points": 15,
+                    "explanation": "0 unresolved follow-up(s)",
+                    "evidence": [],
+                    "enabled": true
+                },
+                "unresolved_duration": {
+                    "points": 0.0,
+                    "max_points": 10,
+                    "explanation": "Open for 0.0 h against an SLA of 24 h",
+                    "evidence": [],
+                    "enabled": true
+                },
+                "escalation": {
+                    "points": 5.0,
+                    "max_points": 5,
+                    "explanation": "Escalation language",
+                    "evidence": [
+                        {
+                            "type": "rule",
+                            "signal": "escalation_request",
+                            "phrase": "social media",
+                            "evidence": "We have about 300 complaints on social media."
+                        }
+                    ],
+                    "enabled": true
+                }
+            },
+            "applied_rules": [
+                {
+                    "rule": "major_impact",
+                    "effect": "At least HIGH",
+                    "changed_score": true,
+                    "from": 45.5,
+                    "to": 61.33,
+                    "reason": "Major impact signal",
+                    "depends_on": [
+                        "business_impact"
+                    ],
+                    "evidence": "Customers are being charged twice for every order since the gateway change."
+                },
+                {
+                    "rule": "severe_operational_risk",
+                    "effect": "At least CRITICAL",
+                    "changed_score": true,
+                    "from": 61.33,
+                    "to": 86.33,
+                    "reason": "Severe risk: payment failure at scale",
+                    "depends_on": [
+                        "business_impact"
+                    ],
+                    "evidence": "Customers are being charged twice for every order since the gateway change."
+                }
+            ],
+            "fake_urgency": false,
+            "hidden_critical": true,
+            "calculated_for": "2026-12-07T06:56:00+00:00",
+            "source_priority_model": {
+                "label": "high",
+                "probabilities": {
+                    "high": 0.46340607455072924,
+                    "low": 0.22356475728340558,
+                    "medium": 0.31302916816586523
+                },
+                "model_evidence": [
+                    {
+                        "term": "twice",
+                        "contribution": 0.1377,
+                        "original_phrase": "twice"
+                    },
+                    {
+                        "term": "instruments",
+                        "contribution": 0.1315,
+                        "original_phrase": "Instruments"
+                    },
+                    {
+                        "term": "repeated",
+                        "contribution": 0.1307,
+                        "original_phrase": "Repeated"
+                    },
+                    {
+                        "term": "charged",
+                        "contribution": 0.1116,
+                        "original_phrase": "charged"
+                    },
+                    {
+                        "term": "being",
+                        "contribution": 0.103,
+                        "original_phrase": "being"
+                    },
+                    {
+                        "term": "are being",
+                        "contribution": 0.0954,
+                        "original_phrase": "are being"
+                    },
+                    {
+                        "term": "charged twice",
+                        "contribution": 0.0933,
+                        "original_phrase": "charged twice"
+                    },
+                    {
+                        "term": "customers",
+                        "contribution": 0.0915,
+                        "original_phrase": "Customers"
+                    }
+                ],
+                "version": "priority-20261222T084621-98f88ce3"
+            }
+        },
+        "predicted_at": "2026-12-22T09:20:06.999171Z",
+        "needs_review": true,
+        "review_reasons": [
+            "Category is uncertain (probability 0.21, margin 0.01)",
+            "Severe operational risk: confirm immediately"
+        ]
+    },
+    "current_priority": {
+        "level": "CRITICAL",
+        "score": 86.33
+    },
+    "effective": {
+        "category": {
+            "value": "Technical Support",
+            "source": "prediction",
+            "predicted_value": "Technical Support",
+            "override_reason": null,
+            "overridden_at": null
+        },
+        "priority": {
+            "value": "CRITICAL",
+            "source": "prediction",
+            "predicted_value": "CRITICAL",
+            "override_reason": null,
+            "overridden_at": null
+        },
+        "department": {
+            "value": "IT",
+            "source": "prediction",
+            "predicted_value": "IT",
+            "override_reason": null,
+            "overridden_at": null
+        }
+    },
+    "entities": {
+        "names": [
+            {
+                "entity_type": "PERSON",
+                "original_value": "Lakshmi Patel",
+                "normalized_value": "Lakshmi Patel",
+                "evidence": "Lakshmi Patel",
+                "field": "body",
+                "start": 131,
+                "end": 144,
+                "method": "closing_line_rule",
+                "attributes": {}
+            }
+        ],
+        "organizations": [
+            {
+                "entity_type": "ORGANIZATION",
+                "original_value": "Kaveri Instruments",
+                "normalized_value": "Kaveri Instruments",
+                "evidence": "Kaveri Instruments",
+                "field": "body",
+                "start": 145,
+                "end": 163,
+                "method": "spacy",
+                "attributes": {}
+            }
+        ],
+        "locations": [],
+        "dates": [],
+        "deadlines": [],
+        "reference_numbers": [],
+        "monetary_amounts": [],
+        "email_addresses": []
+    },
+    "requested_actions": [],
+    "workflows": [
+        {
+            "id": 141,
+            "action_type": "incident_response",
+            "department": "Finance",
+            "recommended_action": "Open a payment incident with the gateway provider",
+            "evidence": "Customers are being charged twice for every order since the gateway change.",
+            "source": "critical_risk_rule",
+            "state": "CLASSIFIED",
+            "assignee": null
+        }
+    ],
+    "conversation": {
+        "id": 170,
+        "match_type": "SIMILAR",
+        "match_evidence": [
+            {
+                "type": "semantic",
+                "email_id": 185,
+                "detail": "Similar wording (cosine 0.96) but a different case or participant"
+            }
+        ],
+        "as_of": "2026-12-07T06:56:00Z",
+        "message_count": 1,
+        "customer_follow_ups": 0,
+        "first_message_at": "2026-12-07T06:56:00Z",
+        "last_message_at": "2026-12-07T06:56:00Z",
+        "unresolved_hours": 0.0,
+        "status": "OPEN",
+        "status_changed_at": null,
+        "related_reference_ids": [],
+        "participants": [
+            "lakshmi.patel@example.com"
+        ]
+    },
+    "duplicate": {
+        "is_duplicate": false,
+        "duplicate_of": null,
+        "reason": null
+    },
+    "feedback_count": 0
+}

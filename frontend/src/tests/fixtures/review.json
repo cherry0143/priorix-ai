@@ -1,0 +1,348 @@
+{
+    "id": 94,
+    "email": {
+        "message_id": "<m0096.ac2a4f71@example.com>",
+        "sender": "aarav.nair@example.com",
+        "recipients": [
+            "hr@example.com"
+        ],
+        "subject": "Full and final settlement",
+        "body": "Dear HR,\n\nMy last working day was 31 October and my settlement has not been paid. Employee code EMP-74866. Please process the payment.\n\nAarav Nair",
+        "received_at": "2026-11-23T06:19:00Z",
+        "is_auto_reply": false
+    },
+    "prediction": {
+        "id": 94,
+        "category": "Human Resources",
+        "department": "HR",
+        "category_engine": "trained_classifier",
+        "category_details": {
+            "probability": 0.3646,
+            "margin": 0.0164,
+            "semantic_similarity": 0.435,
+            "alternatives": [
+                {
+                    "category": "Billing and Payments",
+                    "probability": 0.3482
+                },
+                {
+                    "category": "Product Support",
+                    "probability": 0.0673
+                },
+                {
+                    "category": "IT Support",
+                    "probability": 0.0591
+                }
+            ],
+            "policy": "Highest calibrated probability; review below 0.35 or margin below 0.2",
+            "model_evidence": [
+                {
+                    "term": "employee",
+                    "contribution": 1.1189,
+                    "original_phrase": "Employee"
+                },
+                {
+                    "term": "hr",
+                    "contribution": 0.6132,
+                    "original_phrase": "HR"
+                },
+                {
+                    "term": "process",
+                    "contribution": 0.0827,
+                    "original_phrase": "process"
+                },
+                {
+                    "term": "day",
+                    "contribution": 0.0736,
+                    "original_phrase": "day"
+                },
+                {
+                    "term": "has",
+                    "contribution": 0.0526,
+                    "original_phrase": "has"
+                },
+                {
+                    "term": "was",
+                    "contribution": 0.0434,
+                    "original_phrase": "was"
+                },
+                {
+                    "term": "my",
+                    "contribution": 0.0061,
+                    "original_phrase": "My"
+                },
+                {
+                    "term": "not been",
+                    "contribution": 0.0021,
+                    "original_phrase": "not been"
+                }
+            ]
+        },
+        "classifier_version": "classifier-20261222T084559-9b79c32c",
+        "priority": {
+            "level": "MEDIUM",
+            "score": 31.73,
+            "raw_score": 27.02,
+            "factors": {
+                "ml_urgency": {
+                    "points": 13.27,
+                    "max_points": 25,
+                    "explanation": "Expected urgency = P(high) + 0.5 x P(medium)",
+                    "evidence": [
+                        {
+                            "type": "model",
+                            "probabilities": {
+                                "high": 0.3532,
+                                "low": 0.2915,
+                                "medium": 0.3553
+                            }
+                        }
+                    ],
+                    "enabled": true
+                },
+                "business_impact": {
+                    "points": 13.75,
+                    "max_points": 25,
+                    "explanation": "Strongest impact signal, +0.1 for each further distinct signal",
+                    "evidence": [
+                        {
+                            "type": "rule",
+                            "signal": "salary_or_dues_not_received",
+                            "phrase": "settlement has not been paid",
+                            "evidence": "My last working day was 31 October and my settlement has not been paid.",
+                            "severity": 0.55,
+                            "critical": false
+                        }
+                    ],
+                    "enabled": true
+                },
+                "deadline": {
+                    "points": 0.0,
+                    "max_points": 20,
+                    "explanation": "No requested deadline found",
+                    "evidence": [],
+                    "enabled": true
+                },
+                "follow_ups": {
+                    "points": 0.0,
+                    "max_points": 15,
+                    "explanation": "0 unresolved follow-up(s)",
+                    "evidence": [],
+                    "enabled": true
+                },
+                "unresolved_duration": {
+                    "points": 0.0,
+                    "max_points": 10,
+                    "explanation": "Open for 0.0 h against an SLA of 72 h",
+                    "evidence": [],
+                    "enabled": true
+                },
+                "escalation": {
+                    "points": 0.0,
+                    "max_points": 5,
+                    "explanation": "No escalation language",
+                    "evidence": [],
+                    "enabled": true
+                }
+            },
+            "applied_rules": [
+                {
+                    "rule": "actionable_request",
+                    "effect": "At least MEDIUM",
+                    "changed_score": true,
+                    "from": 27.02,
+                    "to": 31.73,
+                    "reason": "The sender asks for an action",
+                    "depends_on": [],
+                    "evidence": null
+                }
+            ],
+            "fake_urgency": false,
+            "hidden_critical": false,
+            "calculated_for": "2026-11-23T06:19:00+00:00",
+            "source_priority_model": {
+                "label": "medium",
+                "probabilities": {
+                    "high": 0.35323103148040713,
+                    "low": 0.29149379064632175,
+                    "medium": 0.3552751778732711
+                },
+                "model_evidence": [
+                    {
+                        "term": "not been",
+                        "contribution": 0.1611,
+                        "original_phrase": "not been"
+                    },
+                    {
+                        "term": "the payment",
+                        "contribution": 0.1138,
+                        "original_phrase": "the payment"
+                    },
+                    {
+                        "term": "my",
+                        "contribution": 0.0795,
+                        "original_phrase": "My"
+                    },
+                    {
+                        "term": "code",
+                        "contribution": 0.0784,
+                        "original_phrase": "code"
+                    },
+                    {
+                        "term": "payment",
+                        "contribution": 0.04,
+                        "original_phrase": "payment"
+                    },
+                    {
+                        "term": "been",
+                        "contribution": 0.0379,
+                        "original_phrase": "been"
+                    },
+                    {
+                        "term": "and",
+                        "contribution": 0.0293,
+                        "original_phrase": "and"
+                    },
+                    {
+                        "term": "dear",
+                        "contribution": 0.0201,
+                        "original_phrase": "Dear"
+                    }
+                ],
+                "version": "priority-20261222T084621-98f88ce3"
+            }
+        },
+        "predicted_at": "2026-12-22T09:20:05.639963Z",
+        "needs_review": true,
+        "review_reasons": [
+            "Category is uncertain (probability 0.36, margin 0.02)"
+        ]
+    },
+    "current_priority": {
+        "level": "MEDIUM",
+        "score": 31.73
+    },
+    "effective": {
+        "category": {
+            "value": "Human Resources",
+            "source": "prediction",
+            "predicted_value": "Human Resources",
+            "override_reason": null,
+            "overridden_at": null
+        },
+        "priority": {
+            "value": "MEDIUM",
+            "source": "prediction",
+            "predicted_value": "MEDIUM",
+            "override_reason": null,
+            "overridden_at": null
+        },
+        "department": {
+            "value": "HR",
+            "source": "prediction",
+            "predicted_value": "HR",
+            "override_reason": null,
+            "overridden_at": null
+        }
+    },
+    "entities": {
+        "names": [
+            {
+                "entity_type": "PERSON",
+                "original_value": "Aarav Nair",
+                "normalized_value": "Aarav Nair",
+                "evidence": "Aarav Nair",
+                "field": "body",
+                "start": 136,
+                "end": 146,
+                "method": "closing_line_rule",
+                "attributes": {}
+            }
+        ],
+        "organizations": [],
+        "locations": [],
+        "dates": [
+            {
+                "entity_type": "DATE",
+                "original_value": "31 October",
+                "normalized_value": "2026-10-31T18:29:00+00:00",
+                "evidence": "My last working day was 31 October and my settlement has not been paid.",
+                "field": "body",
+                "start": 34,
+                "end": 44,
+                "method": "dateparser",
+                "attributes": {
+                    "role": "HISTORICAL_DATE",
+                    "has_time": false,
+                    "ambiguous": true,
+                    "expression": "explicit"
+                }
+            }
+        ],
+        "deadlines": [],
+        "reference_numbers": [
+            {
+                "entity_type": "REFERENCE_ID",
+                "original_value": "EMP-74866",
+                "normalized_value": "EMP-74866",
+                "evidence": "Employee code EMP-74866.",
+                "field": "body",
+                "start": 96,
+                "end": 105,
+                "method": "regex",
+                "attributes": {}
+            }
+        ],
+        "monetary_amounts": [],
+        "email_addresses": []
+    },
+    "requested_actions": [
+        {
+            "action_type": "process_payment",
+            "evidence": "Please process the payment.",
+            "phrase": "process the payment",
+            "field": "body",
+            "start": 114,
+            "end": 133,
+            "method": "intent_rule"
+        }
+    ],
+    "workflows": [
+        {
+            "id": 66,
+            "action_type": "process_payment",
+            "department": "Finance",
+            "recommended_action": "Verify and schedule the payment for approval",
+            "evidence": "Please process the payment.",
+            "source": "action_rule",
+            "state": "CLASSIFIED",
+            "assignee": null
+        }
+    ],
+    "conversation": {
+        "id": 66,
+        "match_type": "UNRELATED",
+        "match_evidence": [],
+        "as_of": "2026-12-08T06:19:00Z",
+        "message_count": 5,
+        "customer_follow_ups": 3,
+        "first_message_at": "2026-11-23T06:19:00Z",
+        "last_message_at": "2026-12-08T06:19:00Z",
+        "unresolved_hours": 360.0,
+        "status": "OPEN",
+        "status_changed_at": null,
+        "related_reference_ids": [
+            "EMP-74866"
+        ],
+        "participants": [
+            "aarav.nair@example.com",
+            "hr@example.com"
+        ]
+    },
+    "duplicate": {
+        "is_duplicate": false,
+        "duplicate_of": null,
+        "reason": null
+    },
+    "feedback_count": 0
+}

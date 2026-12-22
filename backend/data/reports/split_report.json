@@ -1,0 +1,92 @@
+{
+  "seed": 42,
+  "evaluation_round": 2,
+  "counts": {
+    "train": 13015,
+    "test": 1777,
+    "validation": 1545
+  },
+  "shares": {
+    "train": 0.7967,
+    "test": 0.1088,
+    "validation": 0.0946
+  },
+  "groups_per_split": {
+    "test": 782,
+    "train": 5450,
+    "validation": 784
+  },
+  "largest_group_per_split": {
+    "test": 133,
+    "train": 1281,
+    "validation": 49
+  },
+  "queue_share_by_split": {
+    "test": {
+      "Billing and Payments": 0.0962,
+      "Customer Service": 0.1412,
+      "General Inquiry": 0.0152,
+      "Human Resources": 0.0242,
+      "IT Support": 0.1165,
+      "Product Support": 0.1863,
+      "Returns and Exchanges": 0.0518,
+      "Sales and Pre-Sales": 0.0349,
+      "Service Outages and Maintenance": 0.0428,
+      "Technical Support": 0.2909
+    },
+    "train": {
+      "Billing and Payments": 0.0997,
+      "Customer Service": 0.1489,
+      "General Inquiry": 0.0134,
+      "Human Resources": 0.0215,
+      "IT Support": 0.1192,
+      "Product Support": 0.1885,
+      "Returns and Exchanges": 0.048,
+      "Sales and Pre-Sales": 0.0302,
+      "Service Outages and Maintenance": 0.0406,
+      "Technical Support": 0.2898
+    },
+    "validation": {
+      "Billing and Payments": 0.0816,
+      "Customer Service": 0.143,
+      "General Inquiry": 0.022,
+      "Human Resources": 0.0162,
+      "IT Support": 0.1184,
+      "Product Support": 0.1871,
+      "Returns and Exchanges": 0.0667,
+      "Sales and Pre-Sales": 0.0375,
+      "Service Outages and Maintenance": 0.0382,
+      "Technical Support": 0.2893
+    }
+  },
+  "priority_share_by_split": {
+    "test": {
+      "high": 0.363,
+      "low": 0.2099,
+      "medium": 0.4271
+    },
+    "train": {
+      "high": 0.3946,
+      "low": 0.2041,
+      "medium": 0.4012
+    },
+    "validation": {
+      "high": 0.365,
+      "low": 0.2227,
+      "medium": 0.4123
+    }
+  },
+  "oversized_groups_kept_in_training": [
+    1281,
+    508,
+    393
+  ],
+  "cross_split_overlaps": {
+    "record_id": 0,
+    "text_hash": 0,
+    "duplicate_cluster": 0,
+    "template_group": 0,
+    "group_id": 0
+  },
+  "warnings": []
+}

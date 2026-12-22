@@ -1,0 +1,204 @@
+{
+    "total_emails": 300,
+    "by_priority": [
+        {
+            "name": "LOW",
+            "count": 133
+        },
+        {
+            "name": "MEDIUM",
+            "count": 109
+        },
+        {
+            "name": "CRITICAL",
+            "count": 30
+        },
+        {
+            "name": "HIGH",
+            "count": 28
+        }
+    ],
+    "by_category": [
+        {
+            "name": "IT Support",
+            "count": 63
+        },
+        {
+            "name": "Product Support",
+            "count": 61
+        },
+        {
+            "name": "Billing and Payments",
+            "count": 37
+        },
+        {
+            "name": "Technical Support",
+            "count": 36
+        },
+        {
+            "name": "Returns and Exchanges",
+            "count": 28
+        },
+        {
+            "name": "Customer Service",
+            "count": 22
+        },
+        {
+            "name": "Human Resources",
+            "count": 20
+        },
+        {
+            "name": "Sales and Pre-Sales",
+            "count": 14
+        },
+        {
+            "name": "Procurement",
+            "count": 12
+        },
+        {
+            "name": "Service Outages and Maintenance",
+            "count": 5
+        },
+        {
+            "name": "General Inquiry",
+            "count": 2
+        }
+    ],
+    "by_department": [
+        {
+            "name": "IT",
+            "count": 104
+        },
+        {
+            "name": "Product",
+            "count": 61
+        },
+        {
+            "name": "Finance",
+            "count": 37
+        },
+        {
+            "name": "Operations",
+            "count": 28
+        },
+        {
+            "name": "Customer Service",
+            "count": 22
+        },
+        {
+            "name": "HR",
+            "count": 20
+        },
+        {
+            "name": "Sales",
+            "count": 14
+        },
+        {
+            "name": "Procurement",
+            "count": 12
+        },
+        {
+            "name": "Administration",
+            "count": 2
+        }
+    ],
+    "needs_review": 236,
+    "duplicates": 5,
+    "human_corrections": 0,
+    "conversations": 247,
+    "open_conversations": 234,
+    "critical_unresolved": 30,
+    "deadlines": {
+        "approaching": 0,
+        "overdue": 26,
+        "window_hours": 48
+    },
+    "workflow_states": [
+        {
+            "name": "CLASSIFIED",
+            "count": 199
+        }
+    ],
+    "top_priority_emails": [
+        {
+            "id": 220,
+            "subject": "Repeated debits",
+            "sender": "lakshmi.patel@example.com",
+            "level": "CRITICAL",
+            "score": 86.33,
+            "category": "Technical Support"
+        },
+        {
+            "id": 185,
+            "subject": "Repeated debits",
+            "sender": "nikhil.nair@example.com",
+            "level": "CRITICAL",
+            "score": 86.2,
+            "category": "Product Support"
+        },
+        {
+            "id": 21,
+            "subject": "Billing counters",
+            "sender": "manoj.khan@example.com",
+            "level": "CRITICAL",
+            "score": 85.29,
+            "category": "Billing and Payments"
+        },
+        {
+            "id": 223,
+            "subject": "Billing counters",
+            "sender": "ananya.chatterjee@example.com",
+            "level": "CRITICAL",
+            "score": 85.25,
+            "category": "Billing and Payments"
+        },
+        {
+            "id": 256,
+            "subject": "Production server",
+            "sender": "vikram.rao@example.com",
+            "level": "CRITICAL",
+            "score": 85.1,
+            "category": "Service Outages and Maintenance"
+        },
+        {
+            "id": 72,
+            "subject": "Production server",
+            "sender": "vikram.menon@example.com",
+            "level": "CRITICAL",
+            "score": 85.1,
+            "category": "Service Outages and Maintenance"
+        },
+        {
+            "id": 250,
+            "subject": "Lift",
+            "sender": "rohan.kapoor@example.com",
+            "level": "CRITICAL",
+            "score": 85.02,
+            "category": "Technical Support"
+        },
+        {
+            "id": 112,
+            "subject": "Lift",
+            "sender": "divya.singh@example.com",
+            "level": "CRITICAL",
+            "score": 85.02,
+            "category": "Technical Support"
+        },
+        {
+            "id": 176,
+            "subject": "Table looks empty",
+            "sender": "suresh.rao@example.com",
+            "level": "CRITICAL",
+            "score": 84.93,
+            "category": "Technical Support"
+        },
+        {
+            "id": 161,
+            "subject": "Table looks empty",
+            "sender": "kavya.verma@example.com",
+            "level": "CRITICAL",
+            "score": 84.93,
+            "category": "Technical Support"
+        }
+    ]
+}

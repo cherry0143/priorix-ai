@@ -1,0 +1,156 @@
+{
+  "generated_at": "2026-12-22T08:25:31+00:00",
+  "is_real_dataset": true,
+  "source": {
+    "name": "Tobi-Bueck/customer-support-tickets",
+    "url": "https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets",
+    "revision": "ddf1c81a5475992c4fa6752bf1e8b4e31f07bbeb",
+    "file": "aa_dataset-tickets-multi-lang-5-2-50-version.csv",
+    "sha256": "f187c090e59581c2bbf3aa1377c8db4dd647464ecf2ae51bf8966e42e0ed6bc0",
+    "license": "CC-BY-NC-4.0",
+    "doi": "10.57967/hf/6184"
+  },
+  "sha256": "f187c090e59581c2bbf3aa1377c8db4dd647464ecf2ae51bf8966e42e0ed6bc0",
+  "encoding": "utf-8 (decoded without errors)",
+  "rows": 28587,
+  "columns": [
+    "subject",
+    "body",
+    "answer",
+    "type",
+    "queue",
+    "priority",
+    "language",
+    "version",
+    "tag_1",
+    "tag_2",
+    "tag_3",
+    "tag_4",
+    "tag_5",
+    "tag_6",
+    "tag_7",
+    "tag_8"
+  ],
+  "dtypes": {
+    "subject": "string",
+    "body": "string",
+    "answer": "string",
+    "type": "string",
+    "queue": "string",
+    "priority": "string",
+    "language": "string",
+    "version": "string",
+    "tag_1": "string",
+    "tag_2": "string",
+    "tag_3": "string",
+    "tag_4": "string",
+    "tag_5": "string",
+    "tag_6": "string",
+    "tag_7": "string",
+    "tag_8": "string"
+  },
+  "missing_values": {
+    "subject": 3838,
+    "body": 0,
+    "answer": 7,
+    "type": 0,
+    "queue": 0,
+    "priority": 0,
+    "language": 0,
+    "version": 0,
+    "tag_1": 0,
+    "tag_2": 13,
+    "tag_3": 136,
+    "tag_4": 3058,
+    "tag_5": 14042,
+    "tag_6": 22713,
+    "tag_7": 26547,
+    "tag_8": 28022
+  },
+  "unique_values": {
+    "subject": 24750,
+    "body": 28587,
+    "answer": 28581,
+    "type": 4,
+    "queue": 10,
+    "priority": 3,
+    "language": 2,
+    "version": 3,
+    "tag_1": 116,
+    "tag_2": 257,
+    "tag_3": 393,
+    "tag_4": 555,
+    "tag_5": 603,
+    "tag_6": 576,
+    "tag_7": 428,
+    "tag_8": 225
+  },
+  "languages": {
+    "en": 16338,
+    "de": 12249
+  },
+  "type_distribution_english": {
+    "Incident": 6571,
+    "Request": 4665,
+    "Problem": 3397,
+    "Change": 1705
+  },
+  "queue_distribution_english": {
+    "Technical Support": 4737,
+    "Product Support": 3073,
+    "Customer Service": 2410,
+    "IT Support": 1942,
+    "Billing and Payments": 1595,
+    "Returns and Exchanges": 820,
+    "Service Outages and Maintenance": 664,
+    "Sales and Pre-Sales": 513,
+    "Human Resources": 348,
+    "General Inquiry": 236
+  },
+  "priority_distribution_english": {
+    "medium": 6618,
+    "high": 6346,
+    "low": 3374
+  },
+  "version_distribution_english": {
+    "400": 10441,
+    "52": 5346,
+    "51": 551
+  },
+  "class_imbalance_ratio_queue": 20.07,
+  "label_format_issues": {
+    "labels_with_outer_whitespace": 0,
+    "labels_differing_only_by_case": 0
+  },
+  "exact_duplicates_english": 1,
+  "near_duplicate_pairs_english": 6347,
+  "repeated_template_pairs_english": 3976,
+  "near_duplicate_label_inconsistency": {
+    "pairs_with_different_queue": 59,
+    "pairs_with_different_priority": 48
+  },
+  "most_repeated_body_openings": {
+    "Customer Support, I am reaching out to inquire": 209,
+    "Dear Customer Support, I am reaching out to": 184,
+    "Dear Customer Support Team, I hope this message": 125,
+    "Dear Customer Support Team, I am reaching out": 114,
+    "Hello Customer Support, I am reaching out to": 72,
+    "Dear Customer Support Team, I am submitting a": 67,
+    "Customer Support is reaching out to inquire about": 53,
+    "Customer Support, I am reaching out to request": 48,
+    "Dear Customer Support, I am reporting an issue": 45,
+    "Dear Customer Support, I am writing to request": 44
+  },
+  "body_length_chars": {
+    "count": 16338.0,
+    "mean": 367.9,
+    "std": 179.9,
+    "min": 6.0,
+    "25%": 214.0,
+    "50%": 377.0,
+    "75%": 533.0,
+    "max": 1147.0
+  },
+  "timestamps_available": false,
+  "conversation_ids_available": false
+}

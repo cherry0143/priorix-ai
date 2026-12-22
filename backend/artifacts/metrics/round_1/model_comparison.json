@@ -1,0 +1,92 @@
+{
+  "category": {
+    "records": "identical test records for both models",
+    "model_a_keyword_baseline": {
+      "samples": 1534,
+      "accuracy": 0.2549,
+      "macro_precision": 0.4559,
+      "macro_recall": 0.1917,
+      "macro_f1": 0.2052,
+      "weighted_f1": 0.2744
+    },
+    "model_b_trained": {
+      "samples": 1534,
+      "accuracy": 0.4198,
+      "macro_precision": 0.3058,
+      "macro_recall": 0.2733,
+      "macro_f1": 0.2615,
+      "weighted_f1": 0.3549
+    },
+    "routing_accuracy": {
+      "model_a_keyword_baseline": 0.3918,
+      "model_b_trained": 0.5469
+    }
+  },
+  "priority": {
+    "records": "identical test records for both models",
+    "model_a_keyword_baseline": {
+      "samples": 1534,
+      "accuracy": 0.3892,
+      "macro_precision": 0.4049,
+      "macro_recall": 0.3775,
+      "macro_f1": 0.3607,
+      "weighted_f1": 0.3785
+    },
+    "model_b_trained": {
+      "samples": 1534,
+      "accuracy": 0.4654,
+      "macro_precision": 0.4285,
+      "macro_recall": 0.3976,
+      "macro_f1": 0.3664,
+      "weighted_f1": 0.4257
+    }
+  },
+  "operational_priority": {
+    "records": "184 synthetic holdout emails, provisional labels",
+    "model_a_keyword_baseline": {
+      "samples": 184,
+      "accuracy": 0.3859,
+      "macro_precision": 0.2688,
+      "macro_recall": 0.2556,
+      "macro_f1": 0.1676,
+      "weighted_f1": 0.256,
+      "urgency": {
+        "critical_recall": {
+          "value": 0.0,
+          "definition": "emails labelled CRITICAL and predicted CRITICAL / emails labelled CRITICAL",
+          "denominator": 18
+        },
+        "missed_critical_count": 18,
+        "critical_predicted_as_not_urgent": 18,
+        "false_urgency_rate": {
+          "value": 0.1795,
+          "definition": "emails labelled ['LOW'] but predicted ['CRITICAL', 'HIGH'] / emails labelled ['LOW']",
+          "denominator": 78
+        }
+      }
+    },
+    "model_c_hybrid": {
+      "samples": 184,
+      "accuracy": 0.8641,
+      "macro_precision": 0.9121,
+      "macro_recall": 0.7585,
+      "macro_f1": 0.7899,
+      "weighted_f1": 0.8536,
+      "urgency": {
+        "critical_recall": {
+          "value": 0.3333,
+          "definition": "emails labelled CRITICAL and predicted CRITICAL / emails labelled CRITICAL",
+          "denominator": 18
+        },
+        "missed_critical_count": 12,
+        "critical_predicted_as_not_urgent": 12,
+        "false_urgency_rate": {
+          "value": 0.0256,
+          "definition": "emails labelled ['LOW'] but predicted ['CRITICAL', 'HIGH'] / emails labelled ['LOW']",
+          "denominator": 78
+        }
+      }
+    }
+  },
+  "not_compared": "The source-priority model predicts three levels and is not scored against four-level operational labels."
+}

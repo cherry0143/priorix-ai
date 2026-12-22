@@ -1,0 +1,233 @@
+message_id,in_reply_to,references,sender,recipients,received_at,subject,body
+<h0057.42051bf1@example.com>,,,deepa.singh@example.com,support@example.com,2026-11-16T09:00:00+05:30,Refund for returned jacket ORD-21005,"Hello, I returned the jacket from ORD-21005 last week. Please refund Rs 24,500/-.
+Deepa Singh"
+<h0050.8b5f69d9@example.com>,,,pooja.gupta@example.com,info@example.com,2026-11-16T09:03:00+05:30,Old deadline,"Hello, just noting that the entries for the art contest closed on 2 November. Winners are on the notice board.
+Pooja Gupta"
+<h0035.0576ef8a@example.com>,,,dev.reddy@example.com,sales@example.com,2026-11-16T10:49:00+05:30,Rates for bulk order,"Hello,
+
+We plan to buy 300 water bottles with our logo. Please share your best quotation.
+
+Dev Reddy
+Sagarika Marine"
+<h0062.237bf478@example.com>,,,shreya.khan@example.com,it-helpdesk@example.com,2026-11-17T10:07:00+05:30,Docking station does not charge,"Hi, my docking station does not charge the laptop. Please check the problem.
+Shreya Khan"
+<h0063.b275c062@example.com>,<h0062.237bf478@example.com>,<h0062.237bf478@example.com>,it-helpdesk@example.com,shreya.khan@example.com,2026-11-17T16:07:00+05:30,Re: Docking station does not charge,Please try another cable.
+<h0064.524f8b6c@example.com>,<h0063.b275c062@example.com>,<h0062.237bf478@example.com> <h0063.b275c062@example.com>,shreya.khan@example.com,it-helpdesk@example.com,2026-11-18T12:07:00+05:30,Re: Docking station does not charge,"Tried two cables, no difference."
+<h0065.befd6b57@example.com>,<h0064.524f8b6c@example.com>,<h0062.237bf478@example.com> <h0063.b275c062@example.com> <h0064.524f8b6c@example.com>,it-helpdesk@example.com,shreya.khan@example.com,2026-11-18T16:07:00+05:30,Re: Docking station does not charge,We will bring you a new dock.
+<h0058.53c8bb11@example.com>,<h0057.42051bf1@example.com>,<h0057.42051bf1@example.com>,deepa.singh@example.com,support@example.com,2026-11-19T12:00:00+05:30,Re: Refund for returned jacket ORD-21005,Any news about my money?
+<h0066.d1389781@example.com>,<h0065.befd6b57@example.com>,<h0062.237bf478@example.com> <h0063.b275c062@example.com> <h0064.524f8b6c@example.com> <h0065.befd6b57@example.com>,shreya.khan@example.com,it-helpdesk@example.com,2026-11-19T16:07:00+05:30,Re: Docking station does not charge,"New dock works perfectly now, thanks."
+<h0043.e78fcb6d@example.com>,,,jatin.banerjee@example.com,info@example.com,2026-11-20T09:44:00+05:30,Closing our account,"Hello,
+
+Please cancel our subscription. Also send the final invoice.
+
+Jatin Banerjee
+Aranya Packaging"
+<h0052.071e7e3f@example.com>,,,zoya.patel@example.com,it-helpdesk@example.com,2026-11-20T10:35:00+05:30,All good with the VPN,"Hello, the VPN issue is fixed. You may close TKT-32132.
+Zoya Patel"
+<h0022.9c858638@example.com>,,,manoj.nair@example.com,it-helpdesk@example.com,2026-11-20T12:37:00+05:30,Phishing awareness course,"Hello,
+
+The annual course on phishing and data breaches is now online. It takes twenty minutes.
+
+Manoj Nair
+IT"
+<h0004.5dceb408@example.com>,,,shreya.desai@example.com,info@example.com,2026-11-21T09:08:00+05:30,Water in the basement,"Hello,
+
+The basement is flooding and the water has reached the main electrical panel.
+
+Shreya Desai"
+<h0046.898cf9bc@example.com>,,,vikram.sharma@example.com,accounts@example.com,2026-11-21T13:45:00+05:30,Rent for Hyderabad office,"Dear Accounts,
+
+The landlord wants the rent by 4 PM today, otherwise he will charge a penalty. Please release the payment.
+
+Vikram Sharma"
+<h0026.b079890a@example.com>,,,manoj.menon@example.com,info@example.com,2026-11-21T14:32:00+05:30,First aid volunteers,"Hi everyone, we have two new first aid volunteers on the third floor. Thank you both.
+Manoj Menon"
+<h0053.1613f707@example.com>,,,manoj.khan@example.com,info@example.com,2026-11-21T14:33:00+05:30,Hmm,Not sure about this one.
+<h0059.d283aefd@example.com>,<h0058.53c8bb11@example.com>,<h0057.42051bf1@example.com> <h0058.53c8bb11@example.com>,deepa.singh@example.com,support@example.com,2026-11-22T00:00:00+05:30,Re: Refund for returned jacket ORD-21005,I have written twice already. Nobody replies.
+<h0060.af1403a1@example.com>,<h0059.d283aefd@example.com>,<h0057.42051bf1@example.com> <h0058.53c8bb11@example.com> <h0059.d283aefd@example.com>,support@example.com,deepa.singh@example.com,2026-11-22T05:00:00+05:30,Re: Refund for returned jacket ORD-21005,Sorry for the wait. The refund is on its way.
+<h0055.073b4226@example.com>,,,vidya.reddy@example.com,info@example.com,2026-11-22T09:20:00+05:30,This,Do we need this?
+<h0038.cc4a52b9@example.com>,,,suresh.reddy@example.com,procurement@example.com,2026-11-22T09:36:00+05:30,Empanelment as supplier,"Dear Sir,
+
+We supply laboratory glassware across Hyderabad. Please register our firm as a supplier.
+
+Suresh Reddy
+Himadri Pharma"
+<h0040.18a8e992@example.com>,,,ishita.jain@example.com,support@example.com,2026-11-22T09:49:00+05:30,Charts look wrong,"Hello,
+
+Pie charts in the monthly report overlap each other since the new version. Please look into the issue.
+
+Ishita Jain"
+<h0041.0271380c@example.com>,,,esha.mishra@example.com,support@example.com,2026-11-22T12:38:00+05:30,Mobile number changed,"Hello, I have a new SIM. Kindly update my phone number on the membership.
+Esha Mishra"
+<h0047.1de4f984@example.com>,,,ritu.patel@example.com,procurement@example.com,2026-11-22T14:05:00+05:30,Bid bond,"Hello,
+
+The bid closes tomorrow at 3 PM and we will be disqualified without the bond. Please send the document.
+
+Ritu Patel"
+<h0036.6429f9ad@example.com>,,,rohan.jain@example.com,sales@example.com,2026-11-22T15:29:00+05:30,Walkthrough of your product,"Hello,
+
+Please arrange a call where your team can show us the reporting module.
+
+Rohan Jain
+Himadri Pharma"
+<h0033.42baa5af@example.com>,,,pooja.kapoor@example.com,it-helpdesk@example.com,2026-11-23T12:07:00+05:30,Cannot sign in,"Hi,
+
+I forgot my mail password after the holidays. Please reset the password for me.
+
+Pooja Kapoor"
+<h0019.625878c6@example.com>,,,yash.menon@example.com,info@example.com,2026-11-23T13:01:00+05:30,Critical update to our menu,"Hi all, the canteen will serve dosa on Tuesdays from next month. Critical news for some of us!
+Yash Menon"
+<h0015.850ce34e@example.com>,,,dev.mehta@example.com,support@example.com,2026-11-23T13:55:00+05:30,Dosage values,"Hello,
+
+After the update the infusion pump software shows ten times the prescribed dose. One nurse noticed it in time.
+
+Dev Mehta"
+<h0002.87665118@example.com>,,,jatin.agarwal@example.com,info@example.com,2026-11-23T14:15:00+05:30,Boiler room,"Hello,
+
+Pressure on boiler 2 is far above the red mark and the relief valve is not opening. Everyone has come out of the building.
+
+Jatin Agarwal"
+<h0061.df0b3d8d@example.com>,<h0060.af1403a1@example.com>,<h0057.42051bf1@example.com> <h0058.53c8bb11@example.com> <h0059.d283aefd@example.com> <h0060.af1403a1@example.com>,deepa.singh@example.com,support@example.com,2026-11-24T05:00:00+05:30,Re: Refund for returned jacket ORD-21005,The refund has been credited. Thank you.
+<h0027.6acccea6@example.com>,,,manoj.desai@example.com,info@example.com,2026-11-24T09:27:00+05:30,Fire sale at the book club,"Hi, the book club is giving away old novels. It is a fire sale, everything must go!
+Manoj Desai"
+<h0031.54d128a2@example.com>,,,sneha.chatterjee@example.com,accounts@example.com,2026-11-24T11:35:00+05:30,Bill for November,"Hello,
+
+Kindly email the bill for November to our new finance manager.
+
+Sneha Chatterjee
+Udaan Learning"
+<h0037.aa65ded7@example.com>,,,farhan.mishra@example.com,support@example.com,2026-11-25T09:42:00+05:30,Torn backpack,"Hi,
+
+The strap of the backpack in ORD-16869 tore on the first day. Please replace the bag.
+
+Farhan Mishra"
+<h0045.fc6a7b4d@example.com>,,,ritu.bhat@example.com,accounts@example.com,2026-11-25T12:15:00+05:30,Settlement on Friday,"Dear team,
+
+We will clear INV-15838 on Friday.
+
+Ritu Bhat
+Madhuvan Exports"
+<h0018.1dfd3e8e@example.com>,,,harish.khan@example.com,info@example.com,2026-11-26T11:55:00+05:30,URGENT: win a trip to Goa,You have won a lucky draw entry! Claim your free gift by filling the form. Limited period offer.
+<h0007.e92835c1@example.com>,,,rohan.chatterjee@example.com,it-helpdesk@example.com,2026-11-26T14:40:00+05:30,Salary sheet,"Hi, somebody has posted our entire salary sheet with bank account numbers on a public forum.
+Rohan Chatterjee"
+<h0001.6adef358@example.com>,,,varun.joshi@example.com,info@example.com,2026-11-28T14:09:00+05:30,Forklift,"Hi,
+
+A forklift tipped over in bay 4 and the driver's leg is pinned under it. We cannot lift it.
+
+Varun Joshi"
+<h0049.3e24d661@example.com>,,,deepa.rao@example.com,it-helpdesk@example.com,2026-11-29T11:32:00+05:30,Projector for the board,"Hi,
+
+The board meets in 3 hours and the projector shows no picture. Please fix the problem before that.
+
+Deepa Rao"
+<h0023.88e14847@example.com>,,,ritu.agarwal@example.com,support@example.com,2026-11-30T09:23:00+05:30,Planned downtime,"Hello,
+
+The HR portal will be offline on Saturday night for planned maintenance. No action is needed.
+
+Ritu Agarwal"
+<h0005.6e9d24b3@example.com>,,,nikhil.khan@example.com,it-helpdesk@example.com,2026-11-30T09:35:00+05:30,Strange transfers,"Hello,
+
+Three transfers of INR 12,400 went out of the company account last night. Nobody in finance approved them.
+
+Nikhil Khan"
+<h0042.7a17645e@example.com>,,,manoj.reddy@example.com,info@example.com,2026-12-03T09:24:00+05:30,Review prep,"Hi,
+
+Please send the sales report for October and set up a meeting with the regional heads.
+
+Manoj Reddy"
+<h0051.3f88d121@example.com>,,,kavya.khan@example.com,support@example.com,2026-12-03T09:49:00+05:30,Got the new toaster,"Hi, the replacement toaster arrived and works fine now. Thanks.
+Kavya Khan"
+<h0034.80242208@example.com>,,,tanvi.bhat@example.com,it-helpdesk@example.com,2026-12-03T10:20:00+05:30,Read rights on the audit folder,"Hi, could you give me access to the audit folder? My manager has agreed.
+Tanvi Bhat"
+<h0014.92fef1eb@example.com>,,,sahil.mishra@example.com,support@example.com,2026-12-03T10:57:00+05:30,Payments page,"Hi,
+
+Shoppers reach the last step and get a white screen. Not a single sale has gone through today.
+
+Sahil Mishra
+Udaan Learning"
+<h0025.1d2a3009@example.com>,,,vidya.menon@example.com,support@example.com,2026-12-03T14:39:00+05:30,Last night's incident closed,"Hello,
+
+The payment gateway failure of last night was fixed at 2 AM. All transactions are going through normally.
+
+Vidya Menon"
+<h0024.0a10dcbc@example.com>,,,arjun.patel@example.com,info@example.com,2026-12-03T15:49:00+05:30,Article on hospital outages,"Hi, I enjoyed this article on how a hospital recovered from a server failure in 2019. Sharing for weekend reading.
+Arjun Patel"
+<h0013.956ccf3a@example.com>,,,arjun.kulkarni@example.com,support@example.com,2026-12-04T13:08:00+05:30,Trading screen,"Hello,
+
+Clients see zero balance in their accounts and orders are rejected. The market is open.
+
+Arjun Kulkarni
+Madhuvan Exports"
+<h0010.00ce2e77@example.com>,,,siddharth.sharma@example.com,support@example.com,2026-12-06T09:40:00+05:30,Ticket gates,"Hello,
+
+The gates at every metro station in Bengaluru have stopped opening. Passengers are stuck on the platforms.
+
+Siddharth Sharma"
+<h0054.070777b7@example.com>,,,zoya.nair@example.com,info@example.com,2026-12-06T11:42:00+05:30,Re: Re:,Same as before.
+<h0044.9d552f1c@example.com>,,,priya.bhat@example.com,info@example.com,2026-12-06T12:05:00+05:30,Will share the plan,"Hi Sneha Banerjee, I will share the project plan by Thursday.
+Priya Bhat"
+<h0009.01d0af3c@example.com>,,,manoj.jain@example.com,support@example.com,2026-12-06T12:14:00+05:30,Storage array,"Hi team,
+
+Two disks in the storage array died together and none of the invoices from this year can be opened any more. There is no copy elsewhere.
+
+Manoj Jain"
+<h0056.114a4050@example.com>,,,nandini.joshi@example.com,info@example.com,2026-12-06T14:32:00+05:30,Them,They called again.
+<h0008.38705bc8@example.com>,,,esha.kulkarni@example.com,it-helpdesk@example.com,2026-12-06T15:27:00+05:30,Source code,"Hello,
+
+Our private repository including the payment keys became visible to the whole internet this afternoon.
+
+Esha Kulkarni"
+<h0039.c21dd5c4@example.com>,,,aarav.khan@example.com,support@example.com,2026-12-06T15:34:00+05:30,Two languages at once,"Hello, can the app show the menu in Hindi and English at the same time?
+Aarav Khan"
+<h0029.97b54ed1@example.com>,,,varun.kapoor@example.com,hr@example.com,2026-12-08T13:34:00+05:30,PF number,"Hi,
+
+My PF contribution is missing from the last payslip. Could you please check the payroll entry?
+
+Varun Kapoor"
+<h0032.97f1bf15@example.com>,,,deepa.shah@example.com,accounts@example.com,2026-12-08T15:33:00+05:30,Extra amount paid,"Hello,
+
+We paid INV-67235 twice by mistake. Please refund the extra ₹84,000.
+
+Deepa Shah
+Sagarika Marine"
+<h0021.41cd6c50@example.com>,,,kiran.rao@example.com,hr@example.com,2026-12-09T14:53:00+05:30,Fire drill on Thursday,"Dear all,
+
+A fire drill will take place on Thursday at 11 AM. When the alarm rings, walk to the parking area. There is no real fire.
+
+Kiran Rao"
+<h0017.d9677047@example.com>,,,pranav.das@example.com,info@example.com,2026-12-09T15:19:00+05:30,Act today: flat 40% off on office chairs,"Biggest offer of the season. Flat 40% off on ergonomic chairs, free shipping. Hurry, offer valid till Sunday. Unsubscribe"
+<h0030.44700094@example.com>,,,rahul.iyer@example.com,hr@example.com,2026-12-10T10:09:00+05:30,New holiday calendar,"Hello all,
+
+The holiday calendar for 2027 is on the intranet. Happy planning.
+
+Rahul Iyer"
+<h0012.19daeb95@example.com>,,,nikhil.singh@example.com,support@example.com,2026-12-10T10:54:00+05:30,Cold store,"Hello,
+
+The vaccine cold store is at 19 degrees and climbing. Compressors will not come on.
+
+Nikhil Singh"
+<h0003.e4e93979@example.com>,,,priya.reddy@example.com,info@example.com,2026-12-11T10:51:00+05:30,Visitor,"Hi, a visitor fainted at reception and is not waking up. We do not have a first aider on this floor.
+Priya Reddy"
+<h0006.6ce1d7b5@example.com>,,,nandini.nair@example.com,it-helpdesk@example.com,2026-12-11T10:57:00+05:30,Lost laptop,"Hi,
+
+My laptop was stolen from the cab. It has the full patient list on it and the disk was not encrypted.
+
+Nandini Nair"
+<h0011.b01788df@example.com>,,,uday.kapoor@example.com,support@example.com,2026-12-13T13:04:00+05:30,Calls not connecting,"Hi,
+
+The emergency helpline rings once and then drops. This has been the case for all callers since 6 AM.
+
+Uday Kapoor"
+<h0028.14c8e8ab@example.com>,,,sahil.verma@example.com,hr@example.com,2026-12-14T09:39:00+05:30,Time off in January,"Dear Sir,
+
+I wish to take leave from 11 to 15 January for my brother's wedding. Please approve my leave.
+
+Sahil Verma"
+<h0020.dfd255ea@example.com>,,,zoya.mehta@example.com,info@example.com,2026-12-15T12:41:00+05:30,Protect your servers today,Is ransomware keeping you awake? Our premium plan keeps your data safe. Sign up now for a free trial. Unsubscribe any time.
+<h0048.b47a24c2@example.com>,,,ritu.gupta@example.com,hr@example.com,2026-12-15T13:20:00+05:30,Insurance forms,"Hi all,
+
+Please submit the documents for the family insurance within 10 days.
+
+Ritu Gupta"
+<h0016.f6b56386@example.com>,,,rahul.sharma@example.com,info@example.com,2026-12-15T13:55:00+05:30,EMERGENCY meeting about biscuits,"Emergency! We are out of the good biscuits. Vote for a new brand on the pantry board.
+Rahul Sharma"

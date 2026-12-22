@@ -1,0 +1,40 @@
+{
+  "rows_raw": 28587,
+  "rows_english": 16338,
+  "rows_dropped_empty": 0,
+  "conflicting_label_records_quarantined": 0,
+  "exact_duplicates_removed": 1,
+  "semantic_paraphrase_pairs": 23930,
+  "semantic_grouping_applied": true,
+  "rows_final": 16337,
+  "near_duplicate_pairs": 6347,
+  "template_pairs": 3976,
+  "groups": 7016,
+  "groups_with_multiple_records": 3747,
+  "records_in_multi_record_groups": 13068,
+  "largest_groups": [
+    1281,
+    508,
+    393,
+    133,
+    78,
+    66,
+    49,
+    36,
+    34,
+    19
+  ],
+  "related_pairs": 24376,
+  "related_pairs_with_different_queue": 10654,
+  "related_pairs_with_different_priority": 8474,
+  "records_flagged_for_label_review": 3052,
+  "parameters": {
+    "shingle_size": 3,
+    "near_duplicate_jaccard": 0.3,
+    "template_containment": 0.6,
+    "semantic_cosine": 0.9,
+    "max_shingle_document_frequency": 0.01
+  },
+  "conversation_metadata": "The dataset has no conversation, customer or timestamp columns.",
+  "source": "aa_dataset-tickets-multi-lang-5-2-50-version.csv"
+}

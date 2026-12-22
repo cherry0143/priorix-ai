@@ -1,0 +1,397 @@
+{
+  "info": {
+    "name": "PRIORIX AI",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "email_id",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base}}/health"
+          }
+        },
+        {
+          "name": "Ready",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base}}/ready"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Emails",
+      "item": [
+        {
+          "name": "Analyze",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base}}/api/v1/emails/analyze",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sender\": \"ananya.iyer@example.com\",\n  \"recipients\": [\n    \"support@example.com\"\n  ],\n  \"subject\": \"Payment deducted twice\",\n  \"body\": \"Please refund my payment of ₹24,500 for invoice INV-20481 before 5 PM tomorrow.\",\n  \"received_at\": \"2026-12-14T10:30:00+05:30\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Analyze without storing",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base}}/api/v1/emails/analyze",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sender\": \"ananya.iyer@example.com\",\n  \"recipients\": [\n    \"support@example.com\"\n  ],\n  \"subject\": \"Payment deducted twice\",\n  \"body\": \"Please refund my payment of ₹24,500 for invoice INV-20481 before 5 PM tomorrow.\",\n  \"received_at\": \"2026-12-14T10:30:00+05:30\",\n  \"persist\": false\n}"
+            }
+          }
+        },
+        {
+          "name": "Upload CSV",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base}}/api/v1/emails/upload",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "data/demo/emails.csv"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "List critical",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base}}/api/v1/emails?priority=CRITICAL&sort=priority"
+          }
+        },
+        {
+          "name": "Search",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base}}/api/v1/emails?search=refund&page=1&page_size=20"
+          }
+        },
+        {
+          "name": "Export",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base}}/api/v1/emails/export.csv"
+          }
+        },
+        {
+          "name": "Review",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base}}/api/v1/emails/{{email_id}}"
+          }
+        },
+        {
+          "name": "Similar",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base}}/api/v1/emails/{{email_id}}/similar"
+          }
+        },
+        {
+          "name": "Explain",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base}}/api/v1/emails/{{email_id}}/explain"
+          }
+        },
+        {
+          "name": "Counterfactual",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base}}/api/v1/emails/{{email_id}}/counterfactual",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"disabled_factors\": [\n    \"business_impact\"\n  ]\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Conversations",
+      "item": [
+        {
+          "name": "List",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base}}/api/v1/conversations?min_messages=2"
+          }
+        },
+        {
+          "name": "Detail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base}}/api/v1/conversations/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Categories",
+      "item": [
+        {
+          "name": "List",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base}}/api/v1/categories"
+          }
+        },
+        {
+          "name": "Create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base}}/api/v1/categories",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Travel Desk\",\n  \"description\": \"Flight, hotel and cab bookings for employees\",\n  \"example_phrases\": [\n    \"Please book a flight to Pune for the client visit\"\n  ],\n  \"default_department\": \"Administration\",\n  \"default_action\": \"Assign to the travel coordinator\",\n  \"sla_hours\": 24\n}"
+            }
+          }
+        },
+        {
+          "name": "Disable",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base}}/api/v1/categories/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"is_active\": false\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Workflows",
+      "item": [
+        {
+          "name": "List",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base}}/api/v1/workflows"
+          }
+        },
+        {
+          "name": "Assign",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base}}/api/v1/workflows/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"state\": \"ASSIGNED\",\n  \"assignee\": \"rahul@example.com\",\n  \"actor\": \"asha\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Rules",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base}}/api/v1/workflow-rules"
+          }
+        },
+        {
+          "name": "Change rule",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base}}/api/v1/workflow-rules/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"department\": \"Finance\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Feedback",
+      "item": [
+        {
+          "name": "Correct",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base}}/api/v1/feedback",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email_id\": 1,\n  \"corrected_priority\": \"HIGH\",\n  \"comment\": \"Refund already promised\",\n  \"reviewer\": \"asha\"\n}"
+            }
+          }
+        },
+        {
+          "name": "History",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base}}/api/v1/feedback/{{email_id}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Analytics",
+      "item": [
+        {
+          "name": "Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base}}/api/v1/dashboard"
+          }
+        },
+        {
+          "name": "Analytics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base}}/api/v1/analytics"
+          }
+        },
+        {
+          "name": "Confusion matrix",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base}}/api/v1/analytics/confusion-matrix?task=category"
+          }
+        },
+        {
+          "name": "Misclassifications",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base}}/api/v1/analytics/misclassifications?task=category&limit=10"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Simulation",
+      "item": [
+        {
+          "name": "Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base}}/api/v1/simulation/status"
+          }
+        },
+        {
+          "name": "Advance 24 h",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base}}/api/v1/simulation/advance",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"hours\": 24\n}"
+            }
+          }
+        },
+        {
+          "name": "Reset",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base}}/api/v1/simulation/reset"
+          }
+        },
+        {
+          "name": "Recalculate now",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base}}/api/v1/simulation/recalculate"
+          }
+        }
+      ]
+    }
+  ]
+}

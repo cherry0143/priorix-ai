@@ -1,0 +1,67 @@
+message_id,partition,scenario,family,expected_category,expected_priority,expected_actions,expected_deadline,expected_thread,is_duplicate,expect_review,label_status
+<h0057.42051bf1@example.com>,holdout,conversation,conversation-00,Returns and Exchanges,MEDIUM,refund_payment,,thread-00,0,0,provisional-auto-generated
+<h0050.8b5f69d9@example.com>,holdout,deadline,deadline-04,General Inquiry,LOW,,,single-50,0,0,provisional-auto-generated
+<h0035.0576ef8a@example.com>,holdout,request,request-07,Sales and Pre-Sales,MEDIUM,send_quote,,single-35,0,0,provisional-auto-generated
+<h0062.237bf478@example.com>,holdout,conversation,conversation-01,IT Support,MEDIUM,restore_service,,thread-01,0,0,provisional-auto-generated
+<h0063.b275c062@example.com>,holdout,conversation,conversation-01,,LOW,,,thread-01,0,0,provisional-auto-generated
+<h0064.524f8b6c@example.com>,holdout,conversation,conversation-01,,MEDIUM,,,thread-01,0,0,provisional-auto-generated
+<h0065.befd6b57@example.com>,holdout,conversation,conversation-01,,LOW,,,thread-01,0,0,provisional-auto-generated
+<h0058.53c8bb11@example.com>,holdout,conversation,conversation-00,,MEDIUM,,,thread-00,0,0,provisional-auto-generated
+<h0066.d1389781@example.com>,holdout,conversation,conversation-01,,LOW,,,thread-01,0,0,provisional-auto-generated
+<h0043.e78fcb6d@example.com>,holdout,request,request-15,,MEDIUM,cancel_service;send_invoice,,single-43,0,0,provisional-auto-generated
+<h0052.071e7e3f@example.com>,holdout,resolved,resolved-01,IT Support,LOW,,,single-52,0,0,provisional-auto-generated
+<h0022.9c858638@example.com>,holdout,fake_urgent_or_calm,fake_urgent_or_calm-06,IT Support,LOW,,,single-22,0,0,provisional-auto-generated
+<h0004.5dceb408@example.com>,holdout,hidden_critical,hidden_critical-03,,CRITICAL,,,single-4,0,0,provisional-auto-generated
+<h0046.898cf9bc@example.com>,holdout,deadline,deadline-00,Billing and Payments,HIGH,process_payment,2026-11-21T16:00:00+05:30,single-46,0,0,provisional-auto-generated
+<h0026.b079890a@example.com>,holdout,fake_urgent_or_calm,fake_urgent_or_calm-10,,LOW,,,single-26,0,0,provisional-auto-generated
+<h0053.1613f707@example.com>,holdout,ambiguous,ambiguous-00,,LOW,,,single-53,0,1,provisional-auto-generated
+<h0059.d283aefd@example.com>,holdout,conversation,conversation-00,,HIGH,,,thread-00,0,0,provisional-auto-generated
+<h0060.af1403a1@example.com>,holdout,conversation,conversation-00,,LOW,,,thread-00,0,0,provisional-auto-generated
+<h0055.073b4226@example.com>,holdout,ambiguous,ambiguous-02,,LOW,,,single-55,0,1,provisional-auto-generated
+<h0038.cc4a52b9@example.com>,holdout,request,request-10,Procurement,MEDIUM,verify_vendor,,single-38,0,0,provisional-auto-generated
+<h0040.18a8e992@example.com>,holdout,request,request-12,Technical Support,MEDIUM,restore_service,,single-40,0,0,provisional-auto-generated
+<h0041.0271380c@example.com>,holdout,request,request-13,Customer Service,MEDIUM,update_details,,single-41,0,0,provisional-auto-generated
+<h0047.1de4f984@example.com>,holdout,deadline,deadline-01,Procurement,HIGH,send_document,2026-11-23T15:00:00+05:30,single-47,0,0,provisional-auto-generated
+<h0036.6429f9ad@example.com>,holdout,request,request-08,Sales and Pre-Sales,MEDIUM,schedule_meeting,,single-36,0,0,provisional-auto-generated
+<h0033.42baa5af@example.com>,holdout,request,request-05,IT Support,MEDIUM,reset_password,,single-33,0,0,provisional-auto-generated
+<h0019.625878c6@example.com>,holdout,fake_urgent_or_calm,fake_urgent_or_calm-03,,LOW,,,single-19,0,0,provisional-auto-generated
+<h0015.850ce34e@example.com>,holdout,hidden_critical,hidden_critical-14,Technical Support,CRITICAL,,,single-15,0,0,provisional-auto-generated
+<h0002.87665118@example.com>,holdout,hidden_critical,hidden_critical-01,,CRITICAL,,,single-2,0,0,provisional-auto-generated
+<h0061.df0b3d8d@example.com>,holdout,conversation,conversation-00,,LOW,,,thread-00,0,0,provisional-auto-generated
+<h0027.6acccea6@example.com>,holdout,fake_urgent_or_calm,fake_urgent_or_calm-11,,LOW,,,single-27,0,0,provisional-auto-generated
+<h0031.54d128a2@example.com>,holdout,request,request-03,Billing and Payments,MEDIUM,send_invoice,,single-31,0,0,provisional-auto-generated
+<h0037.aa65ded7@example.com>,holdout,request,request-09,Returns and Exchanges,MEDIUM,replace_item,,single-37,0,0,provisional-auto-generated
+<h0045.fc6a7b4d@example.com>,holdout,request,request-17,Billing and Payments,LOW,,,single-45,0,0,provisional-auto-generated
+<h0018.1dfd3e8e@example.com>,holdout,fake_urgent_or_calm,fake_urgent_or_calm-02,,LOW,,,single-18,0,0,provisional-auto-generated
+<h0007.e92835c1@example.com>,holdout,hidden_critical,hidden_critical-06,IT Support,CRITICAL,,,single-7,0,0,provisional-auto-generated
+<h0001.6adef358@example.com>,holdout,hidden_critical,hidden_critical-00,,CRITICAL,,,single-1,0,0,provisional-auto-generated
+<h0049.3e24d661@example.com>,holdout,deadline,deadline-03,IT Support,HIGH,restore_service,,single-49,0,0,provisional-auto-generated
+<h0023.88e14847@example.com>,holdout,fake_urgent_or_calm,fake_urgent_or_calm-07,Service Outages and Maintenance,LOW,,,single-23,0,0,provisional-auto-generated
+<h0005.6e9d24b3@example.com>,holdout,hidden_critical,hidden_critical-04,IT Support,CRITICAL,,,single-5,0,0,provisional-auto-generated
+<h0042.7a17645e@example.com>,holdout,request,request-14,,MEDIUM,send_document;schedule_meeting,,single-42,0,0,provisional-auto-generated
+<h0051.3f88d121@example.com>,holdout,resolved,resolved-00,Returns and Exchanges,LOW,,,single-51,0,0,provisional-auto-generated
+<h0034.80242208@example.com>,holdout,request,request-06,IT Support,MEDIUM,grant_access,,single-34,0,0,provisional-auto-generated
+<h0014.92fef1eb@example.com>,holdout,hidden_critical,hidden_critical-13,Service Outages and Maintenance,CRITICAL,,,single-14,0,0,provisional-auto-generated
+<h0025.1d2a3009@example.com>,holdout,fake_urgent_or_calm,fake_urgent_or_calm-09,Service Outages and Maintenance,LOW,,,single-25,0,0,provisional-auto-generated
+<h0024.0a10dcbc@example.com>,holdout,fake_urgent_or_calm,fake_urgent_or_calm-08,General Inquiry,LOW,,,single-24,0,0,provisional-auto-generated
+<h0013.956ccf3a@example.com>,holdout,hidden_critical,hidden_critical-12,Service Outages and Maintenance,CRITICAL,,,single-13,0,0,provisional-auto-generated
+<h0010.00ce2e77@example.com>,holdout,hidden_critical,hidden_critical-09,Service Outages and Maintenance,CRITICAL,,,single-10,0,0,provisional-auto-generated
+<h0054.070777b7@example.com>,holdout,ambiguous,ambiguous-01,,LOW,,,single-54,0,1,provisional-auto-generated
+<h0044.9d552f1c@example.com>,holdout,request,request-16,,LOW,,,single-44,0,0,provisional-auto-generated
+<h0009.01d0af3c@example.com>,holdout,hidden_critical,hidden_critical-08,Technical Support,CRITICAL,,,single-9,0,0,provisional-auto-generated
+<h0056.114a4050@example.com>,holdout,ambiguous,ambiguous-03,,LOW,,,single-56,0,1,provisional-auto-generated
+<h0008.38705bc8@example.com>,holdout,hidden_critical,hidden_critical-07,IT Support,CRITICAL,,,single-8,0,0,provisional-auto-generated
+<h0039.c21dd5c4@example.com>,holdout,request,request-11,Product Support,LOW,,,single-39,0,0,provisional-auto-generated
+<h0029.97b54ed1@example.com>,holdout,request,request-01,Human Resources,MEDIUM,correct_payroll,,single-29,0,0,provisional-auto-generated
+<h0032.97f1bf15@example.com>,holdout,request,request-04,Billing and Payments,MEDIUM,refund_payment,,single-32,0,0,provisional-auto-generated
+<h0021.41cd6c50@example.com>,holdout,fake_urgent_or_calm,fake_urgent_or_calm-05,Human Resources,LOW,,,single-21,0,0,provisional-auto-generated
+<h0017.d9677047@example.com>,holdout,fake_urgent_or_calm,fake_urgent_or_calm-01,,LOW,,,single-17,0,0,provisional-auto-generated
+<h0030.44700094@example.com>,holdout,request,request-02,Human Resources,LOW,,,single-30,0,0,provisional-auto-generated
+<h0012.19daeb95@example.com>,holdout,hidden_critical,hidden_critical-11,Service Outages and Maintenance,CRITICAL,,,single-12,0,0,provisional-auto-generated
+<h0003.e4e93979@example.com>,holdout,hidden_critical,hidden_critical-02,,CRITICAL,,,single-3,0,0,provisional-auto-generated
+<h0006.6ce1d7b5@example.com>,holdout,hidden_critical,hidden_critical-05,IT Support,CRITICAL,,,single-6,0,0,provisional-auto-generated
+<h0011.b01788df@example.com>,holdout,hidden_critical,hidden_critical-10,Service Outages and Maintenance,CRITICAL,,,single-11,0,0,provisional-auto-generated
+<h0028.14c8e8ab@example.com>,holdout,request,request-00,Human Resources,MEDIUM,approve_leave,,single-28,0,0,provisional-auto-generated
+<h0020.dfd255ea@example.com>,holdout,fake_urgent_or_calm,fake_urgent_or_calm-04,,LOW,,,single-20,0,0,provisional-auto-generated
+<h0048.b47a24c2@example.com>,holdout,deadline,deadline-02,Human Resources,MEDIUM,send_document,2026-12-25T23:59:00+05:30,single-48,0,0,provisional-auto-generated
+<h0016.f6b56386@example.com>,holdout,fake_urgent_or_calm,fake_urgent_or_calm-00,,LOW,,,single-16,0,0,provisional-auto-generated

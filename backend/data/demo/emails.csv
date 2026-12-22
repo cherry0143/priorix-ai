@@ -1,0 +1,1186 @@
+message_id,in_reply_to,references,sender,recipients,received_at,subject,body
+<m0061.a4704d48@example.com>,,,priya.gupta@example.com,accounts@example.com,2026-11-16T09:00:00+05:30,Refund for order ORD-72739,"Hello,
+
+I cancelled order ORD-72739 and was told the money would come back. Please refund INR 84,000 to my card.
+
+Priya Gupta"
+<m0179.57f479b5@example.com>,,,uday.menon@example.com,info@example.com,2026-11-16T09:44:00+05:30,Wiring near the canteen,"Hi,
+
+Sparks are coming from the switchboard next to the canteen sink and the wall is warm. We have moved people away.
+
+Uday Menon"
+<m0184.0a3217d2@example.com>,,,sneha.mehta@example.com,procurement@example.com,2026-11-16T11:13:00+05:30,Tender documents,"Hello,
+
+Please submit the documents for tender REF-71736 within 48 hours, or the bid will not be considered.
+
+Sneha Mehta"
+<m0211.4b6797a1@example.com>,,,rahul.kulkarni@example.com,info@example.com,2026-11-16T12:05:00+05:30,Three things,"Hello,
+
+Please refund my payment, reset my password and send the updated invoice.
+
+Rahul Kulkarni"
+<m0101.49e1cd13@example.com>,,,esha.bhat@example.com,support@example.com,2026-11-16T12:56:00+05:30,Technician did not turn up,"Hi,
+
+The technician booked for my washing machine did not come this morning. Please reschedule the visit.
+Esha Bhat"
+<m0062.12fc7a87@example.com>,<m0061.a4704d48@example.com>,<m0061.a4704d48@example.com>,accounts@example.com,priya.gupta@example.com,2026-11-16T14:00:00+05:30,Re: Refund for order ORD-72739,"Dear Priya Gupta,
+
+We have received your request and will check with the bank.
+
+Support team"
+<m0153.c8969c5b@example.com>,,,rahul.gupta@example.com,accounts@example.com,2026-11-16T14:17:00+05:30,Checkout page,"Hello,
+
+All card payments are failing at checkout since 9 this morning. We have taken no orders since then.
+
+Rahul Gupta"
+<m0289.1190e515@example.com>,,,siddharth.bhat@example.com,hr@example.com,2026-11-16T14:45:00+05:30,Relieving letter,"Dear HR,
+
+I left the company in September. Please issue my relieving letter. Emp code EMP-86818.
+
+Siddharth Bhat"
+<m0293.436ae2bb@example.com>,,,aarav.patel@example.com,it-helpdesk@example.com,2026-11-16T14:53:00+05:30,Access sorted,"Hi, the access issue has been sorted. You can close the ticket TKT-40137.
+Aarav Patel"
+<m0290.eb4f3638@example.com>,,,siddharth.bhat@example.com,hr@example.com,2026-11-16T14:54:00+05:30,Relieving letter,"Dear HR,
+
+I left the company in September. Please issue my relieving letter. Emp code EMP-86818.
+
+Siddharth Bhat"
+<m0192.60538c1b@example.com>,,,jatin.desai@example.com,accounts@example.com,2026-11-16T15:42:00+05:30,Payment terms INV-10835,"Dear Accounts,
+
+INV-10835 for Rs. 58,200 is due in 5 days. Kindly process the payment on time.
+
+Jatin Desai
+Vaayu Interiors"
+<m0102.12d2fa06@example.com>,,,support@example.com,esha.bhat@example.com,2026-11-16T15:56:00+05:30,Re: Technician did not turn up,"We are sorry, Esha Bhat. A new visit is booked for Thursday."
+<m0241.a7ac590c@example.com>,,,jatin.verma@example.com,info@example.com,2026-11-17T09:16:00+05:30,Will send the numbers,"Hi Sana Desai,
+
+I will send the sales figures by Friday.
+
+Jatin Verma"
+<m0020.fef518a6@example.com>,,,jatin.khan@example.com,support@example.com,2026-11-17T09:19:00+05:30,Lovely service at the Indore store,"Hello,
+
+Just wanted to say that the staff at your Indore store were very helpful last week. Keep it up.
+
+Jatin Khan"
+<m0066.2976aab2@example.com>,,,harish.verma@example.com,it-helpdesk@example.com,2026-11-17T10:07:00+05:30,VPN keeps disconnecting,"Hi,
+
+My VPN drops every ten minutes when I work from home. Please fix the VPN connection.
+
+Harish Verma"
+<m0213.b24beb96@example.com>,,,yash.rao@example.com,info@example.com,2026-11-17T10:48:00+05:30,Address change and bill,"Hi,
+
+Kindly update my address to the new flat in Bengaluru. Also send the bill for October.
+
+Yash Rao"
+<m0022.30974b2b@example.com>,,,sneha.mishra@example.com,hr@example.com,2026-11-17T12:17:00+05:30,Welcome our new colleague,"Hi team,
+
+Please join me in welcoming Arjun Sharma, who has joined us as a business analyst in Jaipur. Do say hello when you see them.
+
+Sneha Mishra"
+<m0067.5299e505@example.com>,<m0066.2976aab2@example.com>,<m0066.2976aab2@example.com>,it-helpdesk@example.com,harish.verma@example.com,2026-11-17T13:07:00+05:30,Re: VPN keeps disconnecting,"Hi Harish Verma, please try the new client version and tell us how it goes."
+<m0106.8255da61@example.com>,,,aarav.banerjee@example.com,it-helpdesk@example.com,2026-11-17T14:03:00+05:30,Email signature not syncing,"Hi, my email signature does not sync to my phone. Not a big problem. Could you check the issue when free?
+Aarav Banerjee"
+<m0234.a750350e@example.com>,,,nandini.agarwal@example.com,info@example.com,2026-11-17T14:06:00+05:30,Locked account and new number,"Hi,
+
+Please unlock my account. My phone has changed too, so kindly update my mobile number.
+
+Nandini Agarwal"
+<m0161.b39e4df2@example.com>,,,manoj.khan@example.com,support@example.com,2026-11-17T15:23:00+05:30,Billing counters,"Sir, none of our stores can bill customers. The system went down after last night's update. Queues are long.
+Manoj Khan"
+<m0228.9565257b@example.com>,,,zoya.nair@example.com,info@example.com,2026-11-17T15:40:00+05:30,Couple of IT things,"Hi,
+
+Can you fix the network drop in meeting room 3? I would also like you to upgrade the software on my workstation.
+
+Zoya Nair"
+<m0068.ef4afa88@example.com>,<m0067.5299e505@example.com>,<m0066.2976aab2@example.com> <m0067.5299e505@example.com>,harish.verma@example.com,it-helpdesk@example.com,2026-11-18T09:07:00+05:30,Re: VPN keeps disconnecting,I installed the new client but I am still facing the same drops.
+<m0028.15da705c@example.com>,,,pranav.das@example.com,hr@example.com,2026-11-18T09:53:00+05:30,Employment letter for home loan,"Hello HR,
+
+My bank has asked for an employment letter for a home loan. Kindly issue the employment letter with my designation and joining date. Employee code EMP-59060.
+
+Thanks and regards,
+Pranav Das"
+<m0107.66c14dca@example.com>,<m0106.8255da61@example.com>,<m0106.8255da61@example.com>,it-helpdesk@example.com,aarav.banerjee@example.com,2026-11-18T10:03:00+05:30,Re: Email signature not syncing,"Hi Aarav Banerjee, we will look at it this week."
+<m0111.fd98fe33@example.com>,,,ananya.mehta@example.com,accounts@example.com,2026-11-18T10:10:00+05:30,Vendor payment pending for INV-29521,"Dear Accounts Payable,
+
+Payment for INV-29521 amounting to Rs 1,850/- is pending. Please release the payment.
+
+Ananya Mehta
+Sagarika Marine"
+<m0209.e34f76b4@example.com>,,,priya.bhat@example.com,info@example.com,2026-11-18T11:10:00+05:30,Notes about last quarter's deadline,"Hi,
+
+For the record, the deadline for the old policy survey was 15 October and we met it. Sharing this for the annual report.
+
+Priya Bhat"
+<m0071.80a8a23d@example.com>,,,ritu.mehta@example.com,hr@example.com,2026-11-18T11:14:00+05:30,Reimbursement of travel expenses REF-91922,"Dear HR,
+
+I submitted my travel claim REF-91922 for Rs. 24,500. Please process the reimbursement.
+
+Ritu Mehta"
+<m0256.e22649ee@example.com>,,,bhavna.das@example.com,info@example.com,2026-11-18T11:14:00+05:30,Site visit report,"Hello Varun Khan,
+
+I am going to complete the Chennai site visit report by tomorrow evening.
+
+Bhavna Das"
+<m0004.6889803e@example.com>,,,vidya.sharma@example.com,hr@example.com,2026-11-18T12:22:00+05:30,Leave application,"Dear Sir,
+
+I would like to apply for leave for three days as my sister is getting married in Pune. Please approve my leave. Work has been handed over to a colleague.
+
+Thanks,
+Vidya Sharma"
+<m0036.4f6e274b@example.com>,,,kavya.rao@example.com,info@example.com,2026-11-18T12:55:00+05:30,Do you have a branch in Jaipur?,"Hello, I am moving to Jaipur in a few months. Do you have a branch there? Thank you. Kavya Rao"
+<m0196.f7e9101d@example.com>,,,kiran.pillai@example.com,hr@example.com,2026-11-18T14:15:00+05:30,Visa appointment,"Dear HR,
+
+My visa file must be uploaded no later than 6 PM today. Kindly share the signed copy of my contract.
+
+Kiran Pillai
+Emp EMP-38183"
+<m0215.33b0fb53@example.com>,,,kavya.khan@example.com,hr@example.com,2026-11-18T14:27:00+05:30,Leave and payslip,"Dear HR,
+
+Please approve my leave for two days. Also, could you check my payslip as the bonus is missing?
+
+Kavya Khan"
+<m0069.b596ca7c@example.com>,<m0068.ef4afa88@example.com>,<m0066.2976aab2@example.com> <m0067.5299e505@example.com> <m0068.ef4afa88@example.com>,it-helpdesk@example.com,harish.verma@example.com,2026-11-18T15:07:00+05:30,Re: VPN keeps disconnecting,We have changed your gateway profile. The issue should not come back.
+<m0103.62e7c1a6@example.com>,,,esha.bhat@example.com,support@example.com,2026-11-18T22:56:00+05:30,Re: Technician did not turn up,Nobody came today either.
+<m0104.8116e3fc@example.com>,,,support@example.com,esha.bhat@example.com,2026-11-19T00:56:00+05:30,Re: Technician did not turn up,The technician is on the way.
+<m0105.734a6ca3@example.com>,,,esha.bhat@example.com,support@example.com,2026-11-19T05:56:00+05:30,Re: Technician did not turn up,The machine has been fixed. No further help needed.
+<m0070.39b86bb2@example.com>,<m0069.b596ca7c@example.com>,<m0066.2976aab2@example.com> <m0067.5299e505@example.com> <m0068.ef4afa88@example.com> <m0069.b596ca7c@example.com>,harish.verma@example.com,it-helpdesk@example.com,2026-11-19T09:07:00+05:30,Re: VPN keeps disconnecting,"The issue is resolved now, thanks a lot."
+<m0116.956d80e4@example.com>,,,harish.mishra@example.com,sales@example.com,2026-11-19T11:17:00+05:30,Quote for 15 workstations,"Hello,
+
+Please send a quote for 15 workstations with 32 GB memory for our Indore studio.
+
+Harish Mishra
+Udaan Learning"
+<m0063.73318749@example.com>,<m0062.12fc7a87@example.com>,<m0061.a4704d48@example.com> <m0062.12fc7a87@example.com>,priya.gupta@example.com,accounts@example.com,2026-11-19T12:00:00+05:30,Re: Refund for order ORD-72739,"Any update on this?
+
+Priya Gupta"
+<m0254.6db2b020@example.com>,,,deepa.singh@example.com,support@example.com,2026-11-19T12:02:00+05:30,Patch schedule,"Hello,
+
+The team will release the patch by end of week. You do not need to do anything.
+
+Deepa Singh
+Himadri Pharma"
+<m0076.35f789bc@example.com>,,,kiran.khan@example.com,support@example.com,2026-11-19T12:21:00+05:30,Faulty headphones ORD-15399,"Hi, the left side of the headphones from ORD-15399 has no sound. Please replace them.
+Kiran Khan"
+<m0240.973b6977@example.com>,,,ananya.banerjee@example.com,info@example.com,2026-11-19T12:58:00+05:30,Curtains,"Hi,
+
+One curtain panel is torn, please exchange that panel. The shipping fee was charged by mistake, so please refund it.
+
+Ananya Banerjee"
+<m0007.276aa6ce@example.com>,,,bhavna.kapoor@example.com,it-helpdesk@example.com,2026-11-19T14:53:00+05:30,Access to shared drive,"Hi IT team,
+
+I joined the marketing team this month. Please grant access to the campaign shared drive.
+
+Thanks,
+Bhavna Kapoor"
+<m0049.3cd5fd7f@example.com>,,,shreya.nair@example.com,sales@example.com,2026-11-19T15:18:00+05:30,Brochure for conference room displays,"Good morning,
+
+We are renovating two meeting rooms and need a brochure and indicative pricing for 65 inch displays.
+
+Regards,
+Shreya Nair
+Sagarika Marine"
+<m0005.dd6ac7b8@example.com>,,,ananya.jain@example.com,accounts@example.com,2026-11-19T15:25:00+05:30,Copy of invoice INV-96846,"Hello,
+
+Could you please send the invoice INV-96846 for INR 4,999? Our accounts team needs it for their records.
+
+Regards,
+Ananya Jain
+Sagarika Marine"
+<m0012.b4323070@example.com>,,,suresh.joshi@example.com,info@example.com,2026-11-19T15:40:00+05:30,Visiting hours,"Hello,
+
+What are the visiting hours of your Jaipur office? I may drop by some time.
+
+Suresh Joshi"
+<m0077.c4576cc3@example.com>,<m0076.35f789bc@example.com>,<m0076.35f789bc@example.com>,support@example.com,kiran.khan@example.com,2026-11-19T20:21:00+05:30,Re: Faulty headphones ORD-15399,"Hi Kiran Khan, a replacement has been shipped."
+<m0117.4ec3f970@example.com>,,,sales@example.com,harish.mishra@example.com,2026-11-20T07:17:00+05:30,Re: Quote for 15 workstations,"Hi Harish Mishra, the quote will reach you soon."
+<m0251.0e7da698@example.com>,,,deepa.sharma@example.com,hr@example.com,2026-11-20T09:42:00+05:30,Joining formalities,"Hi,
+
+I will bring my original certificates on Wednesday.
+
+Deepa Sharma"
+<m0037.2c6a6e9a@example.com>,,,priya.shah@example.com,support@example.com,2026-11-20T11:12:00+05:30,Mixer grinder jar cracked,"Hello team,
+
+The jar in order ORD-76840 arrived with a crack. The box was fine from outside. Please send a replacement jar.
+
+Thank you,
+Priya Shah"
+<m0137.effa2002@example.com>,,,pooja.mehta@example.com,info@example.com,2026-11-20T11:12:00+05:30,Urgent - office plant naming contest,"Hello everyone,
+
+Urgent business! The new plant in the lobby needs a name. Suggestions are welcome all week.
+
+Pooja Mehta"
+<m0042.f7baf55e@example.com>,,,gauri.menon@example.com,support@example.com,2026-11-20T11:19:00+05:30,Dark mode,"Hey,
+
+Does the mobile app support dark mode? My eyes would be thankful :)
+
+Gauri Menon"
+<m0010.2051acef@example.com>,,,nikhil.singh@example.com,sales@example.com,2026-11-20T12:02:00+05:30,Price list for 40 licences,"Hello,
+
+We are evaluating your software for our Hyderabad branch. Please share the price list for 40 users.
+
+Regards,
+Nikhil Singh
+Himadri Pharma"
+<m0203.d631c383@example.com>,,,ritu.gupta@example.com,support@example.com,2026-11-20T13:12:00+05:30,Passport details for group booking,"Hello,
+
+We need to change the contact details on booking REF-87537. The airline accepts changes until day after tomorrow.
+
+Ritu Gupta"
+<m0081.7089fc6d@example.com>,,,kavya.menon@example.com,accounts@example.com,2026-11-20T13:28:00+05:30,Charged after cancellation - REF-48985,"Dear team,
+
+My plan was cancelled in October, yet INR 1,850 was debited on the 1st. Kindly reverse the charge.
+Ref REF-48985
+
+Kavya Menon"
+<m0274.293fc266@example.com>,,,chetan.shah@example.com,info@example.com,2026-11-20T13:37:00+05:30,Regarding the account,"Somebody should look at the account. I am not sure whose job it is.
+Chetan Shah"
+<m0057.f2e6195f@example.com>,,,rohan.nair@example.com,accounts@example.com,2026-11-20T14:28:00+05:30,Payment advice for INV-18812,"Dear Sir/Madam,
+
+We have transferred Rs. 1,850 towards INV-18812. The UTR is UTR-1424489310. This is for your information.
+
+Regards,
+Rohan Nair
+Suvarna Textiles"
+<m0265.3c0a584e@example.com>,,,pranav.khan@example.com,info@example.com,2026-11-20T14:41:00+05:30,(no subject),Sent from my phone
+<m0046.0d5ba7cd@example.com>,,,sneha.menon@example.com,info@example.com,2026-11-20T15:16:00+05:30,Minutes from the facilities discussion,"Hi all,
+
+Notes from today: the new coffee machine arrives in January, parking stickers are with security, and the plants will be moved to the lobby. Nothing pending on anyone.
+
+Sneha Menon"
+<m0178.a0279a18@example.com>,,,nikhil.mishra@example.com,support@example.com,2026-11-21T09:25:00+05:30,App for delivery partners,"Hi team,
+
+Nobody in Mumbai is able to log in to the delivery app. Around 2,000 parcels are sitting at the hub.
+
+Nikhil Mishra"
+<m0086.1f5d988f@example.com>,,,varun.das@example.com,support@example.com,2026-11-21T09:35:00+05:30,Barcode scanner app freezes at login,"Hello,
+
+The scanner app freezes at the login page on two of our handhelds. Kindly investigate the issue.
+
+Varun Das
+Kaveri Instruments"
+<m0232.0bb432b3@example.com>,,,bhavna.mehta@example.com,accounts@example.com,2026-11-21T09:52:00+05:30,Fix and resend INV-39657,"Dear Accounts,
+
+Please correct the tax on INV-39657. Once done, resend the invoice to our Pune office.
+
+Bhavna Mehta
+Suvarna Textiles"
+<m0273.b7a1267e@example.com>,,,vidya.kapoor@example.com,info@example.com,2026-11-21T11:38:00+05:30,Update,Changed it.
+<m0188.1a57f9e4@example.com>,,,sneha.verma@example.com,it-helpdesk@example.com,2026-11-21T11:49:00+05:30,Laptop for client visit,"Hi,
+
+The demo is at the client office. I need you to install the software on my laptop by EOD today.
+
+Sneha Verma"
+<m0064.7740d831@example.com>,<m0063.73318749@example.com>,<m0061.a4704d48@example.com> <m0062.12fc7a87@example.com> <m0063.73318749@example.com>,priya.gupta@example.com,accounts@example.com,2026-11-21T12:00:00+05:30,Re: Refund for order ORD-72739,Still waiting for my refund.
+<m0208.e1bbb8cd@example.com>,,,shreya.mishra@example.com,support@example.com,2026-11-21T12:31:00+05:30,Fix needed before training,"Hi,
+
+Slides do not load in the training portal. Please resolve the issue within 3 days as a new batch starts after that.
+
+Shreya Mishra"
+<m0262.22e9e527@example.com>,,,farhan.gupta@example.com,info@example.com,2026-11-21T13:14:00+05:30,It,It is not working again.
+<m0136.87623997@example.com>,,,harish.pillai@example.com,info@example.com,2026-11-21T13:25:00+05:30,Top priority: pre-approved loan of Rs. 5 lakh,"Dear customer, you have a pre-approved loan offer of Rs. 5 lakh at the lowest price in the market. Apply immediately. Limited period deal. To opt out reply STOP."
+<m0250.b1be6df2@example.com>,,,dev.singh@example.com,info@example.com,2026-11-21T13:34:00+05:30,Slides,"Hey, I'll finish the slides tonight and drop them in the folder.
+Dev Singh"
+<m0087.44790612@example.com>,,,support@example.com,varun.das@example.com,2026-11-21T13:35:00+05:30,Re: Barcode scanner app freezes at login,Thanks Varun Das. Could you share the app version?
+<m0151.04022b3c@example.com>,,,vikram.menon@example.com,support@example.com,2026-11-21T15:20:00+05:30,Production server,"Hi,
+
+Our production server has stopped responding. Customers see a blank page on the site.
+
+Vikram Menon
+Vaayu Interiors"
+<m0088.7318b96d@example.com>,,,varun.das@example.com,support@example.com,2026-11-21T15:35:00+05:30,Re: Barcode scanner app freezes at login,It is version 4.2 on both devices.
+<m0268.42b7c048@example.com>,,,nandini.rao@example.com,info@example.com,2026-11-22T09:35:00+05:30,Not urgent but urgent,"This is not urgent, although it would be bad if it slipped.
+Nandini Rao"
+<m0091.7781321e@example.com>,,,jatin.joshi@example.com,procurement@example.com,2026-11-22T10:42:00+05:30,Delivery of steel racks against PO-34881,"Dear vendor desk,
+
+We have not received the racks ordered under PO-34881. Please share the delivery status.
+
+Jatin Joshi
+Himadri Pharma"
+<m0072.a417c093@example.com>,,,ritu.mehta@example.com,hr@example.com,2026-11-22T11:14:00+05:30,Re: Reimbursement of travel expenses REF-91922,Following up on the claim below.
+<m0259.b3e6f4c6@example.com>,,,zoya.reddy@example.com,accounts@example.com,2026-11-22T13:53:00+05:30,Clearing the balance,"Hello,
+
+We commit to clear the remaining balance of ₹4,999 by month end.
+
+Zoya Reddy
+Udaan Learning"
+<m0253.c7eab19b@example.com>,,,yash.khan@example.com,support@example.com,2026-11-22T13:55:00+05:30,Patch schedule,"Hello,
+
+The team will release the patch by end of week. You do not need to do anything.
+
+Yash Khan
+Madhuvan Exports"
+<m0108.80051b10@example.com>,<m0107.66c14dca@example.com>,<m0106.8255da61@example.com> <m0107.66c14dca@example.com>,aarav.banerjee@example.com,it-helpdesk@example.com,2026-11-22T14:03:00+05:30,Re: Email signature not syncing,Any luck with this? No hurry.
+<m0231.f337b261@example.com>,,,deepa.khan@example.com,accounts@example.com,2026-11-22T14:23:00+05:30,Fix and resend INV-93032,"Dear Accounts,
+
+Please correct the tax on INV-93032. Once done, resend the invoice to our Chennai office.
+
+Deepa Khan
+Trishul Logistics"
+<m0073.2b2bb8e9@example.com>,,,hr@example.com,ritu.mehta@example.com,2026-11-22T15:14:00+05:30,Re: Reimbursement of travel expenses REF-91922,"Hello Ritu Mehta, the claim is with finance for approval."
+<m0236.d4dd1b56@example.com>,,,uday.agarwal@example.com,hr@example.com,2026-11-22T15:16:00+05:30,Letter and bank details,"Dear HR,
+
+I need an experience letter from you. Please also change my bank details before the next salary.
+
+Uday Agarwal
+Emp EMP-75239"
+<m0230.2b29bf36@example.com>,,,ishita.jain@example.com,info@example.com,2026-11-22T15:49:00+05:30,Before the steering group,"Hello,
+
+Please share the minutes of the last review, book a meeting with the design team, and review the draft budget.
+
+Ishita Jain"
+<m0089.3f779cae@example.com>,,,support@example.com,varun.das@example.com,2026-11-22T17:35:00+05:30,Re: Barcode scanner app freezes at login,A patch has been released. Please update and check.
+<m0065.ae1b9f69@example.com>,<m0064.7740d831@example.com>,<m0061.a4704d48@example.com> <m0062.12fc7a87@example.com> <m0063.73318749@example.com> <m0064.7740d831@example.com>,priya.gupta@example.com,accounts@example.com,2026-11-22T18:00:00+05:30,Re: Refund for order ORD-72739,Hello?
+<m0078.92779574@example.com>,<m0077.c4576cc3@example.com>,<m0076.35f789bc@example.com> <m0077.c4576cc3@example.com>,kiran.khan@example.com,support@example.com,2026-11-22T20:21:00+05:30,Re: Faulty headphones ORD-15399,"Got the replacement. All good, you can close this."
+<m0109.0a4e2552@example.com>,<m0108.80051b10@example.com>,<m0106.8255da61@example.com> <m0107.66c14dca@example.com> <m0108.80051b10@example.com>,it-helpdesk@example.com,aarav.banerjee@example.com,2026-11-23T00:03:00+05:30,Re: Email signature not syncing,Please toggle roaming signatures in settings.
+<m0082.6a662fce@example.com>,<m0081.7089fc6d@example.com>,<m0081.7089fc6d@example.com>,kavya.menon@example.com,accounts@example.com,2026-11-23T01:28:00+05:30,Re: Charged after cancellation - REF-48985,Has anyone looked at this?
+<m0110.0b990034@example.com>,<m0109.0a4e2552@example.com>,<m0106.8255da61@example.com> <m0107.66c14dca@example.com> <m0108.80051b10@example.com> <m0109.0a4e2552@example.com>,aarav.banerjee@example.com,it-helpdesk@example.com,2026-11-23T03:03:00+05:30,Re: Email signature not syncing,"That worked, the problem is solved."
+<m0112.9dd2f9de@example.com>,<m0111.fd98fe33@example.com>,<m0111.fd98fe33@example.com>,ananya.mehta@example.com,accounts@example.com,2026-11-23T10:10:00+05:30,Re: Vendor payment pending for INV-29521,Kindly update on INV-29521.
+<m0233.fc21109b@example.com>,,,jatin.bhat@example.com,info@example.com,2026-11-23T10:46:00+05:30,Locked account and new number,"Hi,
+
+Please unlock my account. My phone has changed too, so kindly update my mobile number.
+
+Jatin Bhat"
+<m0168.2edc017e@example.com>,,,deepa.verma@example.com,it-helpdesk@example.com,2026-11-23T11:07:00+05:30,Login from another country,"Hi,
+
+The audit log shows somebody signed in to the admin console from an unknown location at 3 AM and created two new admin users. None of us did this.
+
+Deepa Verma"
+<m0083.7bf7e1d3@example.com>,<m0082.6a662fce@example.com>,<m0081.7089fc6d@example.com> <m0082.6a662fce@example.com>,accounts@example.com,kavya.menon@example.com,2026-11-23T11:28:00+05:30,Re: Charged after cancellation - REF-48985,"Hello Kavya Menon, we are checking with our payments team."
+<m0096.ac2a4f71@example.com>,,,aarav.nair@example.com,hr@example.com,2026-11-23T11:49:00+05:30,Full and final settlement,"Dear HR,
+
+My last working day was 31 October and my settlement has not been paid. Employee code EMP-74866. Please process the payment.
+
+Aarav Nair"
+<m0025.ba2c98ce@example.com>,,,rahul.sharma@example.com,hr@example.com,2026-11-23T13:02:00+05:30,Yoga sessions start in the new year,"Dear colleagues,
+
+Free yoga classes will be held in the Mumbai office cafeteria each Wednesday evening from January. Mats will be provided.
+
+Warm regards,
+Rahul Sharma"
+<m0090.24108e9a@example.com>,,,varun.das@example.com,support@example.com,2026-11-23T13:35:00+05:30,Re: Barcode scanner app freezes at login,Updated both. Everything is working fine now. Thank you.
+<m0270.3b53f64b@example.com>,,,nandini.bhat@example.com,info@example.com,2026-11-23T15:31:00+05:30,That thing,"Can you do that thing by then? You know wich one.
+Nandini Bhat"
+<m0190.fb3df063@example.com>,,,vidya.reddy@example.com,sales@example.com,2026-11-23T15:33:00+05:30,Quote needed in 2 hours,"Hello,
+
+Our board decides on the supplier today. Please send the quote within 2 hours.
+
+Vidya Reddy
+Aranya Packaging"
+<m0118.cbf81f86@example.com>,,,harish.mishra@example.com,sales@example.com,2026-11-24T01:17:00+05:30,Re: Quote for 15 workstations,Following up on the quote.
+<m0119.e61599c8@example.com>,,,sales@example.com,harish.mishra@example.com,2026-11-24T06:17:00+05:30,Re: Quote for 15 workstations,Please find the quote attached.
+<m0201.51a1f5df@example.com>,,,meera.khan@example.com,sales@example.com,2026-11-24T10:01:00+05:30,Proposal closes in three hours,"Hello,
+
+The customer portal closes in three hours and our proposal is not uploaded. Please send the final document.
+
+Meera Khan"
+<m0291.8198d1f5@example.com>,,,ritu.banerjee@example.com,accounts@example.com,2026-11-24T10:26:00+05:30,Refund received,"Hi,
+
+I have recieved the refund of INR 4,999. Thank you for the help.
+
+Ritu Banerjee"
+<m0097.78786140@example.com>,<m0096.ac2a4f71@example.com>,<m0096.ac2a4f71@example.com>,hr@example.com,aarav.nair@example.com,2026-11-24T11:49:00+05:30,Re: Full and final settlement,"Dear Aarav Nair, your settlement is under process."
+<m0239.5f642a53@example.com>,,,divya.chatterjee@example.com,info@example.com,2026-11-24T14:05:00+05:30,Curtains,"Hi,
+
+One curtain panel is torn, please exchange that panel. The shipping fee was charged by mistake, so please refund it.
+
+Divya Chatterjee"
+<m0120.b9aed8e4@example.com>,,,harish.mishra@example.com,sales@example.com,2026-11-25T02:17:00+05:30,Re: Quote for 15 workstations,"Received the quote, thank you. We will revert after an internal review."
+<m0185.ebc1bb52@example.com>,,,divya.mehta@example.com,hr@example.com,2026-11-25T09:32:00+05:30,Investment proofs,"Hi all,
+
+Please submit the documents for tax saving by next Monday.
+
+Regards,
+Divya Mehta
+HR"
+<m0225.846d5a3b@example.com>,,,rohan.reddy@example.com,procurement@example.com,2026-11-25T10:09:00+05:30,Registration and pending dues,"Dear team,
+
+1. Please approve the vendor registration for our Kochi unit.
+2. Please clear the pending dues against PO-46291.
+
+Rohan Reddy
+Neelkanth Foods"
+<m0092.7faeb748@example.com>,<m0091.7781321e@example.com>,<m0091.7781321e@example.com>,jatin.joshi@example.com,procurement@example.com,2026-11-25T10:42:00+05:30,Re: Delivery of steel racks against PO-34881,Reminder - awaiting your reply on PO-34881.
+<m0029.93f277cc@example.com>,,,kavya.mishra@example.com,accounts@example.com,2026-11-25T11:06:00+05:30,GST number missing on INV-97819,"Dear Accounts,
+
+Our GST number does not appear on INV-97819. Please correct the invoice so that we can claim input credit.
+
+Kavya Mishra
+Suvarna Textiles"
+<m0055.9a45693d@example.com>,,,lakshmi.menon@example.com,it-helpdesk@example.com,2026-11-25T11:28:00+05:30,New Wi-Fi name from January,"Hello everyone,
+
+The office wireless network will be called NEST-Corp from January. Your existing login will continue to work, and no change is needed on your side.
+
+Lakshmi Menon
+IT Services"
+<m0128.8b15bd94@example.com>,,,vidya.khan@example.com,info@example.com,2026-11-25T12:41:00+05:30,URGENT: lunch order,"Hi all, urgent! Tell me if you want paneer or dal for the team lunch on Thursday.
+
+Vidya Khan"
+<m0172.7321a8b2@example.com>,,,divya.singh@example.com,info@example.com,2026-11-25T15:02:00+05:30,Lift,"Hello facilities,
+
+The lift in tower B is stuck between floors and two people are inside. One of them says she has trouble breathing.
+
+Divya Singh"
+<m0113.bd44089d@example.com>,<m0112.9dd2f9de@example.com>,<m0111.fd98fe33@example.com> <m0112.9dd2f9de@example.com>,ananya.mehta@example.com,accounts@example.com,2026-11-26T10:10:00+05:30,Re: Vendor payment pending for INV-29521,Second reminder for INV-29521. Our credit period ended last week.
+<m0210.68c690b2@example.com>,,,dev.iyer@example.com,info@example.com,2026-11-26T10:12:00+05:30,Notes about last quarter's deadline,"Hi,
+
+For the record, the deadline for the old policy survey was 15 October and we met it. Sharing this for the annual report.
+
+Dev Iyer"
+<m0207.e2a45909@example.com>,,,sahil.pillai@example.com,support@example.com,2026-11-26T10:40:00+05:30,Fix needed before training,"Hi,
+
+Slides do not load in the training portal. Please resolve the issue within 3 days as a new batch starts after that.
+
+Sahil Pillai"
+<m0205.22ee7f07@example.com>,,,divya.reddy@example.com,accounts@example.com,2026-11-26T11:20:00+05:30,Electricity bill of Pune office,"Dear Accounts,
+
+The electricity bill of Rs. 7,250 was due yesterday and is still unpaid. The board may cut supply. Please make the payment.
+
+Divya Reddy"
+<m0144.90019ed4@example.com>,,,vikram.chatterjee@example.com,info@example.com,2026-11-26T12:02:00+05:30,Your account needs immediate upgrade,"Upgrade today to our Gold membership offer and enjoy 25% cashback on every booking. Don't miss it, hurry! View in browser | Unsubscribe"
+<m0195.893259f3@example.com>,,,meera.mehta@example.com,hr@example.com,2026-11-26T12:07:00+05:30,Visa appointment,"Dear HR,
+
+My visa file must be uploaded no later than 6 PM today. Kindly share the signed copy of my contract.
+
+Meera Mehta
+Emp EMP-31544"
+<m0229.e4917f7d@example.com>,,,jatin.patel@example.com,info@example.com,2026-11-26T12:36:00+05:30,Before the steering group,"Hello,
+
+Please share the minutes of the last review, book a meeting with the design team, and review the draft budget.
+
+Jatin Patel"
+<m0204.ce7334f2@example.com>,,,nandini.mishra@example.com,support@example.com,2026-11-26T13:12:00+05:30,Passport details for group booking,"Hello,
+
+We need to change the contact details on booking REF-38679. The airline accepts changes until day after tomorrow.
+
+Nandini Mishra"
+<m0167.9c7eb575@example.com>,,,farhan.nair@example.com,it-helpdesk@example.com,2026-11-26T13:24:00+05:30,Login from another country,"Hi,
+
+The audit log shows somebody signed in to the admin console from an unknown location at 3 AM and created two new admin users. None of us did this.
+
+Farhan Nair"
+<m0218.4d950273@example.com>,,,bhavna.patel@example.com,info@example.com,2026-11-26T15:50:00+05:30,Broken lamp and missing parcel,"Hi team,
+
+The lamp from ORD-61877 came broken, please replace it. Separately, please track my order ORD-53449, it has not reached me.
+
+Bhavna Patel"
+<m0114.d7b4c294@example.com>,<m0113.bd44089d@example.com>,<m0111.fd98fe33@example.com> <m0112.9dd2f9de@example.com> <m0113.bd44089d@example.com>,accounts@example.com,ananya.mehta@example.com,2026-11-26T16:10:00+05:30,Re: Vendor payment pending for INV-29521,The invoice is approved and queued for the next payment run.
+<m0079.6aa56e6d@example.com>,<m0078.92779574@example.com>,<m0076.35f789bc@example.com> <m0077.c4576cc3@example.com> <m0078.92779574@example.com>,kiran.khan@example.com,support@example.com,2026-11-27T00:21:00+05:30,Re: Faulty headphones ORD-15399,"Sorry, the same problem is back with the new pair. Left side is silent again."
+<m0084.76e5ae78@example.com>,<m0083.7bf7e1d3@example.com>,<m0081.7089fc6d@example.com> <m0082.6a662fce@example.com> <m0083.7bf7e1d3@example.com>,kavya.menon@example.com,accounts@example.com,2026-11-27T05:28:00+05:30,Re: Charged after cancellation - REF-48985,It has been six days and nobody has given me a clear answer.
+<m0199.2fe922aa@example.com>,,,shreya.rao@example.com,it-helpdesk@example.com,2026-11-27T10:58:00+05:30,Access for new joiners,"Hi IT,
+
+Four people join us tomorrow at 9:30 AM. Please create user accounts for them before that.
+
+Shreya Rao"
+<m0009.c34b9fbb@example.com>,,,kavya.das@example.com,sales@example.com,2026-11-27T11:35:00+05:30,Price list for 40 licences,"Hello,
+
+We are evaluating your software for our Kochi branch. Please share the price list for 40 users.
+
+Regards,
+Kavya Das
+Suvarna Textiles"
+<m0221.7233d5af@example.com>,,,meera.banerjee@example.com,it-helpdesk@example.com,2026-11-27T12:38:00+05:30,New joiner setup,"Hi IT,
+
+Shreya Banerjee joins my team soon. Please set up a laptop and grant access to the finance folder.
+
+Meera Banerjee"
+<m0269.a9a54c24@example.com>,,,chetan.rao@example.com,info@example.com,2026-11-27T13:00:00+05:30,??,What happened
+<m0052.d0421dfa@example.com>,,,yash.mishra@example.com,hr@example.com,2026-11-27T13:21:00+05:30,Overtime missing in November payslip,"Hi,
+
+Six hours of overtime are not showing in my payslip for November. Can you please check my payslip? Emp code EMP-53583.
+
+Yash Mishra"
+<m0060.5e70f65f@example.com>,,,priya.khan@example.com,procurement@example.com,2026-11-27T13:36:00+05:30,Updated catalogue,"Dear buyer,
+
+Our 2027 catalogue of safety shoes and gloves is ready. We supply to several plants in Kochi and would be glad to be considered for future tenders.
+
+Priya Khan
+Trishul Logistics"
+<m0056.bff9507d@example.com>,,,priya.menon@example.com,it-helpdesk@example.com,2026-11-27T13:51:00+05:30,New Wi-Fi name from January,"Hello everyone,
+
+The office wireless network will be called NEST-Corp from January. Your existing login will continue to work, and no change is needed on your side.
+
+Priya Menon
+IT Services"
+<m0140.61935990@example.com>,,,esha.kapoor@example.com,info@example.com,2026-11-27T14:42:00+05:30,Critical alert: webinar seats filling fast,Critical alert! Only a few seats left for our webinar on preventing data breaches. Register now for early-bird pricing.
+<m0074.9780c215@example.com>,,,ritu.mehta@example.com,hr@example.com,2026-11-27T15:14:00+05:30,Re: Reimbursement of travel expenses REF-91922,Gentle reminder. It has been over a week.
+<m0085.343ada2a@example.com>,<m0084.76e5ae78@example.com>,<m0081.7089fc6d@example.com> <m0082.6a662fce@example.com> <m0083.7bf7e1d3@example.com> <m0084.76e5ae78@example.com>,kavya.menon@example.com,accounts@example.com,2026-11-28T05:28:00+05:30,Re: Charged after cancellation - REF-48985,Are you there?
+<m0200.330faaa3@example.com>,,,vidya.shah@example.com,it-helpdesk@example.com,2026-11-28T10:26:00+05:30,Access for new joiners,"Hi IT,
+
+Four people join us tomorrow at 9:30 AM. Please create user accounts for them before that.
+
+Vidya Shah"
+<m0130.c0f63229@example.com>,,,nikhil.jain@example.com,info@example.com,2026-11-28T10:28:00+05:30,Emergency offer for Neelkanth Foods,Emergency price drop! Upgrade now and save 40% on cloud storage. Is your server down too often? Switch to our premium plan. Click unsubscribe to stop these emails.
+<m0143.52555c75@example.com>,,,ananya.joshi@example.com,info@example.com,2026-11-28T10:35:00+05:30,Your account needs immediate upgrade,"Upgrade today to our Gold membership offer and enjoy 25% cashback on every booking. Don't miss it, hurry! View in browser | Unsubscribe"
+<m0093.e10b1a47@example.com>,<m0092.7faeb748@example.com>,<m0091.7781321e@example.com> <m0092.7faeb748@example.com>,jatin.joshi@example.com,procurement@example.com,2026-11-28T10:42:00+05:30,Re: Delivery of steel racks against PO-34881,This is my third email about PO-34881. Our warehouse shift is waiting for these racks.
+<m0272.de22dc3f@example.com>,,,ananya.das@example.com,info@example.com,2026-11-28T11:52:00+05:30,Mismatch,The numbers do not match.
+<m0244.8ea02346@example.com>,,,rahul.patel@example.com,procurement@example.com,2026-11-28T12:02:00+05:30,Dispatch plan for PO-75191,"Dear buyer,
+
+We will dispatch the first lot of PO-75191 by next Monday and the rest a week later.
+
+Rahul Patel
+Himadri Pharma"
+<m0041.569f3ab3@example.com>,,,arjun.gupta@example.com,support@example.com,2026-11-28T12:49:00+05:30,Dark mode,"Hey,
+
+Does the mobile app support dark mode? My eyes would be thankful :)
+
+Arjun Gupta"
+<m0263.f26d3dd3@example.com>,,,ritu.agarwal@example.com,info@example.com,2026-11-28T13:35:00+05:30,Regarding yesterday,"As discussed, please do the needful.
+Ritu Agarwal"
+<m0131.ec50ace4@example.com>,,,divya.bhat@example.com,info@example.com,2026-11-28T14:32:00+05:30,ASAP!!! Cricket match tickets,"Guys ASAP!!! Who is coming for the cricket match on Sunday? Reply with a thumbs up.
+Divya Bhat"
+<m0051.0b251279@example.com>,,,manoj.chatterjee@example.com,hr@example.com,2026-11-28T15:30:00+05:30,Overtime missing in November payslip,"Hi,
+
+Six hours of overtime are not showing in my payslip for November. Can you please check my payslip? Emp code EMP-76535.
+
+Manoj Chatterjee"
+<m0094.4efc8248@example.com>,<m0093.e10b1a47@example.com>,<m0091.7781321e@example.com> <m0092.7faeb748@example.com> <m0093.e10b1a47@example.com>,procurement@example.com,jatin.joshi@example.com,2026-11-28T15:42:00+05:30,Re: Delivery of steel racks against PO-34881,Apologies for the delay. The truck leaves tomorrow.
+<m0080.9e3c5a88@example.com>,<m0079.6aa56e6d@example.com>,<m0076.35f789bc@example.com> <m0077.c4576cc3@example.com> <m0078.92779574@example.com> <m0079.6aa56e6d@example.com>,kiran.khan@example.com,support@example.com,2026-11-29T00:21:00+05:30,Re: Faulty headphones ORD-15399,Any news?
+<m0279.01667221@example.com>,,,aarav.desai@example.com,info@example.com,2026-11-29T11:12:00+05:30,Old one,Use the old one instead.
+<m0157.c85cd714@example.com>,,,harish.kulkarni@example.com,it-helpdesk@example.com,2026-11-29T11:30:00+05:30,Customer list,"Hi, I noticed that the customer data export is publicly visible through a link without any login. Names and phone numbers are exposed.
+
+Harish Kulkarni"
+<m0278.0b1ec578@example.com>,,,pranav.sharma@example.com,info@example.com,2026-11-29T11:55:00+05:30,She said no,"She said no. What do we do now?
+Pranav Sharma"
+<m0155.8e0370cf@example.com>,,,vikram.joshi@example.com,it-helpdesk@example.com,2026-11-29T12:35:00+05:30,Odd file names,"Hello team,
+
+Most files on the finance drive have a new extension and there is a text file asking for bitcoin. It looks like a ransom note.
+
+Vikram Joshi"
+<m0043.04aac1b7@example.com>,,,siddharth.sharma@example.com,support@example.com,2026-11-29T13:23:00+05:30,New address,"Hello,
+
+We have shifted to a new flat in Chennai. Please update my address in your records. I can share proof if required.
+
+Siddharth Sharma"
+<m0013.cae28e66@example.com>,,,lakshmi.pillai@example.com,support@example.com,2026-11-29T13:43:00+05:30,Wrong size delivered,"Hi,
+
+I ordered size 9 shoes under order ORD-17355 but got size 7. Please exchange the pair for the right size.
+
+Lakshmi Pillai"
+<m0235.a9987bdf@example.com>,,,zoya.gupta@example.com,hr@example.com,2026-11-29T14:06:00+05:30,Letter and bank details,"Dear HR,
+
+I need an experience letter from you. Please also change my bank details before the next salary.
+
+Zoya Gupta
+Emp EMP-92616"
+<m0176.7ea5a387@example.com>,,,sana.bhat@example.com,it-helpdesk@example.com,2026-11-29T15:13:00+05:30,I think I made a mistake,"Hi,
+
+I got a mail that looked like it was from the bank and typed my office password and OTP on that page. Now I see mails in my sent folder that I did not write.
+
+Sana Bhat"
+<m0075.f10d27c8@example.com>,,,ritu.mehta@example.com,hr@example.com,2026-11-29T15:14:00+05:30,Re: Reimbursement of travel expenses REF-91922,I need to escalate this. Who is the manager I should speak to?
+<m0038.71348c2a@example.com>,,,sana.reddy@example.com,support@example.com,2026-11-30T09:30:00+05:30,Mixer grinder jar cracked,"Hello team,
+
+The jar in order ORD-83989 arrived with a crack. The box was fine from outside. Please send a replacement jar.
+
+Thank you,
+Sana Reddy"
+<m0040.e62d2d06@example.com>,,,manoj.banerjee@example.com,procurement@example.com,2026-11-30T09:51:00+05:30,Quotation approved - PO needed,"Dear Purchase team,
+
+Our quotation for office chairs worth Rs 36,900/- was approved by your admin head. Kindly issue the purchase order so we can begin production.
+
+Regards,
+Manoj Banerjee
+Suvarna Textiles"
+<m0002.b321bf21@example.com>,,,nikhil.iyer@example.com,hr@example.com,2026-11-30T14:19:00+05:30,Office closed on Friday for Pongal,"Hi all,
+
+This is to inform everyone that the Mumbai office will remain closed on Friday for Pongal. Normal working resumes on Monday.
+
+Regards,
+Nikhil Iyer"
+<m0249.235fc3d5@example.com>,,,varun.jain@example.com,info@example.com,2026-11-30T15:08:00+05:30,Slides,"Hey, I'll finish the slides tonight and drop them in the folder.
+Varun Jain"
+<m0163.96add4df@example.com>,,,kavya.verma@example.com,support@example.com,2026-11-30T15:43:00+05:30,Table looks empty,"Hello,
+
+While running the cleanup script the orders table on the live database was wiped. The last backup file also does not open.
+
+Kavya Verma"
+<m0123.476cf68c@example.com>,,,nikhil.gupta@example.com,info@example.com,2026-12-01T10:15:00+05:30,IMMEDIATE ACTION REQUIRED: Diwali mega sale,Hurry! Our Diwali mega sale is live. Flat 50% off on home appliances. Shop now before stocks run out!
+<m0214.6511e61a@example.com>,,,sahil.mehta@example.com,info@example.com,2026-12-01T11:05:00+05:30,Address change and bill,"Hi,
+
+Kindly update my address to the new flat in Bengaluru. Also send the bill for October.
+
+Sahil Mehta"
+<m0281.93e0f235@example.com>,,,ritu.menon@example.com,accounts@example.com,2026-12-01T11:19:00+05:30,Invoice copy INV-36698,"Hello,
+
+Please send the invoice INV-36698 again, the earlier file does not open.
+
+Ritu Menon"
+<m0282.5827bc1d@example.com>,,,ritu.menon@example.com,accounts@example.com,2026-12-01T11:28:00+05:30,Invoice copy INV-36698,"Hello,
+
+Please send the invoice INV-36698 again, the earlier file does not open.
+
+Ritu Menon"
+<m0098.4926ce5f@example.com>,<m0097.78786140@example.com>,<m0096.ac2a4f71@example.com> <m0097.78786140@example.com>,aarav.nair@example.com,hr@example.com,2026-12-01T11:49:00+05:30,Re: Full and final settlement,Any progress?
+<m0294.3c1fdff0@example.com>,,,shreya.patel@example.com,support@example.com,2026-12-01T14:12:00+05:30,Replacement arrived,"Hello, my replacement has been delivered and works well.
+Shreya Patel"
+<m0212.1754bf08@example.com>,,,kiran.patel@example.com,info@example.com,2026-12-01T14:16:00+05:30,Three things,"Hello,
+
+Please refund my payment, reset my password and send the updated invoice.
+
+Kiran Patel"
+<m0034.2cfa55b0@example.com>,,,nandini.shah@example.com,sales@example.com,2026-12-01T14:27:00+05:30,Interested in a product demo,"Hello,
+
+Suvarna Textiles is looking for an attendance system for about 200 staff. Could you arrange a demo for our operations team sometime this month?
+
+Regards,
+Nandini Shah"
+<m0054.5e0a72ab@example.com>,,,divya.menon@example.com,support@example.com,2026-12-01T14:31:00+05:30,Suggestion for the loyalty programme,"Hello,
+
+It would be nice if loyalty points could be used for gift cards. Only a suggestion.
+
+Divya Menon"
+<m0183.122dd7be@example.com>,,,priya.rao@example.com,procurement@example.com,2026-12-01T14:38:00+05:30,Tender documents,"Hello,
+
+Please submit the documents for tender REF-41370 within 48 hours, or the bid will not be considered.
+
+Priya Rao"
+<m0299.2d36226c@example.com>,,,divya.nair@example.com,it-helpdesk@example.com,2026-12-01T15:00:00+05:30,Printer works,"The printer issue is resolved, somebody replaced the drum. Cheers.
+Divya Nair"
+<m0095.7f53a88e@example.com>,<m0094.4efc8248@example.com>,<m0091.7781321e@example.com> <m0092.7faeb748@example.com> <m0093.e10b1a47@example.com> <m0094.4efc8248@example.com>,jatin.joshi@example.com,procurement@example.com,2026-12-01T23:42:00+05:30,Re: Delivery of steel racks against PO-34881,Nothing has arrived yet.
+<m0122.5336723b@example.com>,,,farhan.sharma@example.com,info@example.com,2026-12-02T10:35:00+05:30,URGENT!!! 70% discount on premium plans,"Act now! Get 70% off on all premium plans. Limited time offer. Use code SAVE70 before midnight.
+
+Unsubscribe"
+<m0243.a4b0718e@example.com>,,,meera.verma@example.com,procurement@example.com,2026-12-02T10:35:00+05:30,Dispatch plan for PO-41574,"Dear buyer,
+
+We will dispatch the first lot of PO-41574 by next Monday and the rest a week later.
+
+Meera Verma
+Trishul Logistics"
+<m0164.79e5c9aa@example.com>,,,suresh.rao@example.com,support@example.com,2026-12-02T12:22:00+05:30,Table looks empty,"Hello,
+
+While running the cleanup script the orders table on the live database was wiped. The last backup file also does not open.
+
+Suresh Rao"
+<m0053.8b040f49@example.com>,,,aarav.pillai@example.com,support@example.com,2026-12-02T12:52:00+05:30,Suggestion for the loyalty programme,"Hello,
+
+It would be nice if loyalty points could be used for gift cards. Only a suggestion.
+
+Aarav Pillai"
+<m0058.8fc9c86b@example.com>,,,siddharth.mehta@example.com,accounts@example.com,2026-12-02T12:58:00+05:30,Payment advice for INV-62171,"Dear Sir/Madam,
+
+We have transferred INR 58,200 towards INV-62171. The UTR is UTR-3438575410. This is for your information.
+
+Regards,
+Siddharth Mehta
+Udaan Learning"
+<m0287.9d7d1756@example.com>,,,divya.pillai@example.com,sales@example.com,2026-12-02T14:14:00+05:30,Price for 12 projectors,"Hello,
+
+Please share a quote for 12 projectors with ceiling mounts for our Mumbai campus.
+
+Divya Pillai
+Sagarika Marine"
+<m0288.2b633b18@example.com>,,,divya.pillai@example.com,sales@example.com,2026-12-02T14:23:00+05:30,Price for 12 projectors,"Hello,
+
+Please share a quote for 12 projectors with ceiling mounts for our Mumbai campus.
+
+Divya Pillai
+Sagarika Marine"
+<m0296.7a732f35@example.com>,,,nikhil.kapoor@example.com,support@example.com,2026-12-02T15:27:00+05:30,Network restored at Jaipur,"Dear colleagues,
+
+Internet at the Jaipur branch was down for two hours and is now working normally. The cable has been repaired.
+
+Nikhil Kapoor"
+<m0115.4c9a9f24@example.com>,<m0114.d7b4c294@example.com>,<m0111.fd98fe33@example.com> <m0112.9dd2f9de@example.com> <m0113.bd44089d@example.com> <m0114.d7b4c294@example.com>,ananya.mehta@example.com,accounts@example.com,2026-12-02T16:10:00+05:30,Re: Vendor payment pending for INV-29521,The payment has still not been credited to our account.
+<m0267.a542deb9@example.com>,,,tanvi.mishra@example.com,info@example.com,2026-12-03T09:11:00+05:30,Fwd: Fwd: Re:,See below and advise.
+<m0165.8f5242d3@example.com>,,,ishita.nair@example.com,support@example.com,2026-12-03T10:21:00+05:30,Ward monitors,"Good evening,
+
+The patient monitoring screens in the ICU went blank ten minutes ago. Nurses are checking patients by hand.
+
+Ishita Nair
+Kochi Hospital"
+<m0169.49f1137d@example.com>,,,nikhil.nair@example.com,accounts@example.com,2026-12-03T10:31:00+05:30,Repeated debits,"Hello,
+
+Customers are being charged twice for every order since the gateway change. We have about 300 complaints on social media.
+
+Nikhil Nair
+Himadri Pharma"
+<m0006.49bc473f@example.com>,,,nandini.jain@example.com,accounts@example.com,2026-12-03T10:59:00+05:30,Copy of invoice INV-77952,"Hello,
+
+Could you please send the invoice INV-77952 for Rs. 1,850? Our accounts team needs it for their records.
+
+Regards,
+Nandini Jain
+Suvarna Textiles"
+<m0141.8eaa5841@example.com>,,,lakshmi.verma@example.com,info@example.com,2026-12-03T12:26:00+05:30,URGENT URGENT cake in pantry,"Urgent!! There is chocolate cake in the pantry, first come first served.
+Lakshmi Verma"
+<m0124.faebcd19@example.com>,,,varun.shah@example.com,info@example.com,2026-12-03T12:57:00+05:30,IMMEDIATE ACTION REQUIRED: Diwali mega sale,Hurry! Our Diwali mega sale is live. Flat 50% off on home appliances. Shop now before stocks run out!
+<m0145.566a9ce7@example.com>,,,kiran.singh@example.com,info@example.com,2026-12-03T14:43:00+05:30,Emergency! Year-end clearance,Emergency stock clearance! Sofas and beds at up to 65% off. Sale ends Sunday. Visit our Indore showroom.
+<m0127.d9af6e09@example.com>,,,bhavna.banerjee@example.com,info@example.com,2026-12-03T14:46:00+05:30,URGENT: lunch order,"Hi all, urgent! Tell me if you want paneer or dal for the team lunch on Thursday.
+
+Bhavna Banerjee"
+<m0245.99966612@example.com>,,,sahil.sharma@example.com,info@example.com,2026-12-03T15:39:00+05:30,Re: contract draft,"Hello,
+
+Our legal team will share comments within 3 days. Thank you for your patience.
+
+Sahil Sharma"
+<m0189.b6ca1127@example.com>,,,vidya.bhat@example.com,sales@example.com,2026-12-03T15:58:00+05:30,Quote needed in 2 hours,"Hello,
+
+Our board decides on the supplier today. Please send the quote within 2 hours.
+
+Vidya Bhat
+Suvarna Textiles"
+<m0297.5c91f845@example.com>,,,pranav.singh@example.com,accounts@example.com,2026-12-04T09:20:00+05:30,Double debit settled,"Hello,
+
+The extra Rs 1,850/- that was debited has been credited back to my account. Thanks for sorting it out.
+
+Pranav Singh"
+<m0134.765e6cb5@example.com>,,,siddharth.mishra@example.com,info@example.com,2026-12-04T09:35:00+05:30,FINAL WARNING: your 60% coupon,Final warning! Your 60% off coupon expires in 3 hours. Buy one get one free on all kurtas. Order now.
+<m0023.dea45c19@example.com>,,,kavya.agarwal@example.com,support@example.com,2026-12-04T10:52:00+05:30,Printer on 2nd floor prints blank pages,"Hi,
+
+The printer near the pantry prints blank pages since yesterday. We are using the 3rd floor printer for now. Kindly look into the printer when possible.
+
+Kavya Agarwal"
+<m0173.47f53019@example.com>,,,priya.kapoor@example.com,support@example.com,2026-12-04T11:34:00+05:30,Conveyor,"Hello,
+
+The main conveyor at the Hyderabad plant will not start and the assembly line is at a standstill. 120 workers are idle.
+
+Priya Kapoor"
+<m0035.a3e05309@example.com>,,,vidya.verma@example.com,info@example.com,2026-12-04T12:45:00+05:30,Do you have a branch in Indore?,"Hello, I am moving to Indore in a few months. Do you have a branch there? Thank you. Vidya Verma"
+<m0133.2a1f1b61@example.com>,,,esha.agarwal@example.com,info@example.com,2026-12-04T13:09:00+05:30,FINAL WARNING: your 60% coupon,Final warning! Your 60% off coupon expires in 3 hours. Buy one get one free on all kurtas. Order now.
+<m0129.317304b5@example.com>,,,sneha.patel@example.com,info@example.com,2026-12-04T14:48:00+05:30,Emergency offer for Vaayu Interiors,Emergency price drop! Upgrade now and save 40% on cloud storage. Is your server down too often? Switch to our premium plan. Click unsubscribe to stop these emails.
+<m0001.ef04e57d@example.com>,,,sneha.banerjee@example.com,hr@example.com,2026-12-04T14:51:00+05:30,Office closed on Friday for Pongal,"Hi all,
+
+This is to inform everyone that the Nagpur office will remain closed on Friday for Pongal. Normal working resumes on Monday.
+
+Regards,
+Sneha Banerjee"
+<m0260.e9366a85@example.com>,,,pooja.agarwal@example.com,accounts@example.com,2026-12-04T15:14:00+05:30,Clearing the balance,"Hello,
+
+We commit to clear the remaining balance of Rs 36,900/- by month end.
+
+Pooja Agarwal
+Suvarna Textiles"
+<m0026.204e178c@example.com>,,,nandini.banerjee@example.com,hr@example.com,2026-12-05T10:04:00+05:30,Yoga sessions start in the new year,"Dear colleagues,
+
+Free yoga classes will be held in the Pune office cafeteria each Wednesday evening from January. Mats will be provided.
+
+Warm regards,
+Nandini Banerjee"
+<m0099.896490ab@example.com>,<m0098.4926ce5f@example.com>,<m0096.ac2a4f71@example.com> <m0097.78786140@example.com> <m0098.4926ce5f@example.com>,aarav.nair@example.com,hr@example.com,2026-12-05T11:49:00+05:30,Re: Full and final settlement,Checking in again on my settlement. I have EMIs to pay.
+<m0142.dfa59722@example.com>,,,pooja.chatterjee@example.com,info@example.com,2026-12-05T13:02:00+05:30,URGENT URGENT cake in pantry,"Urgent!! There is chocolate cake in the pantry, first come first served.
+Pooja Chatterjee"
+<m0186.4f2da233@example.com>,,,arjun.nair@example.com,hr@example.com,2026-12-05T13:03:00+05:30,Investment proofs,"Hi all,
+
+Please submit the documents for tax saving by next Monday.
+
+Regards,
+Arjun Nair
+HR"
+<m0257.f57a431e@example.com>,,,sneha.agarwal@example.com,procurement@example.com,2026-12-05T13:15:00+05:30,Samples,"Dear Sir,
+
+We shall courier the fabric samples on Thursday. The tracking number will follow.
+
+Sneha Agarwal
+Vaayu Interiors"
+<m0011.a65bb1f2@example.com>,,,divya.joshi@example.com,info@example.com,2026-12-05T14:25:00+05:30,Visiting hours,"Hello,
+
+What are the visiting hours of your Lucknow office? I may drop by some time.
+
+Divya Joshi"
+<m0016.3810ae66@example.com>,,,nikhil.banerjee@example.com,procurement@example.com,2026-12-05T15:22:00+05:30,Vendor registration - Suvarna Textiles,"Dear Procurement team,
+
+We manufacture packaging material and wish to supply to your Kochi plant. Please register our company as a vendor. GST and PAN details can be shared on request.
+
+Regards,
+Nikhil Banerjee
+Suvarna Textiles"
+<m0255.4d187b75@example.com>,,,zoya.agarwal@example.com,info@example.com,2026-12-05T15:42:00+05:30,Site visit report,"Hello Esha Desai,
+
+I am going to complete the Nagpur site visit report by tomorrow evening.
+
+Zoya Agarwal"
+<m0217.9be4f19f@example.com>,,,lakshmi.banerjee@example.com,info@example.com,2026-12-06T12:36:00+05:30,Broken lamp and missing parcel,"Hi team,
+
+The lamp from ORD-83752 came broken, please replace it. Separately, please track my order ORD-23237, it has not reached me.
+
+Lakshmi Banerjee"
+<m0030.9be71737@example.com>,,,siddharth.reddy@example.com,accounts@example.com,2026-12-06T13:01:00+05:30,GST number missing on INV-25058,"Dear Accounts,
+
+Our GST number does not appear on INV-25058. Please correct the invoice so that we can claim input credit.
+
+Siddharth Reddy
+Kaveri Instruments"
+<m0280.42e4bf01@example.com>,,,vikram.banerjee@example.com,info@example.com,2026-12-06T13:16:00+05:30,Is this right?,Got this from them. Is this right? It looks a bit off.
+<m0180.11836c4f@example.com>,,,tanvi.khan@example.com,info@example.com,2026-12-06T14:09:00+05:30,Wiring near the canteen,"Hi,
+
+Sparks are coming from the switchboard next to the canteen sink and the wall is warm. We have moved people away.
+
+Tanvi Khan"
+<m0271.d5ba304c@example.com>,,,deepa.rao@example.com,info@example.com,2026-12-06T15:17:00+05:30,Your mail,Noted.
+<m0150.90dbfad6@example.com>,,,harish.iyer@example.com,info@example.com,2026-12-06T15:21:00+05:30,Act immediately - exclusive travel deal,"Exclusive deal for Aranya Packaging staff: Goa package with 30% off for bookings this week. Book now, limited slots. Unsubscribe here."
+<m0014.cdfc6ee0@example.com>,,,rahul.mishra@example.com,support@example.com,2026-12-07T09:57:00+05:30,Wrong size delivered,"Hi,
+
+I ordered size 9 shoes under order ORD-86435 but got size 7. Please exchange the pair for the right size.
+
+Rahul Mishra"
+<m0237.1c453357@example.com>,,,varun.patel@example.com,info@example.com,2026-12-07T09:58:00+05:30,"Where is it, and the bill","Hello, where is my order ORD-81845? Can you also share the receipt for it? Varun Patel"
+<m0044.c42cbc39@example.com>,,,divya.kapoor@example.com,support@example.com,2026-12-07T11:56:00+05:30,New address,"Hello,
+
+We have shifted to a new flat in Lucknow. Please update my address in your records. I can share proof if required.
+
+Divya Kapoor"
+<m0160.a2224f96@example.com>,,,farhan.das@example.com,info@example.com,2026-12-07T12:08:00+05:30,Smell in the basement,"Hi,
+
+There is a strong smell of gas near the generator in the basement of the Nagpur office. Some people have a headache.
+
+Farhan Das"
+<m0170.b5cbe3f5@example.com>,,,lakshmi.patel@example.com,accounts@example.com,2026-12-07T12:26:00+05:30,Repeated debits,"Hello,
+
+Customers are being charged twice for every order since the gateway change. We have about 300 complaints on social media.
+
+Lakshmi Patel
+Kaveri Instruments"
+<m0033.86e52753@example.com>,,,sneha.sharma@example.com,sales@example.com,2026-12-07T13:31:00+05:30,Interested in a product demo,"Hello,
+
+Sagarika Marine is looking for an attendance system for about 200 staff. Could you arrange a demo for our operations team sometime this month?
+
+Regards,
+Sneha Sharma"
+<m0147.7bb3447b@example.com>,,,harish.singh@example.com,info@example.com,2026-12-07T13:58:00+05:30,Important and urgent: photo day,"Dear all, urgent reminder that the team photo is on Friday. Wear blue if you like.
+Harish Singh"
+<m0162.f780ef2f@example.com>,,,ananya.chatterjee@example.com,support@example.com,2026-12-07T14:25:00+05:30,Billing counters,"Sir, none of our stores can bill customers. The system went down after last night's update. Queues are long.
+Ananya Chatterjee"
+<m0242.62874624@example.com>,,,nandini.verma@example.com,info@example.com,2026-12-07T14:41:00+05:30,Will send the numbers,"Hi Vidya Singh,
+
+I will send the sales figures by Friday.
+
+Nandini Verma"
+<m0224.5fcd859e@example.com>,,,siddharth.rao@example.com,info@example.com,2026-12-07T15:53:00+05:30,Stop my plan,"Hello,
+
+Kindly cancel my subscription and refund the unused months, about Rs 36,900/-.
+
+Siddharth Rao"
+<m0003.93403fad@example.com>,,,varun.reddy@example.com,hr@example.com,2026-12-07T15:55:00+05:30,Leave application,"Dear Sir,
+
+I would like to apply for leave for three days as my sister is getting married in Lucknow. Please approve my leave. Work has been handed over to a colleague.
+
+Thanks,
+Varun Reddy"
+<m0154.4499d0a6@example.com>,,,yash.joshi@example.com,accounts@example.com,2026-12-08T09:05:00+05:30,Checkout page,"Hello,
+
+All card payments are failing at checkout since 9 this morning. We have taken no orders since then.
+
+Yash Joshi"
+<m0283.639c4c6c@example.com>,,,manoj.menon@example.com,support@example.com,2026-12-08T09:10:00+05:30,Damaged kettle ORD-23143,"Hi,
+
+The kettle in ORD-23143 arrived with a dent. Please replace the kettle.
+
+Manoj Menon"
+<m0284.f6ee137d@example.com>,,,manoj.menon@example.com,support@example.com,2026-12-08T09:19:00+05:30,Damaged kettle ORD-23143,"Hi,
+
+The kettle in ORD-23143 arrived with a dent. Please replace the kettle.
+
+Manoj Menon"
+<m0166.47419b48@example.com>,,,pranav.kapoor@example.com,support@example.com,2026-12-08T10:13:00+05:30,Ward monitors,"Good evening,
+
+The patient monitoring screens in the ICU went blank ten minutes ago. Nurses are checking patients by hand.
+
+Pranav Kapoor
+Mumbai Hospital"
+<m0050.6de299a1@example.com>,,,chetan.mehta@example.com,sales@example.com,2026-12-08T10:18:00+05:30,Brochure for conference room displays,"Good morning,
+
+We are renovating two meeting rooms and need a brochure and indicative pricing for 65 inch displays.
+
+Regards,
+Chetan Mehta
+Sagarika Marine"
+<m0149.af1d5a1a@example.com>,,,rohan.pillai@example.com,info@example.com,2026-12-08T10:19:00+05:30,Act immediately - exclusive travel deal,"Exclusive deal for Udaan Learning staff: Goa package with 30% off for bookings this week. Book now, limited slots. Unsubscribe here."
+<m0193.f97c6c3c@example.com>,,,shreya.bhat@example.com,accounts@example.com,2026-12-08T11:29:00+05:30,Auditors are here,"Hi,
+
+The auditors want the November statement by noon tomorrow. Please send the statement to me.
+
+Shreya Bhat"
+<m0100.0217ea0e@example.com>,<m0099.896490ab@example.com>,<m0096.ac2a4f71@example.com> <m0097.78786140@example.com> <m0098.4926ce5f@example.com> <m0099.896490ab@example.com>,aarav.nair@example.com,hr@example.com,2026-12-08T11:49:00+05:30,Re: Full and final settlement,Please respond.
+<m0226.309e47ba@example.com>,,,deepa.das@example.com,procurement@example.com,2026-12-08T13:52:00+05:30,Registration and pending dues,"Dear team,
+
+1. Please approve the vendor registration for our Jaipur unit.
+2. Please clear the pending dues against PO-63031.
+
+Deepa Das
+Trishul Logistics"
+<m0223.467f358b@example.com>,,,rohan.chatterjee@example.com,info@example.com,2026-12-08T14:41:00+05:30,Stop my plan,"Hello,
+
+Kindly cancel my subscription and refund the unused months, about Rs 18,750/-.
+
+Rohan Chatterjee"
+<m0138.3ea6e5b2@example.com>,,,aarav.verma@example.com,info@example.com,2026-12-08T15:03:00+05:30,Urgent - office plant naming contest,"Hello everyone,
+
+Urgent business! The new plant in the lobby needs a name. Suggestions are welcome all week.
+
+Aarav Verma"
+<m0174.3fead90a@example.com>,,,jatin.agarwal@example.com,support@example.com,2026-12-08T15:08:00+05:30,Conveyor,"Hello,
+
+The main conveyor at the Kochi plant will not start and the assembly line is at a standstill. 120 workers are idle.
+
+Jatin Agarwal"
+<m0298.5d75c03c@example.com>,,,deepa.mehta@example.com,hr@example.com,2026-12-08T15:23:00+05:30,Payslip corrected,"Hi, I got the corrected payslip and the amount is right now. Thanks!
+Deepa Mehta"
+<m0206.f2dde1f5@example.com>,,,gauri.gupta@example.com,accounts@example.com,2026-12-09T09:44:00+05:30,Electricity bill of Jaipur office,"Dear Accounts,
+
+The electricity bill of INR 36,900 was due yesterday and is still unpaid. The board may cut supply. Please make the payment.
+
+Gauri Gupta"
+<m0187.e65fad87@example.com>,,,kavya.desai@example.com,it-helpdesk@example.com,2026-12-09T09:49:00+05:30,Laptop for client visit,"Hi,
+
+The demo is at the client office. I need you to install the software on my laptop by EOD today.
+
+Kavya Desai"
+<m0008.11df12d7@example.com>,,,siddharth.agarwal@example.com,it-helpdesk@example.com,2026-12-09T10:55:00+05:30,Access to shared drive,"Hi IT team,
+
+I joined the marketing team this month. Please grant access to the campaign shared drive.
+
+Thanks,
+Siddharth Agarwal"
+<m0017.336749b5@example.com>,,,siddharth.kapoor@example.com,support@example.com,2026-12-09T12:11:00+05:30,How do I export a report?,"Hi,
+
+Is there a way to export the monthly report to Excel? I could not find the option in the menu.
+
+Thanks
+Siddharth Kapoor"
+<m0191.76c3e642@example.com>,,,vikram.patel@example.com,accounts@example.com,2026-12-09T13:15:00+05:30,Payment terms INV-21322,"Dear Accounts,
+
+INV-21322 for INR 36,900 is due in 5 days. Kindly process the payment on time.
+
+Vikram Patel
+Madhuvan Exports"
+<m0252.396c357b@example.com>,,,lakshmi.rao@example.com,hr@example.com,2026-12-09T13:55:00+05:30,Joining formalities,"Hi,
+
+I will bring my original certificates on Wednesday.
+
+Lakshmi Rao"
+<m0156.fe2390f3@example.com>,,,shreya.gupta@example.com,it-helpdesk@example.com,2026-12-09T13:57:00+05:30,Odd file names,"Hello team,
+
+Most files on the finance drive have a new extension and there is a text file asking for bitcoin. It looks like a ransom note.
+
+Shreya Gupta"
+<m0031.177d6e7e@example.com>,,,ritu.desai@example.com,it-helpdesk@example.com,2026-12-09T14:01:00+05:30,Need Power BI on my laptop,"Hi team,
+
+I need Power BI for the quarterly dashboards. Please install the software on my laptop. Asset tag is on the bottom of the machine.
+
+Ritu Desai"
+<m0027.6e191042@example.com>,,,rahul.menon@example.com,hr@example.com,2026-12-09T15:13:00+05:30,Employment letter for home loan,"Hello HR,
+
+My bank has asked for an employment letter for a home loan. Kindly issue the employment letter with my designation and joining date. Employee code EMP-95814.
+
+Thanks and regards,
+Rahul Menon"
+<m0227.c34e9baf@example.com>,,,ritu.kulkarni@example.com,info@example.com,2026-12-09T15:35:00+05:30,Couple of IT things,"Hi,
+
+Can you fix the network drop in meeting room 3? I would also like you to upgrade the software on my workstation.
+
+Ritu Kulkarni"
+<m0171.7eccdaf4@example.com>,,,rohan.kapoor@example.com,info@example.com,2026-12-09T15:49:00+05:30,Lift,"Hello facilities,
+
+The lift in tower B is stuck between floors and two people are inside. One of them says she has trouble breathing.
+
+Rohan Kapoor"
+<m0126.f6eab3a0@example.com>,,,varun.nair@example.com,info@example.com,2026-12-10T10:00:00+05:30,Critical: last chance to claim your voucher,Congratulations! You have been selected for a free gift voucher. Claim your voucher today. Offer expires tonight.
+<m0248.941c23fa@example.com>,,,kiran.gupta@example.com,accounts@example.com,2026-12-10T10:44:00+05:30,Payment plan,"Dear team,
+
+We'll transfer Rs. 58,200 tomorrow against INV-75382.
+
+Kiran Gupta
+Udaan Learning"
+<m0292.75f1c654@example.com>,,,pranav.shah@example.com,support@example.com,2026-12-10T12:43:00+05:30,Portal outage resolved,"Hello all,
+
+The customer portal outage from this morning has been resolved. All services are back online.
+
+Pranav Shah
+IT Operations"
+<m0032.ac8936bc@example.com>,,,vikram.mishra@example.com,it-helpdesk@example.com,2026-12-10T13:03:00+05:30,Need Power BI on my laptop,"Hi team,
+
+I need Power BI for the quarterly dashboards. Please install the software on my laptop. Asset tag is on the bottom of the machine.
+
+Vikram Mishra"
+<m0182.d90f74e9@example.com>,,,kavya.joshi@example.com,accounts@example.com,2026-12-10T14:01:00+05:30,GST filing tomorrow,"Dear Finance,
+
+The tax amount on INV-46302 is wrong. Please correct the invoice before 5 PM tomorrow, otherwise we miss the filing.
+
+Kavya Joshi
+Trishul Logistics"
+<m0152.ca5e151b@example.com>,,,vikram.rao@example.com,support@example.com,2026-12-10T14:08:00+05:30,Production server,"Hi,
+
+Our production server has stopped responding. Customers see a blank page on the site.
+
+Vikram Rao
+Neelkanth Foods"
+<m0261.0ba6fe09@example.com>,,,siddharth.verma@example.com,info@example.com,2026-12-10T14:37:00+05:30,Hello,Hello?
+<m0045.72ecf16e@example.com>,,,meera.nair@example.com,info@example.com,2026-12-10T14:50:00+05:30,Minutes from the facilities discussion,"Hi all,
+
+Notes from today: the new coffee machine arrives in January, parking stickers are with security, and the plants will be moved to the lobby. Nothing pending on anyone.
+
+Meera Nair"
+<m0295.f53f091e@example.com>,,,vidya.menon@example.com,support@example.com,2026-12-10T15:34:00+05:30,TKT-20287 can be closed,"Hi team,
+
+The sync error is fixed after your patch. No further action needed on TKT-20287.
+
+Vidya Menon"
+<m0198.e7b33085@example.com>,,,sahil.desai@example.com,procurement@example.com,2026-12-11T10:05:00+05:30,Contract renewal for housekeeping,"Hello,
+
+The housekeeping contract runs out at month end. Please review the contract by Friday.
+
+Sahil Desai"
+<m0148.eb053fc4@example.com>,,,tanvi.singh@example.com,info@example.com,2026-12-11T10:06:00+05:30,Important and urgent: photo day,"Dear all, urgent reminder that the team photo is on Friday. Wear blue if you like.
+Tanvi Singh"
+<m0048.09ce3cfb@example.com>,,,dev.agarwal@example.com,support@example.com,2026-12-11T10:08:00+05:30,Export button greyed out,"Hello,
+
+The export button is greyed out for me since the last update, though my colleague can use it. I am taking screenshots for now. Can you please check the issue?
+
+Dev Agarwal"
+<m0159.60452909@example.com>,,,suresh.iyer@example.com,info@example.com,2026-12-11T10:20:00+05:30,Smell in the basement,"Hi,
+
+There is a strong smell of gas near the generator in the basement of the Jaipur office. Some people have a headache.
+
+Suresh Iyer"
+<m0266.2b2bf58c@example.com>,,,nikhil.joshi@example.com,info@example.com,2026-12-11T11:27:00+05:30,Question on the plan,"Is it still on? The other team says something else.
+Nikhil Joshi"
+<m0264.0dec644c@example.com>,,,suresh.agarwal@example.com,info@example.com,2026-12-11T13:54:00+05:30,problem,"there is some problem with the thing we talked about, plz check"
+<m0216.966b62ea@example.com>,,,suresh.nair@example.com,hr@example.com,2026-12-11T14:39:00+05:30,Leave and payslip,"Dear HR,
+
+Please approve my leave for two days. Also, could you check my payslip as the bonus is missing?
+
+Suresh Nair"
+<m0175.67213a70@example.com>,,,suresh.singh@example.com,it-helpdesk@example.com,2026-12-11T15:05:00+05:30,I think I made a mistake,"Hi,
+
+I got a mail that looked like it was from the bank and typed my office password and OTP on that page. Now I see mails in my sent folder that I did not write.
+
+Suresh Singh"
+<m0197.1f178f93@example.com>,,,ishita.khan@example.com,procurement@example.com,2026-12-11T15:08:00+05:30,Contract renewal for housekeeping,"Hello,
+
+The housekeeping contract runs out at month end. Please review the contract by Friday.
+
+Ishita Khan"
+<m0024.96bf10ab@example.com>,,,meera.patel@example.com,support@example.com,2026-12-11T15:15:00+05:30,Printer on 2nd floor prints blank pages,"Hi,
+
+The printer near the pantry prints blank pages since yesterday. We are using the 3rd floor printer for now. Kindly look into the printer when possible.
+
+Meera Patel"
+<m0158.70b27304@example.com>,,,pooja.bhat@example.com,it-helpdesk@example.com,2026-12-11T15:21:00+05:30,Customer list,"Hi, I noticed that the customer data export is publicly visible through a link without any login. Names and phone numbers are exposed.
+
+Pooja Bhat"
+<m0238.0a190939@example.com>,,,kiran.agarwal@example.com,info@example.com,2026-12-12T10:55:00+05:30,"Where is it, and the bill","Hello, where is my order ORD-94454? Can you also share the receipt for it? Kiran Agarwal"
+<m0275.3772aa97@example.com>,,,rahul.desai@example.com,info@example.com,2026-12-12T11:05:00+05:30,Both,"Either is fine, or maybe both, depends on them."
+<m0139.4d406f1b@example.com>,,,sahil.rao@example.com,info@example.com,2026-12-12T11:15:00+05:30,Critical alert: webinar seats filling fast,Critical alert! Only a few seats left for our webinar on preventing data breaches. Register now for early-bird pricing.
+<m0300.d6c6d997@example.com>,,,aarav.das@example.com,procurement@example.com,2026-12-12T11:30:00+05:30,Goods received against PO-22972,"Dear Sir,
+
+All items under PO-22972 have been received and the matter is closed from our side.
+
+Aarav Das
+Sagarika Marine"
+<m0021.687a4850@example.com>,,,meera.agarwal@example.com,hr@example.com,2026-12-12T12:39:00+05:30,Welcome our new colleague,"Hi team,
+
+Please join me in welcoming Kiran Patel, who has joined us as a business analyst in Mumbai. Do say hello when you see them.
+
+Meera Agarwal"
+<m0047.597e6845@example.com>,,,dev.verma@example.com,support@example.com,2026-12-12T12:56:00+05:30,Export button greyed out,"Hello,
+
+The export button is greyed out for me since the last update, though my colleague can use it. I am taking screenshots for now. Can you please check the issue?
+
+Dev Verma"
+<m0121.08150147@example.com>,,,nandini.pillai@example.com,info@example.com,2026-12-12T14:15:00+05:30,URGENT!!! 70% discount on premium plans,"Act now! Get 70% off on all premium plans. Limited time offer. Use code SAVE70 before midnight.
+
+Unsubscribe"
+<m0019.1bbc91f7@example.com>,,,shreya.iyer@example.com,support@example.com,2026-12-12T14:23:00+05:30,Lovely service at the Bengaluru store,"Hello,
+
+Just wanted to say that the staff at your Bengaluru store were very helpful last week. Keep it up.
+
+Shreya Iyer"
+<m0146.f1f7d904@example.com>,,,rahul.iyer@example.com,info@example.com,2026-12-12T15:04:00+05:30,Emergency! Year-end clearance,Emergency stock clearance! Sofas and beds at up to 65% off. Sale ends Sunday. Visit our Mumbai showroom.
+<m0202.bcaff931@example.com>,,,nikhil.sharma@example.com,sales@example.com,2026-12-12T15:58:00+05:30,Proposal closes in three hours,"Hello,
+
+The customer portal closes in three hours and our proposal is not uploaded. Please send the final document.
+
+Nikhil Sharma"
+<m0222.39a0f145@example.com>,,,gauri.banerjee@example.com,it-helpdesk@example.com,2026-12-13T10:41:00+05:30,New joiner setup,"Hi IT,
+
+Vikram Patel joins my team soon. Please set up a laptop and grant access to the finance folder.
+
+Gauri Banerjee"
+<m0059.58f0dd23@example.com>,,,esha.shah@example.com,procurement@example.com,2026-12-13T11:42:00+05:30,Updated catalogue,"Dear buyer,
+
+Our 2027 catalogue of safety shoes and gloves is ready. We supply to several plants in Nagpur and would be glad to be considered for future tenders.
+
+Esha Shah
+Madhuvan Exports"
+<m0194.cd0254db@example.com>,,,kiran.shah@example.com,accounts@example.com,2026-12-13T11:59:00+05:30,Auditors are here,"Hi,
+
+The auditors want the November statement by noon tomorrow. Please send the statement to me.
+
+Kiran Shah"
+<m0015.3cb98350@example.com>,,,sahil.iyer@example.com,procurement@example.com,2026-12-13T12:06:00+05:30,Vendor registration - Sagarika Marine,"Dear Procurement team,
+
+We manufacture packaging material and wish to supply to your Chennai plant. Please register our company as a vendor. GST and PAN details can be shared on request.
+
+Regards,
+Sahil Iyer
+Sagarika Marine"
+<m0018.aca5e2fd@example.com>,,,ananya.verma@example.com,support@example.com,2026-12-13T14:46:00+05:30,How do I export a report?,"Hi,
+
+Is there a way to export the monthly report to Excel? I could not find the option in the menu.
+
+Thanks
+Ananya Verma"
+<m0039.9d713084@example.com>,,,arjun.chatterjee@example.com,procurement@example.com,2026-12-13T15:05:00+05:30,Quotation approved - PO needed,"Dear Purchase team,
+
+Our quotation for office chairs worth ₹18,750 was approved by your admin head. Kindly issue the purchase order so we can begin production.
+
+Regards,
+Arjun Chatterjee
+Udaan Learning"
+<m0181.c0a0473a@example.com>,,,varun.bhat@example.com,accounts@example.com,2026-12-14T09:08:00+05:30,GST filing tomorrow,"Dear Finance,
+
+The tax amount on INV-37925 is wrong. Please correct the invoice before 5 PM tomorrow, otherwise we miss the filing.
+
+Varun Bhat
+Sagarika Marine"
+<m0246.23f47a55@example.com>,,,arjun.agarwal@example.com,info@example.com,2026-12-14T10:31:00+05:30,Re: contract draft,"Hello,
+
+Our legal team will share comments within 3 days. Thank you for your patience.
+
+Arjun Agarwal"
+<m0277.09fe4cdd@example.com>,,,uday.shah@example.com,info@example.com,2026-12-14T13:38:00+05:30,ok,ok
+<m0258.5200044b@example.com>,,,ishita.bhat@example.com,procurement@example.com,2026-12-14T14:12:00+05:30,Samples,"Dear Sir,
+
+We shall courier the fabric samples on Thursday. The tracking number will follow.
+
+Ishita Bhat
+Madhuvan Exports"
+<m0220.d6441a9d@example.com>,,,nandini.menon@example.com,info@example.com,2026-12-14T15:12:00+05:30,Quote and call,"Hello,
+
+Please share a quotation for 25 chairs and schedule a call with your sales head.
+
+Nandini Menon
+Trishul Logistics"
+<m0135.497ec6d1@example.com>,,,vidya.joshi@example.com,info@example.com,2026-12-15T12:02:00+05:30,Top priority: pre-approved loan of Rs. 5 lakh,"Dear customer, you have a pre-approved loan offer of Rs. 5 lakh at the lowest price in the market. Apply immediately. Limited period deal. To opt out reply STOP."
+<m0276.97314c91@example.com>,,,arjun.khan@example.com,info@example.com,2026-12-15T12:38:00+05:30,Delay,"There may be a delay, or not. Will know later.
+Arjun Khan"
+<m0285.a7fb1997@example.com>,,,shreya.das@example.com,it-helpdesk@example.com,2026-12-15T12:39:00+05:30,Scanner driver,"Hi,
+
+Please install the scanner software on my desktop, the old one is gone after the update.
+
+Shreya Das"
+<m0132.899ac252@example.com>,,,tanvi.patel@example.com,info@example.com,2026-12-15T12:48:00+05:30,ASAP!!! Cricket match tickets,"Guys ASAP!!! Who is coming for the cricket match on Sunday? Reply with a thumbs up.
+Tanvi Patel"
+<m0286.85609e8a@example.com>,,,shreya.das@example.com,it-helpdesk@example.com,2026-12-15T12:48:00+05:30,Scanner driver,"Hi,
+
+Please install the scanner software on my desktop, the old one is gone after the update.
+
+Shreya Das"
+<m0125.4588fc1b@example.com>,,,sana.mehta@example.com,info@example.com,2026-12-15T13:44:00+05:30,Critical: last chance to claim your voucher,Congratulations! You have been selected for a free gift voucher. Claim your voucher today. Offer expires tonight.
+<m0247.ac117bab@example.com>,,,esha.khan@example.com,accounts@example.com,2026-12-15T14:53:00+05:30,Payment plan,"Dear team,
+
+We'll transfer Rs. 36,900 tomorrow against INV-25826.
+
+Esha Khan
+Vaayu Interiors"
+<m0177.70f81dba@example.com>,,,vikram.verma@example.com,support@example.com,2026-12-15T15:10:00+05:30,App for delivery partners,"Hi team,
+
+Nobody in Nagpur is able to log in to the delivery app. Around 2,000 parcels are sitting at the hub.
+
+Vikram Verma"
+<m0219.bdae8eff@example.com>,,,vidya.patel@example.com,info@example.com,2026-12-15T15:26:00+05:30,Quote and call,"Hello,
+
+Please share a quotation for 25 chairs and schedule a call with your sales head.
+
+Vidya Patel
+Madhuvan Exports"

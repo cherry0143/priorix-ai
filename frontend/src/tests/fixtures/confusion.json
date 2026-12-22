@@ -1,0 +1,139 @@
+{
+    "labels": [
+        "Billing and Payments",
+        "Customer Service",
+        "General Inquiry",
+        "Human Resources",
+        "IT Support",
+        "Product Support",
+        "Returns and Exchanges",
+        "Sales and Pre-Sales",
+        "Service Outages and Maintenance",
+        "Technical Support"
+    ],
+    "orientation": "rows = true label, columns = predicted label",
+    "matrix": [
+        [
+            124,
+            16,
+            0,
+            0,
+            11,
+            5,
+            2,
+            4,
+            0,
+            9
+        ],
+        [
+            12,
+            63,
+            0,
+            6,
+            23,
+            57,
+            31,
+            15,
+            4,
+            40
+        ],
+        [
+            0,
+            7,
+            0,
+            1,
+            4,
+            6,
+            2,
+            2,
+            1,
+            4
+        ],
+        [
+            0,
+            4,
+            0,
+            9,
+            8,
+            7,
+            4,
+            1,
+            0,
+            10
+        ],
+        [
+            1,
+            26,
+            4,
+            3,
+            46,
+            20,
+            8,
+            8,
+            15,
+            76
+        ],
+        [
+            10,
+            39,
+            11,
+            3,
+            43,
+            98,
+            20,
+            11,
+            6,
+            90
+        ],
+        [
+            4,
+            16,
+            2,
+            2,
+            10,
+            23,
+            17,
+            6,
+            2,
+            10
+        ],
+        [
+            5,
+            17,
+            1,
+            0,
+            0,
+            6,
+            7,
+            15,
+            4,
+            7
+        ],
+        [
+            0,
+            8,
+            0,
+            1,
+            4,
+            2,
+            0,
+            0,
+            55,
+            6
+        ],
+        [
+            13,
+            75,
+            6,
+            15,
+            88,
+            78,
+            14,
+            16,
+            16,
+            196
+        ]
+    ],
+    "samples": 1777,
+    "model_version": "classifier-20261222T084559-9b79c32c"
+}

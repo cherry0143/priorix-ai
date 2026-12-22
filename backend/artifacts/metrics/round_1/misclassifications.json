@@ -1,0 +1,1568 @@
+{
+  "category": {
+    "samples": 1534,
+    "errors": 890,
+    "most_frequent": [
+      {
+        "true": "Product Support",
+        "predicted": "Technical Support",
+        "count": 176,
+        "share_of_true_class": 0.609
+      },
+      {
+        "true": "IT Support",
+        "predicted": "Technical Support",
+        "count": 158,
+        "share_of_true_class": 0.8587
+      },
+      {
+        "true": "Customer Service",
+        "predicted": "Technical Support",
+        "count": 112,
+        "share_of_true_class": 0.5628
+      },
+      {
+        "true": "Technical Support",
+        "predicted": "Product Support",
+        "count": 39,
+        "share_of_true_class": 0.0826
+      },
+      {
+        "true": "Customer Service",
+        "predicted": "Product Support",
+        "count": 38,
+        "share_of_true_class": 0.191
+      },
+      {
+        "true": "Product Support",
+        "predicted": "Customer Service",
+        "count": 34,
+        "share_of_true_class": 0.1176
+      },
+      {
+        "true": "Human Resources",
+        "predicted": "Technical Support",
+        "count": 27,
+        "share_of_true_class": 0.6279
+      },
+      {
+        "true": "Returns and Exchanges",
+        "predicted": "Technical Support",
+        "count": 26,
+        "share_of_true_class": 0.4262
+      },
+      {
+        "true": "Sales and Pre-Sales",
+        "predicted": "Technical Support",
+        "count": 25,
+        "share_of_true_class": 0.5682
+      },
+      {
+        "true": "Billing and Payments",
+        "predicted": "Technical Support",
+        "count": 24,
+        "share_of_true_class": 0.1548
+      },
+      {
+        "true": "Technical Support",
+        "predicted": "Customer Service",
+        "count": 22,
+        "share_of_true_class": 0.0466
+      },
+      {
+        "true": "Technical Support",
+        "predicted": "Service Outages and Maintenance",
+        "count": 13,
+        "share_of_true_class": 0.0275
+      },
+      {
+        "true": "IT Support",
+        "predicted": "Product Support",
+        "count": 13,
+        "share_of_true_class": 0.0707
+      },
+      {
+        "true": "Sales and Pre-Sales",
+        "predicted": "Product Support",
+        "count": 12,
+        "share_of_true_class": 0.2727
+      },
+      {
+        "true": "Returns and Exchanges",
+        "predicted": "Customer Service",
+        "count": 12,
+        "share_of_true_class": 0.1967
+      },
+      {
+        "true": "Service Outages and Maintenance",
+        "predicted": "Technical Support",
+        "count": 12,
+        "share_of_true_class": 0.1846
+      },
+      {
+        "true": "Returns and Exchanges",
+        "predicted": "Product Support",
+        "count": 11,
+        "share_of_true_class": 0.1803
+      },
+      {
+        "true": "Technical Support",
+        "predicted": "IT Support",
+        "count": 11,
+        "share_of_true_class": 0.0233
+      },
+      {
+        "true": "Customer Service",
+        "predicted": "Billing and Payments",
+        "count": 11,
+        "share_of_true_class": 0.0553
+      },
+      {
+        "true": "General Inquiry",
+        "predicted": "Technical Support",
+        "count": 10,
+        "share_of_true_class": 0.4545
+      },
+      {
+        "true": "IT Support",
+        "predicted": "Customer Service",
+        "count": 9,
+        "share_of_true_class": 0.0489
+      },
+      {
+        "true": "Billing and Payments",
+        "predicted": "Customer Service",
+        "count": 9,
+        "share_of_true_class": 0.0581
+      },
+      {
+        "true": "Technical Support",
+        "predicted": "Billing and Payments",
+        "count": 8,
+        "share_of_true_class": 0.0169
+      },
+      {
+        "true": "General Inquiry",
+        "predicted": "Product Support",
+        "count": 8,
+        "share_of_true_class": 0.3636
+      },
+      {
+        "true": "Product Support",
+        "predicted": "IT Support",
+        "count": 6,
+        "share_of_true_class": 0.0208
+      },
+      {
+        "true": "Returns and Exchanges",
+        "predicted": "Billing and Payments",
+        "count": 6,
+        "share_of_true_class": 0.0984
+      },
+      {
+        "true": "Human Resources",
+        "predicted": "Customer Service",
+        "count": 6,
+        "share_of_true_class": 0.1395
+      },
+      {
+        "true": "Human Resources",
+        "predicted": "Product Support",
+        "count": 5,
+        "share_of_true_class": 0.1163
+      },
+      {
+        "true": "Customer Service",
+        "predicted": "IT Support",
+        "count": 4,
+        "share_of_true_class": 0.0201
+      },
+      {
+        "true": "Sales and Pre-Sales",
+        "predicted": "Customer Service",
+        "count": 4,
+        "share_of_true_class": 0.0909
+      },
+      {
+        "true": "Billing and Payments",
+        "predicted": "Product Support",
+        "count": 4,
+        "share_of_true_class": 0.0258
+      },
+      {
+        "true": "Product Support",
+        "predicted": "Service Outages and Maintenance",
+        "count": 3,
+        "share_of_true_class": 0.0104
+      },
+      {
+        "true": "Technical Support",
+        "predicted": "Returns and Exchanges",
+        "count": 3,
+        "share_of_true_class": 0.0064
+      },
+      {
+        "true": "Human Resources",
+        "predicted": "IT Support",
+        "count": 3,
+        "share_of_true_class": 0.0698
+      },
+      {
+        "true": "Product Support",
+        "predicted": "Billing and Payments",
+        "count": 3,
+        "share_of_true_class": 0.0104
+      },
+      {
+        "true": "Service Outages and Maintenance",
+        "predicted": "Product Support",
+        "count": 3,
+        "share_of_true_class": 0.0462
+      },
+      {
+        "true": "Human Resources",
+        "predicted": "Billing and Payments",
+        "count": 2,
+        "share_of_true_class": 0.0465
+      },
+      {
+        "true": "Returns and Exchanges",
+        "predicted": "Service Outages and Maintenance",
+        "count": 2,
+        "share_of_true_class": 0.0328
+      },
+      {
+        "true": "Sales and Pre-Sales",
+        "predicted": "Billing and Payments",
+        "count": 2,
+        "share_of_true_class": 0.0455
+      },
+      {
+        "true": "Service Outages and Maintenance",
+        "predicted": "Customer Service",
+        "count": 2,
+        "share_of_true_class": 0.0308
+      },
+      {
+        "true": "General Inquiry",
+        "predicted": "Billing and Payments",
+        "count": 1,
+        "share_of_true_class": 0.0455
+      },
+      {
+        "true": "Technical Support",
+        "predicted": "Sales and Pre-Sales",
+        "count": 1,
+        "share_of_true_class": 0.0021
+      },
+      {
+        "true": "Customer Service",
+        "predicted": "Service Outages and Maintenance",
+        "count": 1,
+        "share_of_true_class": 0.005
+      },
+      {
+        "true": "IT Support",
+        "predicted": "Billing and Payments",
+        "count": 1,
+        "share_of_true_class": 0.0054
+      },
+      {
+        "true": "Service Outages and Maintenance",
+        "predicted": "Sales and Pre-Sales",
+        "count": 1,
+        "share_of_true_class": 0.0154
+      },
+      {
+        "true": "Service Outages and Maintenance",
+        "predicted": "IT Support",
+        "count": 1,
+        "share_of_true_class": 0.0154
+      },
+      {
+        "true": "General Inquiry",
+        "predicted": "Customer Service",
+        "count": 1,
+        "share_of_true_class": 0.0455
+      },
+      {
+        "true": "General Inquiry",
+        "predicted": "IT Support",
+        "count": 1,
+        "share_of_true_class": 0.0455
+      },
+      {
+        "true": "General Inquiry",
+        "predicted": "Sales and Pre-Sales",
+        "count": 1,
+        "share_of_true_class": 0.0455
+      },
+      {
+        "true": "Product Support",
+        "predicted": "Returns and Exchanges",
+        "count": 1,
+        "share_of_true_class": 0.0035
+      },
+      {
+        "true": "Billing and Payments",
+        "predicted": "IT Support",
+        "count": 1,
+        "share_of_true_class": 0.0065
+      },
+      {
+        "true": "Sales and Pre-Sales",
+        "predicted": "IT Support",
+        "count": 1,
+        "share_of_true_class": 0.0227
+      }
+    ],
+    "examples_note": "Highest-confidence errors. Text is omitted because of the dataset licence.",
+    "examples": [
+      {
+        "record_id": "t_8ce82fc12b8ccd113f99",
+        "true": "Product Support",
+        "predicted": "Service Outages and Maintenance",
+        "probability": 0.6317
+      },
+      {
+        "record_id": "t_c7e47d4852b0dcfd685a",
+        "true": "Product Support",
+        "predicted": "Service Outages and Maintenance",
+        "probability": 0.6307
+      },
+      {
+        "record_id": "t_bd187cf5a1f86b313df3",
+        "true": "Technical Support",
+        "predicted": "Service Outages and Maintenance",
+        "probability": 0.5788
+      },
+      {
+        "record_id": "t_6c84cdcd20b0f95aa49b",
+        "true": "Customer Service",
+        "predicted": "Technical Support",
+        "probability": 0.5532
+      },
+      {
+        "record_id": "t_b4c772025682296ab52b",
+        "true": "IT Support",
+        "predicted": "Technical Support",
+        "probability": 0.5472
+      },
+      {
+        "record_id": "t_1495c9e122b12fe4de4c",
+        "true": "IT Support",
+        "predicted": "Technical Support",
+        "probability": 0.5453
+      },
+      {
+        "record_id": "t_5fec1b161d80b028ac5d",
+        "true": "Technical Support",
+        "predicted": "Service Outages and Maintenance",
+        "probability": 0.5451
+      },
+      {
+        "record_id": "t_edecfb3f306113d8f455",
+        "true": "IT Support",
+        "predicted": "Technical Support",
+        "probability": 0.5439
+      },
+      {
+        "record_id": "t_2cb6c1a7e50a902fde2f",
+        "true": "IT Support",
+        "predicted": "Technical Support",
+        "probability": 0.5368
+      },
+      {
+        "record_id": "t_d697e76477264376b8de",
+        "true": "Technical Support",
+        "predicted": "Service Outages and Maintenance",
+        "probability": 0.5345
+      },
+      {
+        "record_id": "t_042eabb1fc02a3f1d4a6",
+        "true": "IT Support",
+        "predicted": "Technical Support",
+        "probability": 0.5321
+      },
+      {
+        "record_id": "t_826a0809d196d918067b",
+        "true": "IT Support",
+        "predicted": "Technical Support",
+        "probability": 0.5313
+      },
+      {
+        "record_id": "t_416553e98ba9570f7b04",
+        "true": "Technical Support",
+        "predicted": "Service Outages and Maintenance",
+        "probability": 0.5299
+      },
+      {
+        "record_id": "t_7de983803b08e32773fb",
+        "true": "IT Support",
+        "predicted": "Technical Support",
+        "probability": 0.5282
+      },
+      {
+        "record_id": "t_0e1ebfefee73d0a77822",
+        "true": "Customer Service",
+        "predicted": "Technical Support",
+        "probability": 0.5262
+      },
+      {
+        "record_id": "t_dcadf1f1239e67bb3a6c",
+        "true": "Customer Service",
+        "predicted": "Technical Support",
+        "probability": 0.5198
+      },
+      {
+        "record_id": "t_d8172efb21f9fc9b44b7",
+        "true": "IT Support",
+        "predicted": "Technical Support",
+        "probability": 0.5181
+      },
+      {
+        "record_id": "t_7e0ec35dc85ec856168e",
+        "true": "Product Support",
+        "predicted": "Technical Support",
+        "probability": 0.5132
+      },
+      {
+        "record_id": "t_8788e63272275e43d834",
+        "true": "Customer Service",
+        "predicted": "Technical Support",
+        "probability": 0.5123
+      },
+      {
+        "record_id": "t_55fa11efdcd3f64b77d1",
+        "true": "IT Support",
+        "predicted": "Technical Support",
+        "probability": 0.5118
+      },
+      {
+        "record_id": "t_16ca6b3ab82a033fe193",
+        "true": "IT Support",
+        "predicted": "Technical Support",
+        "probability": 0.5098
+      },
+      {
+        "record_id": "t_2004ecb32a8d4916654a",
+        "true": "IT Support",
+        "predicted": "Technical Support",
+        "probability": 0.5066
+      },
+      {
+        "record_id": "t_beb390746eff1fb594ad",
+        "true": "Sales and Pre-Sales",
+        "predicted": "Technical Support",
+        "probability": 0.5062
+      },
+      {
+        "record_id": "t_b91fcc60d981e4681434",
+        "true": "IT Support",
+        "predicted": "Technical Support",
+        "probability": 0.5041
+      },
+      {
+        "record_id": "t_71ab45f2f1cb066709bd",
+        "true": "Product Support",
+        "predicted": "Technical Support",
+        "probability": 0.503
+      },
+      {
+        "record_id": "t_dcbf5c6971ffa9b57aef",
+        "true": "Customer Service",
+        "predicted": "Billing and Payments",
+        "probability": 0.5001
+      },
+      {
+        "record_id": "t_62d10ba5b40653ac640d",
+        "true": "IT Support",
+        "predicted": "Technical Support",
+        "probability": 0.4994
+      },
+      {
+        "record_id": "t_a10abaf79fbe7bce3c37",
+        "true": "IT Support",
+        "predicted": "Technical Support",
+        "probability": 0.4958
+      },
+      {
+        "record_id": "t_13a4127e230c26bac447",
+        "true": "IT Support",
+        "predicted": "Technical Support",
+        "probability": 0.4941
+      },
+      {
+        "record_id": "t_8cad17c676fcd7bda5b1",
+        "true": "Customer Service",
+        "predicted": "Technical Support",
+        "probability": 0.492
+      },
+      {
+        "record_id": "t_008508c7223e0fe88fcd",
+        "true": "Product Support",
+        "predicted": "Technical Support",
+        "probability": 0.4912
+      },
+      {
+        "record_id": "t_8e52f79ea2727684a64d",
+        "true": "IT Support",
+        "predicted": "Technical Support",
+        "probability": 0.4911
+      },
+      {
+        "record_id": "t_303188960f1f2cfda504",
+        "true": "IT Support",
+        "predicted": "Technical Support",
+        "probability": 0.4891
+      },
+      {
+        "record_id": "t_28e17b2b23fd5ae74f96",
+        "true": "IT Support",
+        "predicted": "Technical Support",
+        "probability": 0.4873
+      },
+      {
+        "record_id": "t_73df75abb8228c7e2834",
+        "true": "IT Support",
+        "predicted": "Technical Support",
+        "probability": 0.4855
+      },
+      {
+        "record_id": "t_7cb79dcef8e4b694488f",
+        "true": "IT Support",
+        "predicted": "Technical Support",
+        "probability": 0.4854
+      },
+      {
+        "record_id": "t_ed680f1594d8fb2e9bc9",
+        "true": "IT Support",
+        "predicted": "Technical Support",
+        "probability": 0.4849
+      },
+      {
+        "record_id": "t_75e910b6ab3578a353f4",
+        "true": "Sales and Pre-Sales",
+        "predicted": "Technical Support",
+        "probability": 0.4845
+      },
+      {
+        "record_id": "t_d97c5682f76b06ce2fbe",
+        "true": "Product Support",
+        "predicted": "Technical Support",
+        "probability": 0.4817
+      },
+      {
+        "record_id": "t_80208f0db3be0e3df532",
+        "true": "Product Support",
+        "predicted": "Technical Support",
+        "probability": 0.4798
+      },
+      {
+        "record_id": "t_a5611b8953956ad8740d",
+        "true": "IT Support",
+        "predicted": "Technical Support",
+        "probability": 0.4797
+      },
+      {
+        "record_id": "t_2606a00cc353bedb7e28",
+        "true": "IT Support",
+        "predicted": "Technical Support",
+        "probability": 0.4784
+      },
+      {
+        "record_id": "t_fd071a47721b64c47d0f",
+        "true": "Human Resources",
+        "predicted": "Technical Support",
+        "probability": 0.4773
+      },
+      {
+        "record_id": "t_70abd7159cd088eb558b",
+        "true": "Product Support",
+        "predicted": "Technical Support",
+        "probability": 0.4763
+      },
+      {
+        "record_id": "t_ec8caaea4e89192fb947",
+        "true": "Customer Service",
+        "predicted": "Technical Support",
+        "probability": 0.4755
+      },
+      {
+        "record_id": "t_0124cdf71339880a29cb",
+        "true": "Customer Service",
+        "predicted": "Technical Support",
+        "probability": 0.475
+      },
+      {
+        "record_id": "t_5af79c29dd35a5bcf2e8",
+        "true": "IT Support",
+        "predicted": "Technical Support",
+        "probability": 0.4721
+      },
+      {
+        "record_id": "t_da69e581843ed2357bad",
+        "true": "IT Support",
+        "predicted": "Technical Support",
+        "probability": 0.472
+      },
+      {
+        "record_id": "t_b4666a6319e5af9d30df",
+        "true": "Service Outages and Maintenance",
+        "predicted": "Technical Support",
+        "probability": 0.4697
+      },
+      {
+        "record_id": "t_27098a0c88ac28aa1af4",
+        "true": "IT Support",
+        "predicted": "Technical Support",
+        "probability": 0.4696
+      },
+      {
+        "record_id": "t_7c5f734fa78f602c1c03",
+        "true": "Product Support",
+        "predicted": "Technical Support",
+        "probability": 0.4695
+      },
+      {
+        "record_id": "t_dec9a1a057d6cbf97604",
+        "true": "Human Resources",
+        "predicted": "Technical Support",
+        "probability": 0.4688
+      },
+      {
+        "record_id": "t_d30d02b7f60a85f7f5b3",
+        "true": "IT Support",
+        "predicted": "Technical Support",
+        "probability": 0.4679
+      },
+      {
+        "record_id": "t_24528099cb3f8ffc6970",
+        "true": "Customer Service",
+        "predicted": "Technical Support",
+        "probability": 0.4676
+      },
+      {
+        "record_id": "t_8b036eeacb53e368172b",
+        "true": "IT Support",
+        "predicted": "Technical Support",
+        "probability": 0.4675
+      },
+      {
+        "record_id": "t_9df6593ef004aa9ac4f7",
+        "true": "IT Support",
+        "predicted": "Technical Support",
+        "probability": 0.4672
+      },
+      {
+        "record_id": "t_93e196461efa105e5257",
+        "true": "Customer Service",
+        "predicted": "Technical Support",
+        "probability": 0.4661
+      },
+      {
+        "record_id": "t_ce1a2108e63578a1bbd8",
+        "true": "IT Support",
+        "predicted": "Technical Support",
+        "probability": 0.4659
+      },
+      {
+        "record_id": "t_e993da94c2300b930f4e",
+        "true": "IT Support",
+        "predicted": "Technical Support",
+        "probability": 0.4659
+      },
+      {
+        "record_id": "t_a75cdb940136e5ea2860",
+        "true": "Product Support",
+        "predicted": "Technical Support",
+        "probability": 0.465
+      },
+      {
+        "record_id": "t_886faed046270dc3ebf5",
+        "true": "Product Support",
+        "predicted": "Technical Support",
+        "probability": 0.4634
+      },
+      {
+        "record_id": "t_9ccbed10fc2869496bdd",
+        "true": "Returns and Exchanges",
+        "predicted": "Technical Support",
+        "probability": 0.4634
+      },
+      {
+        "record_id": "t_6891da3d0e0b4d24f685",
+        "true": "Product Support",
+        "predicted": "Technical Support",
+        "probability": 0.4633
+      },
+      {
+        "record_id": "t_12c32f8709c51fba4a22",
+        "true": "Customer Service",
+        "predicted": "Technical Support",
+        "probability": 0.463
+      },
+      {
+        "record_id": "t_e7c4089814c3a52275ae",
+        "true": "Product Support",
+        "predicted": "Technical Support",
+        "probability": 0.463
+      },
+      {
+        "record_id": "t_e01da14adf5d85dbd15b",
+        "true": "Customer Service",
+        "predicted": "Technical Support",
+        "probability": 0.4618
+      },
+      {
+        "record_id": "t_30a53e013bd986de154f",
+        "true": "Product Support",
+        "predicted": "Technical Support",
+        "probability": 0.4616
+      },
+      {
+        "record_id": "t_fa489cc2f9832f145eb0",
+        "true": "Customer Service",
+        "predicted": "Technical Support",
+        "probability": 0.4609
+      },
+      {
+        "record_id": "t_933a2daf1c19306c1dad",
+        "true": "Product Support",
+        "predicted": "Technical Support",
+        "probability": 0.4598
+      },
+      {
+        "record_id": "t_3c94b7536cd352116b85",
+        "true": "Customer Service",
+        "predicted": "Technical Support",
+        "probability": 0.4574
+      },
+      {
+        "record_id": "t_1c44eabe127eeabfad0d",
+        "true": "IT Support",
+        "predicted": "Technical Support",
+        "probability": 0.4548
+      },
+      {
+        "record_id": "t_0b281107a2c32da61ccc",
+        "true": "IT Support",
+        "predicted": "Technical Support",
+        "probability": 0.4544
+      },
+      {
+        "record_id": "t_214e88ebcd91cd5245a5",
+        "true": "Customer Service",
+        "predicted": "Technical Support",
+        "probability": 0.4542
+      },
+      {
+        "record_id": "t_4535ff0a8ba5b5c41ffb",
+        "true": "Product Support",
+        "predicted": "Technical Support",
+        "probability": 0.4536
+      },
+      {
+        "record_id": "t_7745d70e6a59a8f4931d",
+        "true": "IT Support",
+        "predicted": "Technical Support",
+        "probability": 0.4529
+      },
+      {
+        "record_id": "t_2dd3f89c8366a8b31a5a",
+        "true": "IT Support",
+        "predicted": "Technical Support",
+        "probability": 0.4522
+      },
+      {
+        "record_id": "t_58203ad3f69a1df3ef89",
+        "true": "IT Support",
+        "predicted": "Billing and Payments",
+        "probability": 0.4512
+      },
+      {
+        "record_id": "t_147547494421f1c12427",
+        "true": "Customer Service",
+        "predicted": "Billing and Payments",
+        "probability": 0.4499
+      },
+      {
+        "record_id": "t_a10776c127f584ef7aeb",
+        "true": "Product Support",
+        "predicted": "Technical Support",
+        "probability": 0.4494
+      },
+      {
+        "record_id": "t_0a4d5ad77c4fdfd0b816",
+        "true": "Product Support",
+        "predicted": "Technical Support",
+        "probability": 0.4485
+      },
+      {
+        "record_id": "t_e0cc1c148e810c9e33b9",
+        "true": "Sales and Pre-Sales",
+        "predicted": "Technical Support",
+        "probability": 0.4482
+      },
+      {
+        "record_id": "t_5a7c6d56be0ed57ca06d",
+        "true": "Product Support",
+        "predicted": "Technical Support",
+        "probability": 0.448
+      },
+      {
+        "record_id": "t_6818b665003a83b53b3d",
+        "true": "IT Support",
+        "predicted": "Technical Support",
+        "probability": 0.4477
+      },
+      {
+        "record_id": "t_26d34d887ba2baccfadb",
+        "true": "Product Support",
+        "predicted": "Technical Support",
+        "probability": 0.4463
+      },
+      {
+        "record_id": "t_ae2d2e99e6713e570d1f",
+        "true": "IT Support",
+        "predicted": "Technical Support",
+        "probability": 0.446
+      },
+      {
+        "record_id": "t_f656e1205a4aa8487d63",
+        "true": "Product Support",
+        "predicted": "Technical Support",
+        "probability": 0.446
+      },
+      {
+        "record_id": "t_f211952d805069228e20",
+        "true": "IT Support",
+        "predicted": "Technical Support",
+        "probability": 0.4459
+      },
+      {
+        "record_id": "t_56405b9483b419297deb",
+        "true": "Human Resources",
+        "predicted": "Technical Support",
+        "probability": 0.4449
+      },
+      {
+        "record_id": "t_d015aa33a1716abb5c68",
+        "true": "IT Support",
+        "predicted": "Technical Support",
+        "probability": 0.4431
+      },
+      {
+        "record_id": "t_2084c047397a5e09e6a3",
+        "true": "Technical Support",
+        "predicted": "Billing and Payments",
+        "probability": 0.4403
+      },
+      {
+        "record_id": "t_316c4f15cc71288868c9",
+        "true": "Returns and Exchanges",
+        "predicted": "Technical Support",
+        "probability": 0.4403
+      },
+      {
+        "record_id": "t_e41e4162773a45b14059",
+        "true": "IT Support",
+        "predicted": "Technical Support",
+        "probability": 0.4403
+      },
+      {
+        "record_id": "t_1181e0e045d504774068",
+        "true": "IT Support",
+        "predicted": "Technical Support",
+        "probability": 0.4399
+      },
+      {
+        "record_id": "t_dc0b0581088789749a61",
+        "true": "IT Support",
+        "predicted": "Technical Support",
+        "probability": 0.4399
+      },
+      {
+        "record_id": "t_af4e6ae666630e533147",
+        "true": "IT Support",
+        "predicted": "Technical Support",
+        "probability": 0.4376
+      },
+      {
+        "record_id": "t_b0734982041ee7184a33",
+        "true": "Customer Service",
+        "predicted": "Technical Support",
+        "probability": 0.4372
+      },
+      {
+        "record_id": "t_c5828ef3e00ca19b5dfc",
+        "true": "IT Support",
+        "predicted": "Technical Support",
+        "probability": 0.4359
+      },
+      {
+        "record_id": "t_d82ccd1e0bb81753ae93",
+        "true": "Customer Service",
+        "predicted": "Technical Support",
+        "probability": 0.4355
+      },
+      {
+        "record_id": "t_aa3864b6acaaa309d7ab",
+        "true": "IT Support",
+        "predicted": "Technical Support",
+        "probability": 0.435
+      },
+      {
+        "record_id": "t_5b29b685fa343db0f593",
+        "true": "Human Resources",
+        "predicted": "Technical Support",
+        "probability": 0.4345
+      }
+    ]
+  },
+  "priority": {
+    "samples": 1534,
+    "errors": 820,
+    "most_frequent": [
+      {
+        "true": "high",
+        "predicted": "medium",
+        "count": 298,
+        "share_of_true_class": 0.4649
+      },
+      {
+        "true": "low",
+        "predicted": "medium",
+        "count": 223,
+        "share_of_true_class": 0.7125
+      },
+      {
+        "true": "medium",
+        "predicted": "high",
+        "count": 197,
+        "share_of_true_class": 0.3397
+      },
+      {
+        "true": "low",
+        "predicted": "high",
+        "count": 79,
+        "share_of_true_class": 0.2524
+      },
+      {
+        "true": "medium",
+        "predicted": "low",
+        "count": 12,
+        "share_of_true_class": 0.0207
+      },
+      {
+        "true": "high",
+        "predicted": "low",
+        "count": 11,
+        "share_of_true_class": 0.0172
+      }
+    ],
+    "examples_note": "Highest-confidence errors. Text is omitted because of the dataset licence.",
+    "examples": [
+      {
+        "record_id": "t_214e88ebcd91cd5245a5",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.6037
+      },
+      {
+        "record_id": "t_777c297ca1d62484ee13",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.6035
+      },
+      {
+        "record_id": "t_9b6b8f83c579af8d425f",
+        "true": "low",
+        "predicted": "high",
+        "probability": 0.6016
+      },
+      {
+        "record_id": "t_813797cc2d096c1f01d4",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.5995
+      },
+      {
+        "record_id": "t_8752b26183c6801f2e69",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.5889
+      },
+      {
+        "record_id": "t_d9361559af25d41bb2de",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.587
+      },
+      {
+        "record_id": "t_bf8b424bb0af94657c49",
+        "true": "high",
+        "predicted": "medium",
+        "probability": 0.5827
+      },
+      {
+        "record_id": "t_aaaedd834b0ddbf64aa6",
+        "true": "low",
+        "predicted": "high",
+        "probability": 0.5787
+      },
+      {
+        "record_id": "t_6483c1ea97c79ac0d764",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.5785
+      },
+      {
+        "record_id": "t_87682604b397e1453b64",
+        "true": "high",
+        "predicted": "medium",
+        "probability": 0.5783
+      },
+      {
+        "record_id": "t_0435c86881d4bb83eee4",
+        "true": "low",
+        "predicted": "high",
+        "probability": 0.5763
+      },
+      {
+        "record_id": "t_008508c7223e0fe88fcd",
+        "true": "low",
+        "predicted": "high",
+        "probability": 0.5759
+      },
+      {
+        "record_id": "t_2bb953f58502748026e2",
+        "true": "high",
+        "predicted": "medium",
+        "probability": 0.5747
+      },
+      {
+        "record_id": "t_4e615c8eafa60f81ba92",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.5685
+      },
+      {
+        "record_id": "t_5fc3d4231d650b2d8042",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.5665
+      },
+      {
+        "record_id": "t_fdbd8c7a0b1ce2eb0eb2",
+        "true": "low",
+        "predicted": "high",
+        "probability": 0.5661
+      },
+      {
+        "record_id": "t_1ec9b6facd036bde3127",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.5651
+      },
+      {
+        "record_id": "t_05dcd91bfc5c36e0d688",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.5645
+      },
+      {
+        "record_id": "t_26d34d887ba2baccfadb",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.5613
+      },
+      {
+        "record_id": "t_552c37619e7599ffc443",
+        "true": "high",
+        "predicted": "medium",
+        "probability": 0.5582
+      },
+      {
+        "record_id": "t_e273811e9bcff36208e9",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.5533
+      },
+      {
+        "record_id": "t_1634e4c9844cfa9a9b67",
+        "true": "high",
+        "predicted": "medium",
+        "probability": 0.5516
+      },
+      {
+        "record_id": "t_b7867c9324faa09021e8",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.5503
+      },
+      {
+        "record_id": "t_34ad5caec929e4eb607b",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.5496
+      },
+      {
+        "record_id": "t_13d97a08791db7b89a26",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.5476
+      },
+      {
+        "record_id": "t_0b3f7e27b4347300c57b",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.544
+      },
+      {
+        "record_id": "t_b64ee9683b529bf1197d",
+        "true": "high",
+        "predicted": "medium",
+        "probability": 0.5437
+      },
+      {
+        "record_id": "t_7de983803b08e32773fb",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.5433
+      },
+      {
+        "record_id": "t_48aa6afb392b7113de38",
+        "true": "high",
+        "predicted": "medium",
+        "probability": 0.5405
+      },
+      {
+        "record_id": "t_73df75abb8228c7e2834",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.5368
+      },
+      {
+        "record_id": "t_fa489cc2f9832f145eb0",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.5367
+      },
+      {
+        "record_id": "t_303188960f1f2cfda504",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.5357
+      },
+      {
+        "record_id": "t_6b53e6b9b22130b58e02",
+        "true": "low",
+        "predicted": "high",
+        "probability": 0.5357
+      },
+      {
+        "record_id": "t_e662634c27808e447ff1",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.5351
+      },
+      {
+        "record_id": "t_6a592da6966c8e03eba6",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.535
+      },
+      {
+        "record_id": "t_d82ccd1e0bb81753ae93",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.5342
+      },
+      {
+        "record_id": "t_d015aa33a1716abb5c68",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.5336
+      },
+      {
+        "record_id": "t_31f43d723e97f485bd2c",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.5331
+      },
+      {
+        "record_id": "t_cd818bb1ae48047d5911",
+        "true": "low",
+        "predicted": "high",
+        "probability": 0.5324
+      },
+      {
+        "record_id": "t_79990b364bc49ba82ab7",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.5323
+      },
+      {
+        "record_id": "t_cc3a52dbab7ae1a256a1",
+        "true": "high",
+        "predicted": "medium",
+        "probability": 0.5293
+      },
+      {
+        "record_id": "t_ac0a5b9924838fcf5abb",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.529
+      },
+      {
+        "record_id": "t_d7918f052a6af276c954",
+        "true": "low",
+        "predicted": "high",
+        "probability": 0.5287
+      },
+      {
+        "record_id": "t_94d11a843d7c8d4c55a1",
+        "true": "high",
+        "predicted": "medium",
+        "probability": 0.528
+      },
+      {
+        "record_id": "t_6cf45ccf59b5804dbe2b",
+        "true": "low",
+        "predicted": "medium",
+        "probability": 0.5266
+      },
+      {
+        "record_id": "t_da0ada4bbb700c0b78eb",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.5256
+      },
+      {
+        "record_id": "t_edf8fd0868b6da5d1778",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.525
+      },
+      {
+        "record_id": "t_76cfda84588e8f774a4e",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.5249
+      },
+      {
+        "record_id": "t_482d4eda7a714057f08b",
+        "true": "high",
+        "predicted": "medium",
+        "probability": 0.522
+      },
+      {
+        "record_id": "t_6995bb81bf03750d7d59",
+        "true": "high",
+        "predicted": "medium",
+        "probability": 0.5217
+      },
+      {
+        "record_id": "t_6ae82667f9e9c623050c",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.5208
+      },
+      {
+        "record_id": "t_d251108f6c6287122284",
+        "true": "high",
+        "predicted": "medium",
+        "probability": 0.5208
+      },
+      {
+        "record_id": "t_84c1711bbb1fc06235c7",
+        "true": "high",
+        "predicted": "medium",
+        "probability": 0.5206
+      },
+      {
+        "record_id": "t_cf9a5b4d00111f0389f8",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.5206
+      },
+      {
+        "record_id": "t_32b0373d02061adcc157",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.5202
+      },
+      {
+        "record_id": "t_74ffc8ef31a526333ffe",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.5195
+      },
+      {
+        "record_id": "t_99bdaaa3124720be5343",
+        "true": "low",
+        "predicted": "high",
+        "probability": 0.5193
+      },
+      {
+        "record_id": "t_439698242b49d33aedae",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.5188
+      },
+      {
+        "record_id": "t_1de1ab8c003ec289902a",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.5183
+      },
+      {
+        "record_id": "t_88d0f55ebc93ffd6f8a8",
+        "true": "high",
+        "predicted": "medium",
+        "probability": 0.5181
+      },
+      {
+        "record_id": "t_589bbec22909577cbf80",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.5173
+      },
+      {
+        "record_id": "t_7ab039187b70b865726a",
+        "true": "low",
+        "predicted": "medium",
+        "probability": 0.5168
+      },
+      {
+        "record_id": "t_1b997388bbc11e9fe383",
+        "true": "low",
+        "predicted": "medium",
+        "probability": 0.5163
+      },
+      {
+        "record_id": "t_d83b25b13c7cca490cbc",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.516
+      },
+      {
+        "record_id": "t_ec1801ed3de9ef28f48e",
+        "true": "low",
+        "predicted": "high",
+        "probability": 0.516
+      },
+      {
+        "record_id": "t_2d761614923aed2c9446",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.5158
+      },
+      {
+        "record_id": "t_19c3a4e095320fcafba2",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.5153
+      },
+      {
+        "record_id": "t_5af79c29dd35a5bcf2e8",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.515
+      },
+      {
+        "record_id": "t_db9c9442a51adb906ca1",
+        "true": "low",
+        "predicted": "medium",
+        "probability": 0.5148
+      },
+      {
+        "record_id": "t_fb9430a7567b95121db4",
+        "true": "high",
+        "predicted": "medium",
+        "probability": 0.5143
+      },
+      {
+        "record_id": "t_c7d8438ae3a0d8317694",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.5132
+      },
+      {
+        "record_id": "t_ce1a2108e63578a1bbd8",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.513
+      },
+      {
+        "record_id": "t_d2dcac4fed69ba8a0f5c",
+        "true": "low",
+        "predicted": "medium",
+        "probability": 0.5124
+      },
+      {
+        "record_id": "t_9073f999872df5cf399c",
+        "true": "low",
+        "predicted": "high",
+        "probability": 0.5123
+      },
+      {
+        "record_id": "t_33c8312219ec245e20f3",
+        "true": "low",
+        "predicted": "high",
+        "probability": 0.5122
+      },
+      {
+        "record_id": "t_21181eec178bb660aa70",
+        "true": "high",
+        "predicted": "medium",
+        "probability": 0.5113
+      },
+      {
+        "record_id": "t_5b53f6476b41f6998b35",
+        "true": "low",
+        "predicted": "high",
+        "probability": 0.511
+      },
+      {
+        "record_id": "t_16426cf28a92e76957f1",
+        "true": "low",
+        "predicted": "high",
+        "probability": 0.5103
+      },
+      {
+        "record_id": "t_172cdeb1f3b59c68167b",
+        "true": "low",
+        "predicted": "high",
+        "probability": 0.5103
+      },
+      {
+        "record_id": "t_c3b54f4e63386dfca0b4",
+        "true": "high",
+        "predicted": "medium",
+        "probability": 0.5102
+      },
+      {
+        "record_id": "t_16310897474d93e2b75b",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.5101
+      },
+      {
+        "record_id": "t_e2436a5869df206c7ec6",
+        "true": "high",
+        "predicted": "medium",
+        "probability": 0.5101
+      },
+      {
+        "record_id": "t_572921f2925cb8a5b930",
+        "true": "high",
+        "predicted": "medium",
+        "probability": 0.51
+      },
+      {
+        "record_id": "t_175ce8d33fc5098cb3c6",
+        "true": "high",
+        "predicted": "medium",
+        "probability": 0.5087
+      },
+      {
+        "record_id": "t_5d860ddefa793e630a28",
+        "true": "high",
+        "predicted": "medium",
+        "probability": 0.5087
+      },
+      {
+        "record_id": "t_740a8ea5fedef511d036",
+        "true": "high",
+        "predicted": "medium",
+        "probability": 0.5083
+      },
+      {
+        "record_id": "t_a09079ff3e3fe0b9492d",
+        "true": "high",
+        "predicted": "medium",
+        "probability": 0.5074
+      },
+      {
+        "record_id": "t_61f88413d2d87ffdba71",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.5071
+      },
+      {
+        "record_id": "t_dad6299221653c63dae5",
+        "true": "low",
+        "predicted": "high",
+        "probability": 0.5069
+      },
+      {
+        "record_id": "t_3f4f203007ad73a7147c",
+        "true": "high",
+        "predicted": "medium",
+        "probability": 0.506
+      },
+      {
+        "record_id": "t_b727743a153a1d9578fd",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.5059
+      },
+      {
+        "record_id": "t_bf7816269f2fb65548fa",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.5054
+      },
+      {
+        "record_id": "t_87a57276e18db9fff2e0",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.5053
+      },
+      {
+        "record_id": "t_3f69b8598b6e7c9711b6",
+        "true": "high",
+        "predicted": "medium",
+        "probability": 0.5047
+      },
+      {
+        "record_id": "t_31b9a898529b35b7cc86",
+        "true": "high",
+        "predicted": "medium",
+        "probability": 0.5046
+      },
+      {
+        "record_id": "t_ae0ae12f45e6f9b29390",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.5044
+      },
+      {
+        "record_id": "t_63750374e80fbf9bf4e2",
+        "true": "low",
+        "predicted": "medium",
+        "probability": 0.5043
+      },
+      {
+        "record_id": "t_3fd05a677158abd3f8af",
+        "true": "low",
+        "predicted": "medium",
+        "probability": 0.5034
+      },
+      {
+        "record_id": "t_01592c90ac3dd8c6f7ee",
+        "true": "medium",
+        "predicted": "high",
+        "probability": 0.5032
+      },
+      {
+        "record_id": "t_ab927886b0c14147b894",
+        "true": "low",
+        "predicted": "medium",
+        "probability": 0.5032
+      }
+    ]
+  }
+}

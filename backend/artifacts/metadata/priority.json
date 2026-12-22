@@ -1,0 +1,92 @@
+{
+  "name": "priority",
+  "version": "priority-20261222T084621-98f88ce3",
+  "trained_at": "2026-12-22T08:46:21+00:00",
+  "trained_on_real_dataset": true,
+  "artifact_sha256": "98f88ce3333c4cd6686460a03fb5b359833a308550af97ecd772296b6bb5fba8",
+  "target_column": "priority",
+  "labels": [
+    "high",
+    "low",
+    "medium"
+  ],
+  "feature_schema": {
+    "inputs": [
+      "subject",
+      "body"
+    ],
+    "builder": "app.services.preprocessing.build_model_text"
+  },
+  "configuration": {
+    "algorithm": "logistic_regression",
+    "C": 1.0,
+    "tfidf": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "max_features": 30000,
+      "sublinear_tf": true
+    },
+    "class_weight": "balanced",
+    "seed": 42,
+    "probabilities": "temperature scaling on 5 group-safe training folds"
+  },
+  "candidates": [
+    {
+      "algorithm": "logistic_regression",
+      "C": 1.0,
+      "validation_macro_f1": 0.4284,
+      "validation_accuracy": 0.4447
+    },
+    {
+      "algorithm": "logistic_regression",
+      "C": 4.0,
+      "validation_macro_f1": 0.4085,
+      "validation_accuracy": 0.4317
+    },
+    {
+      "algorithm": "logistic_regression",
+      "C": 16.0,
+      "validation_macro_f1": 0.3969,
+      "validation_accuracy": 0.4233
+    },
+    {
+      "algorithm": "logistic_regression",
+      "C": 64.0,
+      "validation_macro_f1": 0.3917,
+      "validation_accuracy": 0.4201
+    }
+  ],
+  "review_thresholds": {
+    "min_probability": 0.45,
+    "min_margin": 0.0,
+    "validation_coverage": 0.457,
+    "validation_accuracy_when_accepted": 0.5127,
+    "validation_accuracy_when_sent_to_review": 0.3874,
+    "validation_expected_calibration_error": 0.023
+  },
+  "dataset": {
+    "name": "Tobi-Bueck/customer-support-tickets",
+    "url": "https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets",
+    "revision": "ddf1c81a5475992c4fa6752bf1e8b4e31f07bbeb",
+    "file": "aa_dataset-tickets-multi-lang-5-2-50-version.csv",
+    "sha256": "f187c090e59581c2bbf3aa1377c8db4dd647464ecf2ae51bf8966e42e0ed6bc0",
+    "license": "CC-BY-NC-4.0",
+    "doi": "10.57967/hf/6184"
+  },
+  "split_hashes": {
+    "train": "5ac62513aa83447c58530aa544ee617ff2803b197369029850f7b02848369f57",
+    "validation": "13305e24de3b355eaa18aedb5559ef293e7a0ba46113cd7e49d21458718acaa9",
+    "test": "aebfe2be08a708b59661c333861f11b33ea6c049619fe891053af3b8cc240d28"
+  },
+  "training_records": 13015,
+  "versions": {
+    "python": "3.11.15",
+    "scikit-learn": "1.7.2",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "joblib": "1.6.0",
+    "scipy": "1.17.1"
+  }
+}

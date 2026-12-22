@@ -1,0 +1,301 @@
+message_id,partition,scenario,family,expected_category,expected_priority,expected_actions,expected_deadline,expected_thread,is_duplicate,expect_review,label_status
+<m0061.a4704d48@example.com>,dev,conversation,conversation-00,Billing and Payments,MEDIUM,refund_payment,,thread-00,0,0,provisional-auto-generated
+<m0179.57f479b5@example.com>,former_holdout,hidden_critical,hidden_critical-14,,CRITICAL,,,single-179,0,0,provisional-auto-generated
+<m0184.0a3217d2@example.com>,dev,deadline,deadline-01,Procurement,HIGH,send_document,2026-11-18T11:13:00+05:30,single-184,0,0,provisional-auto-generated
+<m0211.4b6797a1@example.com>,dev,multi_intent,multi_intent-00,,MEDIUM,refund_payment;reset_password;send_invoice,,single-211,0,0,provisional-auto-generated
+<m0101.49e1cd13@example.com>,former_holdout,conversation,conversation-08,Customer Service,MEDIUM,schedule_meeting,,thread-08,0,0,provisional-auto-generated
+<m0062.12fc7a87@example.com>,dev,conversation,conversation-00,,LOW,,,thread-00,0,0,provisional-auto-generated
+<m0153.c8969c5b@example.com>,dev,hidden_critical,hidden_critical-01,Billing and Payments,CRITICAL,,,single-153,0,0,provisional-auto-generated
+<m0289.1190e515@example.com>,former_holdout,duplicate_or_resolved,duplicate-04,Human Resources,MEDIUM,provide_hr_document,,duplicate-04,0,0,provisional-auto-generated
+<m0293.436ae2bb@example.com>,dev,duplicate_or_resolved,duplicate_or_resolved-02,IT Support,LOW,,,single-293,0,0,provisional-auto-generated
+<m0290.eb4f3638@example.com>,former_holdout,duplicate_or_resolved,duplicate-04,Human Resources,MEDIUM,provide_hr_document,,duplicate-04,1,0,provisional-auto-generated
+<m0192.60538c1b@example.com>,dev,deadline,deadline-05,Billing and Payments,MEDIUM,process_payment,2026-11-21T23:59:00+05:30,single-192,0,0,provisional-auto-generated
+<m0102.12d2fa06@example.com>,former_holdout,conversation,conversation-08,,LOW,,,thread-08,0,0,provisional-auto-generated
+<m0241.a7ac590c@example.com>,dev,commitment,commitment-00,,LOW,,,single-241,0,0,provisional-auto-generated
+<m0020.fef518a6@example.com>,dev,normal,normal-09,Customer Service,LOW,,,single-20,0,0,provisional-auto-generated
+<m0066.2976aab2@example.com>,dev,conversation,conversation-01,IT Support,MEDIUM,restore_service,,thread-01,0,0,provisional-auto-generated
+<m0213.b24beb96@example.com>,dev,multi_intent,multi_intent-01,,MEDIUM,update_details;send_invoice,,single-213,0,0,provisional-auto-generated
+<m0022.30974b2b@example.com>,dev,normal,normal-10,Human Resources,LOW,,,single-22,0,0,provisional-auto-generated
+<m0067.5299e505@example.com>,dev,conversation,conversation-01,,LOW,,,thread-01,0,0,provisional-auto-generated
+<m0106.8255da61@example.com>,former_holdout,conversation,conversation-09,IT Support,LOW,restore_service,,thread-09,0,0,provisional-auto-generated
+<m0234.a750350e@example.com>,former_holdout,multi_intent,multi_intent-11,,MEDIUM,reset_password;update_details,,single-234,0,0,provisional-auto-generated
+<m0161.b39e4df2@example.com>,dev,hidden_critical,hidden_critical-05,Service Outages and Maintenance,CRITICAL,,,single-161,0,0,provisional-auto-generated
+<m0228.9565257b@example.com>,former_holdout,multi_intent,multi_intent-08,,MEDIUM,restore_service;install_software,,single-228,0,0,provisional-auto-generated
+<m0068.ef4afa88@example.com>,dev,conversation,conversation-01,,MEDIUM,,,thread-01,0,0,provisional-auto-generated
+<m0028.15da705c@example.com>,former_holdout,normal,normal-13,Human Resources,MEDIUM,provide_hr_document,,single-28,0,0,provisional-auto-generated
+<m0107.66c14dca@example.com>,former_holdout,conversation,conversation-09,,LOW,,,thread-09,0,0,provisional-auto-generated
+<m0111.fd98fe33@example.com>,former_holdout,conversation,conversation-10,Billing and Payments,MEDIUM,process_payment,,thread-10,0,0,provisional-auto-generated
+<m0209.e34f76b4@example.com>,former_holdout,deadline,deadline-14,General Inquiry,LOW,,,single-209,0,0,provisional-auto-generated
+<m0071.80a8a23d@example.com>,dev,conversation,conversation-02,Human Resources,MEDIUM,process_payment,,thread-02,0,0,provisional-auto-generated
+<m0256.e22649ee@example.com>,former_holdout,commitment,commitment-07,,LOW,,,single-256,0,0,provisional-auto-generated
+<m0004.6889803e@example.com>,dev,normal,normal-01,Human Resources,MEDIUM,approve_leave,,single-4,0,0,provisional-auto-generated
+<m0036.4f6e274b@example.com>,former_holdout,normal,normal-17,General Inquiry,LOW,,,single-36,0,0,provisional-auto-generated
+<m0196.f7e9101d@example.com>,former_holdout,deadline,deadline-07,Human Resources,HIGH,send_document,2026-11-18T18:00:00+05:30,single-196,0,0,provisional-auto-generated
+<m0215.33b0fb53@example.com>,dev,multi_intent,multi_intent-02,Human Resources,MEDIUM,approve_leave;correct_payroll,,single-215,0,0,provisional-auto-generated
+<m0069.b596ca7c@example.com>,dev,conversation,conversation-01,,LOW,,,thread-01,0,0,provisional-auto-generated
+<m0103.62e7c1a6@example.com>,former_holdout,conversation,conversation-08,,MEDIUM,,,thread-08,0,0,provisional-auto-generated
+<m0104.8116e3fc@example.com>,former_holdout,conversation,conversation-08,,LOW,,,thread-08,0,0,provisional-auto-generated
+<m0105.734a6ca3@example.com>,former_holdout,conversation,conversation-08,,LOW,,,thread-08,0,0,provisional-auto-generated
+<m0070.39b86bb2@example.com>,dev,conversation,conversation-01,,LOW,,,thread-01,0,0,provisional-auto-generated
+<m0116.956d80e4@example.com>,former_holdout,conversation,conversation-11,Sales and Pre-Sales,MEDIUM,send_quote,,thread-11,0,0,provisional-auto-generated
+<m0063.73318749@example.com>,dev,conversation,conversation-00,,MEDIUM,provide_update,,thread-00,0,0,provisional-auto-generated
+<m0254.6db2b020@example.com>,former_holdout,commitment,commitment-06,Technical Support,LOW,,,single-254,0,0,provisional-auto-generated
+<m0076.35f789bc@example.com>,dev,conversation,conversation-03,Returns and Exchanges,MEDIUM,replace_item,,thread-03,0,0,provisional-auto-generated
+<m0240.973b6977@example.com>,former_holdout,multi_intent,multi_intent-14,,MEDIUM,replace_item;refund_payment,,single-240,0,0,provisional-auto-generated
+<m0007.276aa6ce@example.com>,dev,normal,normal-03,IT Support,MEDIUM,grant_access,,single-7,0,0,provisional-auto-generated
+<m0049.3cd5fd7f@example.com>,former_holdout,normal,normal-24,Sales and Pre-Sales,MEDIUM,send_quote,,single-49,0,0,provisional-auto-generated
+<m0005.dd6ac7b8@example.com>,dev,normal,normal-02,Billing and Payments,MEDIUM,send_invoice,,single-5,0,0,provisional-auto-generated
+<m0012.b4323070@example.com>,dev,normal,normal-05,General Inquiry,LOW,,,single-12,0,0,provisional-auto-generated
+<m0077.c4576cc3@example.com>,dev,conversation,conversation-03,,LOW,,,thread-03,0,0,provisional-auto-generated
+<m0117.4ec3f970@example.com>,former_holdout,conversation,conversation-11,,LOW,,,thread-11,0,0,provisional-auto-generated
+<m0251.0e7da698@example.com>,former_holdout,commitment,commitment-05,Human Resources,LOW,,,single-251,0,0,provisional-auto-generated
+<m0037.2c6a6e9a@example.com>,former_holdout,normal,normal-18,Returns and Exchanges,MEDIUM,replace_item,,single-37,0,0,provisional-auto-generated
+<m0137.effa2002@example.com>,former_holdout,fake_urgent,fake_urgent-08,,LOW,,,single-137,0,0,provisional-auto-generated
+<m0042.f7baf55e@example.com>,former_holdout,normal,normal-20,Product Support,LOW,,,single-42,0,0,provisional-auto-generated
+<m0010.2051acef@example.com>,dev,normal,normal-04,Sales and Pre-Sales,MEDIUM,send_quote,,single-10,0,0,provisional-auto-generated
+<m0203.d631c383@example.com>,former_holdout,deadline,deadline-11,Customer Service,MEDIUM,update_details,2026-11-22T23:59:00+05:30,single-203,0,0,provisional-auto-generated
+<m0081.7089fc6d@example.com>,former_holdout,conversation,conversation-04,Billing and Payments,MEDIUM,refund_payment,,thread-04,0,0,provisional-auto-generated
+<m0274.293fc266@example.com>,former_holdout,ambiguous,ambiguous-13,,MEDIUM,,,single-274,0,1,provisional-auto-generated
+<m0057.f2e6195f@example.com>,former_holdout,normal,normal-28,Billing and Payments,LOW,,,single-57,0,0,provisional-auto-generated
+<m0265.3c0a584e@example.com>,dev,ambiguous,ambiguous-04,,LOW,,,single-265,0,1,provisional-auto-generated
+<m0046.0d5ba7cd@example.com>,former_holdout,normal,normal-22,General Inquiry,LOW,,,single-46,0,0,provisional-auto-generated
+<m0178.a0279a18@example.com>,former_holdout,hidden_critical,hidden_critical-13,Service Outages and Maintenance,CRITICAL,,,single-178,0,0,provisional-auto-generated
+<m0086.1f5d988f@example.com>,former_holdout,conversation,conversation-05,Technical Support,MEDIUM,restore_service,,thread-05,0,0,provisional-auto-generated
+<m0232.0bb432b3@example.com>,former_holdout,multi_intent,multi_intent-10,Billing and Payments,MEDIUM,correct_billing;send_invoice,,single-232,0,0,provisional-auto-generated
+<m0273.b7a1267e@example.com>,former_holdout,ambiguous,ambiguous-12,,LOW,,,single-273,0,1,provisional-auto-generated
+<m0188.1a57f9e4@example.com>,dev,deadline,deadline-03,IT Support,HIGH,install_software,2026-11-21T18:00:00+05:30,single-188,0,0,provisional-auto-generated
+<m0064.7740d831@example.com>,dev,conversation,conversation-00,,HIGH,provide_update,,thread-00,0,0,provisional-auto-generated
+<m0208.e1bbb8cd@example.com>,former_holdout,deadline,deadline-13,Technical Support,MEDIUM,restore_service,2026-11-24T23:59:00+05:30,single-208,0,0,provisional-auto-generated
+<m0262.22e9e527@example.com>,dev,ambiguous,ambiguous-01,,MEDIUM,,,single-262,0,1,provisional-auto-generated
+<m0136.87623997@example.com>,former_holdout,fake_urgent,fake_urgent-07,,LOW,,,single-136,0,0,provisional-auto-generated
+<m0250.b1be6df2@example.com>,former_holdout,commitment,commitment-04,,LOW,,,single-250,0,0,provisional-auto-generated
+<m0087.44790612@example.com>,former_holdout,conversation,conversation-05,,LOW,,,thread-05,0,0,provisional-auto-generated
+<m0151.04022b3c@example.com>,dev,hidden_critical,hidden_critical-00,Service Outages and Maintenance,CRITICAL,,,single-151,0,0,provisional-auto-generated
+<m0088.7318b96d@example.com>,former_holdout,conversation,conversation-05,,MEDIUM,,,thread-05,0,0,provisional-auto-generated
+<m0268.42b7c048@example.com>,dev,ambiguous,ambiguous-07,,MEDIUM,,,single-268,0,1,provisional-auto-generated
+<m0091.7781321e@example.com>,former_holdout,conversation,conversation-06,Procurement,MEDIUM,provide_update,,thread-06,0,0,provisional-auto-generated
+<m0072.a417c093@example.com>,dev,conversation,conversation-02,,MEDIUM,,,thread-02,0,0,provisional-auto-generated
+<m0259.b3e6f4c6@example.com>,former_holdout,commitment,commitment-09,Billing and Payments,LOW,,,single-259,0,0,provisional-auto-generated
+<m0253.c7eab19b@example.com>,former_holdout,commitment,commitment-06,Technical Support,LOW,,,single-253,0,0,provisional-auto-generated
+<m0108.80051b10@example.com>,former_holdout,conversation,conversation-09,,LOW,provide_update,,thread-09,0,0,provisional-auto-generated
+<m0231.f337b261@example.com>,former_holdout,multi_intent,multi_intent-10,Billing and Payments,MEDIUM,correct_billing;send_invoice,,single-231,0,0,provisional-auto-generated
+<m0073.2b2bb8e9@example.com>,dev,conversation,conversation-02,,LOW,,,thread-02,0,0,provisional-auto-generated
+<m0236.d4dd1b56@example.com>,former_holdout,multi_intent,multi_intent-12,Human Resources,MEDIUM,provide_hr_document;update_details,,single-236,0,0,provisional-auto-generated
+<m0230.2b29bf36@example.com>,former_holdout,multi_intent,multi_intent-09,,MEDIUM,send_document;schedule_meeting;review_document,,single-230,0,0,provisional-auto-generated
+<m0089.3f779cae@example.com>,former_holdout,conversation,conversation-05,,LOW,,,thread-05,0,0,provisional-auto-generated
+<m0065.ae1b9f69@example.com>,dev,conversation,conversation-00,,HIGH,,,thread-00,0,0,provisional-auto-generated
+<m0078.92779574@example.com>,dev,conversation,conversation-03,,LOW,,,thread-03,0,0,provisional-auto-generated
+<m0109.0a4e2552@example.com>,former_holdout,conversation,conversation-09,,LOW,,,thread-09,0,0,provisional-auto-generated
+<m0082.6a662fce@example.com>,former_holdout,conversation,conversation-04,,MEDIUM,,,thread-04,0,0,provisional-auto-generated
+<m0110.0b990034@example.com>,former_holdout,conversation,conversation-09,,LOW,,,thread-09,0,0,provisional-auto-generated
+<m0112.9dd2f9de@example.com>,former_holdout,conversation,conversation-10,,MEDIUM,,,thread-10,0,0,provisional-auto-generated
+<m0233.fc21109b@example.com>,former_holdout,multi_intent,multi_intent-11,,MEDIUM,reset_password;update_details,,single-233,0,0,provisional-auto-generated
+<m0168.2edc017e@example.com>,former_holdout,hidden_critical,hidden_critical-08,IT Support,CRITICAL,,,single-168,0,0,provisional-auto-generated
+<m0083.7bf7e1d3@example.com>,former_holdout,conversation,conversation-04,,LOW,,,thread-04,0,0,provisional-auto-generated
+<m0096.ac2a4f71@example.com>,former_holdout,conversation,conversation-07,Human Resources,MEDIUM,process_payment,,thread-07,0,0,provisional-auto-generated
+<m0025.ba2c98ce@example.com>,former_holdout,normal,normal-12,Human Resources,LOW,,,single-25,0,0,provisional-auto-generated
+<m0090.24108e9a@example.com>,former_holdout,conversation,conversation-05,,LOW,,,thread-05,0,0,provisional-auto-generated
+<m0270.3b53f64b@example.com>,former_holdout,ambiguous,ambiguous-09,,MEDIUM,,,single-270,0,1,provisional-auto-generated
+<m0190.fb3df063@example.com>,dev,deadline,deadline-04,Sales and Pre-Sales,HIGH,send_quote,2026-11-23T17:33:00+05:30,single-190,0,0,provisional-auto-generated
+<m0118.cbf81f86@example.com>,former_holdout,conversation,conversation-11,,MEDIUM,,,thread-11,0,0,provisional-auto-generated
+<m0119.e61599c8@example.com>,former_holdout,conversation,conversation-11,,LOW,,,thread-11,0,0,provisional-auto-generated
+<m0201.51a1f5df@example.com>,former_holdout,deadline,deadline-10,Sales and Pre-Sales,HIGH,send_document,2026-11-24T13:01:00+05:30,single-201,0,0,provisional-auto-generated
+<m0291.8198d1f5@example.com>,dev,duplicate_or_resolved,duplicate_or_resolved-00,Billing and Payments,LOW,,,single-291,0,0,provisional-auto-generated
+<m0097.78786140@example.com>,former_holdout,conversation,conversation-07,,LOW,,,thread-07,0,0,provisional-auto-generated
+<m0239.5f642a53@example.com>,former_holdout,multi_intent,multi_intent-14,,MEDIUM,replace_item;refund_payment,,single-239,0,0,provisional-auto-generated
+<m0120.b9aed8e4@example.com>,former_holdout,conversation,conversation-11,,LOW,,,thread-11,0,0,provisional-auto-generated
+<m0185.ebc1bb52@example.com>,dev,deadline,deadline-02,Human Resources,MEDIUM,send_document,2026-11-30T23:59:00+05:30,single-185,0,0,provisional-auto-generated
+<m0225.846d5a3b@example.com>,former_holdout,multi_intent,multi_intent-07,Procurement,MEDIUM,verify_vendor;process_payment,,single-225,0,0,provisional-auto-generated
+<m0092.7faeb748@example.com>,former_holdout,conversation,conversation-06,,MEDIUM,,,thread-06,0,0,provisional-auto-generated
+<m0029.93f277cc@example.com>,former_holdout,normal,normal-14,Billing and Payments,MEDIUM,correct_billing,,single-29,0,0,provisional-auto-generated
+<m0055.9a45693d@example.com>,former_holdout,normal,normal-27,IT Support,LOW,,,single-55,0,0,provisional-auto-generated
+<m0128.8b15bd94@example.com>,dev,fake_urgent,fake_urgent-03,,LOW,,,single-128,0,0,provisional-auto-generated
+<m0172.7321a8b2@example.com>,former_holdout,hidden_critical,hidden_critical-10,,CRITICAL,,,single-172,0,0,provisional-auto-generated
+<m0113.bd44089d@example.com>,former_holdout,conversation,conversation-10,,HIGH,,,thread-10,0,0,provisional-auto-generated
+<m0210.68c690b2@example.com>,former_holdout,deadline,deadline-14,General Inquiry,LOW,,,single-210,0,0,provisional-auto-generated
+<m0207.e2a45909@example.com>,former_holdout,deadline,deadline-13,Technical Support,MEDIUM,restore_service,2026-11-29T23:59:00+05:30,single-207,0,0,provisional-auto-generated
+<m0205.22ee7f07@example.com>,former_holdout,deadline,deadline-12,Billing and Payments,HIGH,process_payment,2026-11-25T23:59:00+05:30,single-205,0,0,provisional-auto-generated
+<m0144.90019ed4@example.com>,former_holdout,fake_urgent,fake_urgent-11,,LOW,,,single-144,0,0,provisional-auto-generated
+<m0195.893259f3@example.com>,former_holdout,deadline,deadline-07,Human Resources,HIGH,send_document,2026-11-26T18:00:00+05:30,single-195,0,0,provisional-auto-generated
+<m0229.e4917f7d@example.com>,former_holdout,multi_intent,multi_intent-09,,MEDIUM,send_document;schedule_meeting;review_document,,single-229,0,0,provisional-auto-generated
+<m0204.ce7334f2@example.com>,former_holdout,deadline,deadline-11,Customer Service,MEDIUM,update_details,2026-11-28T23:59:00+05:30,single-204,0,0,provisional-auto-generated
+<m0167.9c7eb575@example.com>,former_holdout,hidden_critical,hidden_critical-08,IT Support,CRITICAL,,,single-167,0,0,provisional-auto-generated
+<m0218.4d950273@example.com>,dev,multi_intent,multi_intent-03,,MEDIUM,replace_item;track_order,,single-218,0,0,provisional-auto-generated
+<m0114.d7b4c294@example.com>,former_holdout,conversation,conversation-10,,LOW,,,thread-10,0,0,provisional-auto-generated
+<m0079.6aa56e6d@example.com>,dev,conversation,conversation-03,,MEDIUM,,,thread-03,0,0,provisional-auto-generated
+<m0084.76e5ae78@example.com>,former_holdout,conversation,conversation-04,,HIGH,,,thread-04,0,0,provisional-auto-generated
+<m0199.2fe922aa@example.com>,former_holdout,deadline,deadline-09,IT Support,HIGH,grant_access,,single-199,0,0,provisional-auto-generated
+<m0009.c34b9fbb@example.com>,dev,normal,normal-04,Sales and Pre-Sales,MEDIUM,send_quote,,single-9,0,0,provisional-auto-generated
+<m0221.7233d5af@example.com>,dev,multi_intent,multi_intent-05,IT Support,MEDIUM,install_software;grant_access,,single-221,0,0,provisional-auto-generated
+<m0269.a9a54c24@example.com>,former_holdout,ambiguous,ambiguous-08,,LOW,,,single-269,0,1,provisional-auto-generated
+<m0052.d0421dfa@example.com>,former_holdout,normal,normal-25,Human Resources,MEDIUM,correct_payroll,,single-52,0,0,provisional-auto-generated
+<m0060.5e70f65f@example.com>,former_holdout,normal,normal-29,Procurement,LOW,,,single-60,0,0,provisional-auto-generated
+<m0056.bff9507d@example.com>,former_holdout,normal,normal-27,IT Support,LOW,,,single-56,0,0,provisional-auto-generated
+<m0140.61935990@example.com>,former_holdout,fake_urgent,fake_urgent-09,,LOW,,,single-140,0,0,provisional-auto-generated
+<m0074.9780c215@example.com>,dev,conversation,conversation-02,,HIGH,,,thread-02,0,0,provisional-auto-generated
+<m0085.343ada2a@example.com>,former_holdout,conversation,conversation-04,,HIGH,,,thread-04,0,0,provisional-auto-generated
+<m0200.330faaa3@example.com>,former_holdout,deadline,deadline-09,IT Support,HIGH,grant_access,,single-200,0,0,provisional-auto-generated
+<m0130.c0f63229@example.com>,dev,fake_urgent,fake_urgent-04,,LOW,,,single-130,0,0,provisional-auto-generated
+<m0143.52555c75@example.com>,former_holdout,fake_urgent,fake_urgent-11,,LOW,,,single-143,0,0,provisional-auto-generated
+<m0093.e10b1a47@example.com>,former_holdout,conversation,conversation-06,,HIGH,,,thread-06,0,0,provisional-auto-generated
+<m0272.de22dc3f@example.com>,former_holdout,ambiguous,ambiguous-11,,MEDIUM,,,single-272,0,1,provisional-auto-generated
+<m0244.8ea02346@example.com>,dev,commitment,commitment-01,Procurement,LOW,,,single-244,0,0,provisional-auto-generated
+<m0041.569f3ab3@example.com>,former_holdout,normal,normal-20,Product Support,LOW,,,single-41,0,0,provisional-auto-generated
+<m0263.f26d3dd3@example.com>,dev,ambiguous,ambiguous-02,,LOW,,,single-263,0,1,provisional-auto-generated
+<m0131.ec50ace4@example.com>,dev,fake_urgent,fake_urgent-05,,LOW,,,single-131,0,0,provisional-auto-generated
+<m0051.0b251279@example.com>,former_holdout,normal,normal-25,Human Resources,MEDIUM,correct_payroll,,single-51,0,0,provisional-auto-generated
+<m0094.4efc8248@example.com>,former_holdout,conversation,conversation-06,,LOW,,,thread-06,0,0,provisional-auto-generated
+<m0080.9e3c5a88@example.com>,dev,conversation,conversation-03,,MEDIUM,provide_update,,thread-03,0,0,provisional-auto-generated
+<m0279.01667221@example.com>,former_holdout,ambiguous,ambiguous-18,,LOW,,,single-279,0,1,provisional-auto-generated
+<m0157.c85cd714@example.com>,dev,hidden_critical,hidden_critical-03,IT Support,CRITICAL,,,single-157,0,0,provisional-auto-generated
+<m0278.0b1ec578@example.com>,former_holdout,ambiguous,ambiguous-17,,MEDIUM,,,single-278,0,1,provisional-auto-generated
+<m0155.8e0370cf@example.com>,dev,hidden_critical,hidden_critical-02,IT Support,CRITICAL,,,single-155,0,0,provisional-auto-generated
+<m0043.04aac1b7@example.com>,former_holdout,normal,normal-21,Customer Service,MEDIUM,update_details,,single-43,0,0,provisional-auto-generated
+<m0013.cae28e66@example.com>,dev,normal,normal-06,Returns and Exchanges,MEDIUM,replace_item,,single-13,0,0,provisional-auto-generated
+<m0235.a9987bdf@example.com>,former_holdout,multi_intent,multi_intent-12,Human Resources,MEDIUM,provide_hr_document;update_details,,single-235,0,0,provisional-auto-generated
+<m0176.7ea5a387@example.com>,former_holdout,hidden_critical,hidden_critical-12,IT Support,CRITICAL,,,single-176,0,0,provisional-auto-generated
+<m0075.f10d27c8@example.com>,dev,conversation,conversation-02,,HIGH,,,thread-02,0,0,provisional-auto-generated
+<m0038.71348c2a@example.com>,former_holdout,normal,normal-18,Returns and Exchanges,MEDIUM,replace_item,,single-38,0,0,provisional-auto-generated
+<m0040.e62d2d06@example.com>,former_holdout,normal,normal-19,Procurement,MEDIUM,verify_vendor,,single-40,0,0,provisional-auto-generated
+<m0002.b321bf21@example.com>,dev,normal,normal-00,Human Resources,LOW,,,single-2,0,0,provisional-auto-generated
+<m0249.235fc3d5@example.com>,former_holdout,commitment,commitment-04,,LOW,,,single-249,0,0,provisional-auto-generated
+<m0163.96add4df@example.com>,former_holdout,hidden_critical,hidden_critical-06,Technical Support,CRITICAL,,,single-163,0,0,provisional-auto-generated
+<m0123.476cf68c@example.com>,dev,fake_urgent,fake_urgent-01,,LOW,,,single-123,0,0,provisional-auto-generated
+<m0214.6511e61a@example.com>,dev,multi_intent,multi_intent-01,,MEDIUM,update_details;send_invoice,,single-214,0,0,provisional-auto-generated
+<m0281.93e0f235@example.com>,dev,duplicate_or_resolved,duplicate-00,Billing and Payments,MEDIUM,send_invoice,,duplicate-00,0,0,provisional-auto-generated
+<m0282.5827bc1d@example.com>,dev,duplicate_or_resolved,duplicate-00,Billing and Payments,MEDIUM,send_invoice,,duplicate-00,1,0,provisional-auto-generated
+<m0098.4926ce5f@example.com>,former_holdout,conversation,conversation-07,,HIGH,provide_update,,thread-07,0,0,provisional-auto-generated
+<m0294.3c1fdff0@example.com>,dev,duplicate_or_resolved,duplicate_or_resolved-03,Returns and Exchanges,LOW,,,single-294,0,0,provisional-auto-generated
+<m0212.1754bf08@example.com>,dev,multi_intent,multi_intent-00,,MEDIUM,refund_payment;reset_password;send_invoice,,single-212,0,0,provisional-auto-generated
+<m0034.2cfa55b0@example.com>,former_holdout,normal,normal-16,Sales and Pre-Sales,MEDIUM,schedule_meeting,,single-34,0,0,provisional-auto-generated
+<m0054.5e0a72ab@example.com>,former_holdout,normal,normal-26,Customer Service,LOW,,,single-54,0,0,provisional-auto-generated
+<m0183.122dd7be@example.com>,dev,deadline,deadline-01,Procurement,HIGH,send_document,2026-12-03T14:38:00+05:30,single-183,0,0,provisional-auto-generated
+<m0299.2d36226c@example.com>,former_holdout,duplicate_or_resolved,duplicate_or_resolved-08,IT Support,LOW,,,single-299,0,0,provisional-auto-generated
+<m0095.7f53a88e@example.com>,former_holdout,conversation,conversation-06,,HIGH,,,thread-06,0,0,provisional-auto-generated
+<m0122.5336723b@example.com>,dev,fake_urgent,fake_urgent-00,,LOW,,,single-122,0,0,provisional-auto-generated
+<m0243.a4b0718e@example.com>,dev,commitment,commitment-01,Procurement,LOW,,,single-243,0,0,provisional-auto-generated
+<m0164.79e5c9aa@example.com>,former_holdout,hidden_critical,hidden_critical-06,Technical Support,CRITICAL,,,single-164,0,0,provisional-auto-generated
+<m0053.8b040f49@example.com>,former_holdout,normal,normal-26,Customer Service,LOW,,,single-53,0,0,provisional-auto-generated
+<m0058.8fc9c86b@example.com>,former_holdout,normal,normal-28,Billing and Payments,LOW,,,single-58,0,0,provisional-auto-generated
+<m0287.9d7d1756@example.com>,former_holdout,duplicate_or_resolved,duplicate-03,Sales and Pre-Sales,MEDIUM,send_quote,,duplicate-03,0,0,provisional-auto-generated
+<m0288.2b633b18@example.com>,former_holdout,duplicate_or_resolved,duplicate-03,Sales and Pre-Sales,MEDIUM,send_quote,,duplicate-03,1,0,provisional-auto-generated
+<m0296.7a732f35@example.com>,former_holdout,duplicate_or_resolved,duplicate_or_resolved-05,Service Outages and Maintenance,LOW,,,single-296,0,0,provisional-auto-generated
+<m0115.4c9a9f24@example.com>,former_holdout,conversation,conversation-10,,HIGH,,,thread-10,0,0,provisional-auto-generated
+<m0267.a542deb9@example.com>,dev,ambiguous,ambiguous-06,,LOW,,,single-267,0,1,provisional-auto-generated
+<m0165.8f5242d3@example.com>,former_holdout,hidden_critical,hidden_critical-07,Service Outages and Maintenance,CRITICAL,,,single-165,0,0,provisional-auto-generated
+<m0169.49f1137d@example.com>,former_holdout,hidden_critical,hidden_critical-09,Billing and Payments,CRITICAL,,,single-169,0,0,provisional-auto-generated
+<m0006.49bc473f@example.com>,dev,normal,normal-02,Billing and Payments,MEDIUM,send_invoice,,single-6,0,0,provisional-auto-generated
+<m0141.8eaa5841@example.com>,former_holdout,fake_urgent,fake_urgent-10,,LOW,,,single-141,0,0,provisional-auto-generated
+<m0124.faebcd19@example.com>,dev,fake_urgent,fake_urgent-01,,LOW,,,single-124,0,0,provisional-auto-generated
+<m0145.566a9ce7@example.com>,former_holdout,fake_urgent,fake_urgent-12,,LOW,,,single-145,0,0,provisional-auto-generated
+<m0127.d9af6e09@example.com>,dev,fake_urgent,fake_urgent-03,,LOW,,,single-127,0,0,provisional-auto-generated
+<m0245.99966612@example.com>,dev,commitment,commitment-02,,LOW,,,single-245,0,0,provisional-auto-generated
+<m0189.b6ca1127@example.com>,dev,deadline,deadline-04,Sales and Pre-Sales,HIGH,send_quote,2026-12-03T17:58:00+05:30,single-189,0,0,provisional-auto-generated
+<m0297.5c91f845@example.com>,former_holdout,duplicate_or_resolved,duplicate_or_resolved-06,Billing and Payments,LOW,,,single-297,0,0,provisional-auto-generated
+<m0134.765e6cb5@example.com>,former_holdout,fake_urgent,fake_urgent-06,,LOW,,,single-134,0,0,provisional-auto-generated
+<m0023.dea45c19@example.com>,dev,normal,normal-11,Technical Support,MEDIUM,restore_service,,single-23,0,0,provisional-auto-generated
+<m0173.47f53019@example.com>,former_holdout,hidden_critical,hidden_critical-11,Service Outages and Maintenance,CRITICAL,,,single-173,0,0,provisional-auto-generated
+<m0035.a3e05309@example.com>,former_holdout,normal,normal-17,General Inquiry,LOW,,,single-35,0,0,provisional-auto-generated
+<m0133.2a1f1b61@example.com>,former_holdout,fake_urgent,fake_urgent-06,,LOW,,,single-133,0,0,provisional-auto-generated
+<m0129.317304b5@example.com>,dev,fake_urgent,fake_urgent-04,,LOW,,,single-129,0,0,provisional-auto-generated
+<m0001.ef04e57d@example.com>,dev,normal,normal-00,Human Resources,LOW,,,single-1,0,0,provisional-auto-generated
+<m0260.e9366a85@example.com>,former_holdout,commitment,commitment-09,Billing and Payments,LOW,,,single-260,0,0,provisional-auto-generated
+<m0026.204e178c@example.com>,former_holdout,normal,normal-12,Human Resources,LOW,,,single-26,0,0,provisional-auto-generated
+<m0099.896490ab@example.com>,former_holdout,conversation,conversation-07,,HIGH,,,thread-07,0,0,provisional-auto-generated
+<m0142.dfa59722@example.com>,former_holdout,fake_urgent,fake_urgent-10,,LOW,,,single-142,0,0,provisional-auto-generated
+<m0186.4f2da233@example.com>,dev,deadline,deadline-02,Human Resources,MEDIUM,send_document,2026-12-07T23:59:00+05:30,single-186,0,0,provisional-auto-generated
+<m0257.f57a431e@example.com>,former_holdout,commitment,commitment-08,Procurement,LOW,,,single-257,0,0,provisional-auto-generated
+<m0011.a65bb1f2@example.com>,dev,normal,normal-05,General Inquiry,LOW,,,single-11,0,0,provisional-auto-generated
+<m0016.3810ae66@example.com>,dev,normal,normal-07,Procurement,MEDIUM,verify_vendor,,single-16,0,0,provisional-auto-generated
+<m0255.4d187b75@example.com>,former_holdout,commitment,commitment-07,,LOW,,,single-255,0,0,provisional-auto-generated
+<m0217.9be4f19f@example.com>,dev,multi_intent,multi_intent-03,,MEDIUM,replace_item;track_order,,single-217,0,0,provisional-auto-generated
+<m0030.9be71737@example.com>,former_holdout,normal,normal-14,Billing and Payments,MEDIUM,correct_billing,,single-30,0,0,provisional-auto-generated
+<m0280.42e4bf01@example.com>,former_holdout,ambiguous,ambiguous-19,,MEDIUM,,,single-280,0,1,provisional-auto-generated
+<m0180.11836c4f@example.com>,former_holdout,hidden_critical,hidden_critical-14,,CRITICAL,,,single-180,0,0,provisional-auto-generated
+<m0271.d5ba304c@example.com>,former_holdout,ambiguous,ambiguous-10,,LOW,,,single-271,0,1,provisional-auto-generated
+<m0150.90dbfad6@example.com>,former_holdout,fake_urgent,fake_urgent-14,,LOW,,,single-150,0,0,provisional-auto-generated
+<m0014.cdfc6ee0@example.com>,dev,normal,normal-06,Returns and Exchanges,MEDIUM,replace_item,,single-14,0,0,provisional-auto-generated
+<m0237.1c453357@example.com>,former_holdout,multi_intent,multi_intent-13,,MEDIUM,track_order;send_invoice,,single-237,0,0,provisional-auto-generated
+<m0044.c42cbc39@example.com>,former_holdout,normal,normal-21,Customer Service,MEDIUM,update_details,,single-44,0,0,provisional-auto-generated
+<m0160.a2224f96@example.com>,dev,hidden_critical,hidden_critical-04,,CRITICAL,,,single-160,0,0,provisional-auto-generated
+<m0170.b5cbe3f5@example.com>,former_holdout,hidden_critical,hidden_critical-09,Billing and Payments,CRITICAL,,,single-170,0,0,provisional-auto-generated
+<m0033.86e52753@example.com>,former_holdout,normal,normal-16,Sales and Pre-Sales,MEDIUM,schedule_meeting,,single-33,0,0,provisional-auto-generated
+<m0147.7bb3447b@example.com>,former_holdout,fake_urgent,fake_urgent-13,,LOW,,,single-147,0,0,provisional-auto-generated
+<m0162.f780ef2f@example.com>,dev,hidden_critical,hidden_critical-05,Service Outages and Maintenance,CRITICAL,,,single-162,0,0,provisional-auto-generated
+<m0242.62874624@example.com>,dev,commitment,commitment-00,,LOW,,,single-242,0,0,provisional-auto-generated
+<m0224.5fcd859e@example.com>,former_holdout,multi_intent,multi_intent-06,,MEDIUM,cancel_service;refund_payment,,single-224,0,0,provisional-auto-generated
+<m0003.93403fad@example.com>,dev,normal,normal-01,Human Resources,MEDIUM,approve_leave,,single-3,0,0,provisional-auto-generated
+<m0154.4499d0a6@example.com>,dev,hidden_critical,hidden_critical-01,Billing and Payments,CRITICAL,,,single-154,0,0,provisional-auto-generated
+<m0283.639c4c6c@example.com>,dev,duplicate_or_resolved,duplicate-01,Returns and Exchanges,MEDIUM,replace_item,,duplicate-01,0,0,provisional-auto-generated
+<m0284.f6ee137d@example.com>,dev,duplicate_or_resolved,duplicate-01,Returns and Exchanges,MEDIUM,replace_item,,duplicate-01,1,0,provisional-auto-generated
+<m0166.47419b48@example.com>,former_holdout,hidden_critical,hidden_critical-07,Service Outages and Maintenance,CRITICAL,,,single-166,0,0,provisional-auto-generated
+<m0050.6de299a1@example.com>,former_holdout,normal,normal-24,Sales and Pre-Sales,MEDIUM,send_quote,,single-50,0,0,provisional-auto-generated
+<m0149.af1d5a1a@example.com>,former_holdout,fake_urgent,fake_urgent-14,,LOW,,,single-149,0,0,provisional-auto-generated
+<m0193.f97c6c3c@example.com>,former_holdout,deadline,deadline-06,Billing and Payments,HIGH,send_invoice,2026-12-09T12:00:00+05:30,single-193,0,0,provisional-auto-generated
+<m0100.0217ea0e@example.com>,former_holdout,conversation,conversation-07,,HIGH,,,thread-07,0,0,provisional-auto-generated
+<m0226.309e47ba@example.com>,former_holdout,multi_intent,multi_intent-07,Procurement,MEDIUM,verify_vendor;process_payment,,single-226,0,0,provisional-auto-generated
+<m0223.467f358b@example.com>,former_holdout,multi_intent,multi_intent-06,,MEDIUM,cancel_service;refund_payment,,single-223,0,0,provisional-auto-generated
+<m0138.3ea6e5b2@example.com>,former_holdout,fake_urgent,fake_urgent-08,,LOW,,,single-138,0,0,provisional-auto-generated
+<m0174.3fead90a@example.com>,former_holdout,hidden_critical,hidden_critical-11,Service Outages and Maintenance,CRITICAL,,,single-174,0,0,provisional-auto-generated
+<m0298.5d75c03c@example.com>,former_holdout,duplicate_or_resolved,duplicate_or_resolved-07,Human Resources,LOW,,,single-298,0,0,provisional-auto-generated
+<m0206.f2dde1f5@example.com>,former_holdout,deadline,deadline-12,Billing and Payments,HIGH,process_payment,2026-12-08T23:59:00+05:30,single-206,0,0,provisional-auto-generated
+<m0187.e65fad87@example.com>,dev,deadline,deadline-03,IT Support,HIGH,install_software,2026-12-09T18:00:00+05:30,single-187,0,0,provisional-auto-generated
+<m0008.11df12d7@example.com>,dev,normal,normal-03,IT Support,MEDIUM,grant_access,,single-8,0,0,provisional-auto-generated
+<m0017.336749b5@example.com>,dev,normal,normal-08,Product Support,LOW,,,single-17,0,0,provisional-auto-generated
+<m0191.76c3e642@example.com>,dev,deadline,deadline-05,Billing and Payments,MEDIUM,process_payment,2026-12-14T23:59:00+05:30,single-191,0,0,provisional-auto-generated
+<m0252.396c357b@example.com>,former_holdout,commitment,commitment-05,Human Resources,LOW,,,single-252,0,0,provisional-auto-generated
+<m0156.fe2390f3@example.com>,dev,hidden_critical,hidden_critical-02,IT Support,CRITICAL,,,single-156,0,0,provisional-auto-generated
+<m0031.177d6e7e@example.com>,former_holdout,normal,normal-15,IT Support,MEDIUM,install_software,,single-31,0,0,provisional-auto-generated
+<m0027.6e191042@example.com>,former_holdout,normal,normal-13,Human Resources,MEDIUM,provide_hr_document,,single-27,0,0,provisional-auto-generated
+<m0227.c34e9baf@example.com>,former_holdout,multi_intent,multi_intent-08,,MEDIUM,restore_service;install_software,,single-227,0,0,provisional-auto-generated
+<m0171.7eccdaf4@example.com>,former_holdout,hidden_critical,hidden_critical-10,,CRITICAL,,,single-171,0,0,provisional-auto-generated
+<m0126.f6eab3a0@example.com>,dev,fake_urgent,fake_urgent-02,,LOW,,,single-126,0,0,provisional-auto-generated
+<m0248.941c23fa@example.com>,dev,commitment,commitment-03,Billing and Payments,LOW,,,single-248,0,0,provisional-auto-generated
+<m0292.75f1c654@example.com>,dev,duplicate_or_resolved,duplicate_or_resolved-01,Service Outages and Maintenance,LOW,,,single-292,0,0,provisional-auto-generated
+<m0032.ac8936bc@example.com>,former_holdout,normal,normal-15,IT Support,MEDIUM,install_software,,single-32,0,0,provisional-auto-generated
+<m0182.d90f74e9@example.com>,dev,deadline,deadline-00,Billing and Payments,HIGH,correct_billing,2026-12-11T17:00:00+05:30,single-182,0,0,provisional-auto-generated
+<m0152.ca5e151b@example.com>,dev,hidden_critical,hidden_critical-00,Service Outages and Maintenance,CRITICAL,,,single-152,0,0,provisional-auto-generated
+<m0261.0ba6fe09@example.com>,dev,ambiguous,ambiguous-00,,LOW,,,single-261,0,1,provisional-auto-generated
+<m0045.72ecf16e@example.com>,former_holdout,normal,normal-22,General Inquiry,LOW,,,single-45,0,0,provisional-auto-generated
+<m0295.f53f091e@example.com>,former_holdout,duplicate_or_resolved,duplicate_or_resolved-04,Technical Support,LOW,,,single-295,0,0,provisional-auto-generated
+<m0198.e7b33085@example.com>,former_holdout,deadline,deadline-08,Procurement,MEDIUM,review_document,2026-12-18T23:59:00+05:30,single-198,0,0,provisional-auto-generated
+<m0148.eb053fc4@example.com>,former_holdout,fake_urgent,fake_urgent-13,,LOW,,,single-148,0,0,provisional-auto-generated
+<m0048.09ce3cfb@example.com>,former_holdout,normal,normal-23,Technical Support,MEDIUM,restore_service,,single-48,0,0,provisional-auto-generated
+<m0159.60452909@example.com>,dev,hidden_critical,hidden_critical-04,,CRITICAL,,,single-159,0,0,provisional-auto-generated
+<m0266.2b2bf58c@example.com>,dev,ambiguous,ambiguous-05,,MEDIUM,,,single-266,0,1,provisional-auto-generated
+<m0264.0dec644c@example.com>,dev,ambiguous,ambiguous-03,,MEDIUM,,,single-264,0,1,provisional-auto-generated
+<m0216.966b62ea@example.com>,dev,multi_intent,multi_intent-02,Human Resources,MEDIUM,approve_leave;correct_payroll,,single-216,0,0,provisional-auto-generated
+<m0175.67213a70@example.com>,former_holdout,hidden_critical,hidden_critical-12,IT Support,CRITICAL,,,single-175,0,0,provisional-auto-generated
+<m0197.1f178f93@example.com>,former_holdout,deadline,deadline-08,Procurement,MEDIUM,review_document,2026-12-18T23:59:00+05:30,single-197,0,0,provisional-auto-generated
+<m0024.96bf10ab@example.com>,dev,normal,normal-11,Technical Support,MEDIUM,restore_service,,single-24,0,0,provisional-auto-generated
+<m0158.70b27304@example.com>,dev,hidden_critical,hidden_critical-03,IT Support,CRITICAL,,,single-158,0,0,provisional-auto-generated
+<m0238.0a190939@example.com>,former_holdout,multi_intent,multi_intent-13,,MEDIUM,track_order;send_invoice,,single-238,0,0,provisional-auto-generated
+<m0275.3772aa97@example.com>,former_holdout,ambiguous,ambiguous-14,,LOW,,,single-275,0,1,provisional-auto-generated
+<m0139.4d406f1b@example.com>,former_holdout,fake_urgent,fake_urgent-09,,LOW,,,single-139,0,0,provisional-auto-generated
+<m0300.d6c6d997@example.com>,former_holdout,duplicate_or_resolved,duplicate_or_resolved-09,Procurement,LOW,,,single-300,0,0,provisional-auto-generated
+<m0021.687a4850@example.com>,dev,normal,normal-10,Human Resources,LOW,,,single-21,0,0,provisional-auto-generated
+<m0047.597e6845@example.com>,former_holdout,normal,normal-23,Technical Support,MEDIUM,restore_service,,single-47,0,0,provisional-auto-generated
+<m0121.08150147@example.com>,dev,fake_urgent,fake_urgent-00,,LOW,,,single-121,0,0,provisional-auto-generated
+<m0019.1bbc91f7@example.com>,dev,normal,normal-09,Customer Service,LOW,,,single-19,0,0,provisional-auto-generated
+<m0146.f1f7d904@example.com>,former_holdout,fake_urgent,fake_urgent-12,,LOW,,,single-146,0,0,provisional-auto-generated
+<m0202.bcaff931@example.com>,former_holdout,deadline,deadline-10,Sales and Pre-Sales,HIGH,send_document,2026-12-12T18:58:00+05:30,single-202,0,0,provisional-auto-generated
+<m0222.39a0f145@example.com>,dev,multi_intent,multi_intent-05,IT Support,MEDIUM,install_software;grant_access,,single-222,0,0,provisional-auto-generated
+<m0059.58f0dd23@example.com>,former_holdout,normal,normal-29,Procurement,LOW,,,single-59,0,0,provisional-auto-generated
+<m0194.cd0254db@example.com>,former_holdout,deadline,deadline-06,Billing and Payments,HIGH,send_invoice,2026-12-14T12:00:00+05:30,single-194,0,0,provisional-auto-generated
+<m0015.3cb98350@example.com>,dev,normal,normal-07,Procurement,MEDIUM,verify_vendor,,single-15,0,0,provisional-auto-generated
+<m0018.aca5e2fd@example.com>,dev,normal,normal-08,Product Support,LOW,,,single-18,0,0,provisional-auto-generated
+<m0039.9d713084@example.com>,former_holdout,normal,normal-19,Procurement,MEDIUM,verify_vendor,,single-39,0,0,provisional-auto-generated
+<m0181.c0a0473a@example.com>,dev,deadline,deadline-00,Billing and Payments,HIGH,correct_billing,2026-12-15T17:00:00+05:30,single-181,0,0,provisional-auto-generated
+<m0246.23f47a55@example.com>,dev,commitment,commitment-02,,LOW,,,single-246,0,0,provisional-auto-generated
+<m0277.09fe4cdd@example.com>,former_holdout,ambiguous,ambiguous-16,,LOW,,,single-277,0,1,provisional-auto-generated
+<m0258.5200044b@example.com>,former_holdout,commitment,commitment-08,Procurement,LOW,,,single-258,0,0,provisional-auto-generated
+<m0220.d6441a9d@example.com>,dev,multi_intent,multi_intent-04,,MEDIUM,send_quote;schedule_meeting,,single-220,0,0,provisional-auto-generated
+<m0135.497ec6d1@example.com>,former_holdout,fake_urgent,fake_urgent-07,,LOW,,,single-135,0,0,provisional-auto-generated
+<m0276.97314c91@example.com>,former_holdout,ambiguous,ambiguous-15,,MEDIUM,,,single-276,0,1,provisional-auto-generated
+<m0285.a7fb1997@example.com>,former_holdout,duplicate_or_resolved,duplicate-02,IT Support,MEDIUM,install_software,,duplicate-02,0,0,provisional-auto-generated
+<m0132.899ac252@example.com>,dev,fake_urgent,fake_urgent-05,,LOW,,,single-132,0,0,provisional-auto-generated
+<m0286.85609e8a@example.com>,former_holdout,duplicate_or_resolved,duplicate-02,IT Support,MEDIUM,install_software,,duplicate-02,1,0,provisional-auto-generated
+<m0125.4588fc1b@example.com>,dev,fake_urgent,fake_urgent-02,,LOW,,,single-125,0,0,provisional-auto-generated
+<m0247.ac117bab@example.com>,dev,commitment,commitment-03,Billing and Payments,LOW,,,single-247,0,0,provisional-auto-generated
+<m0177.70f81dba@example.com>,former_holdout,hidden_critical,hidden_critical-13,Service Outages and Maintenance,CRITICAL,,,single-177,0,0,provisional-auto-generated
+<m0219.bdae8eff@example.com>,dev,multi_intent,multi_intent-04,,MEDIUM,send_quote;schedule_meeting,,single-219,0,0,provisional-auto-generated

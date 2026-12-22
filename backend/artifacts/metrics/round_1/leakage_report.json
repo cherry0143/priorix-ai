@@ -1,0 +1,185 @@
+{
+  "generated_at": "2026-12-22T08:41:31+00:00",
+  "audit_status": "PASS",
+  "scope": "PASS means only that the listed checks passed. It is not proof that no leakage exists.",
+  "failed_mandatory_checks": [],
+  "verified_checks": [
+    {
+      "check": "feature_allowlist",
+      "status": "PASS",
+      "mandatory": true,
+      "allowlist": [
+        "subject",
+        "body"
+      ],
+      "stored_feature_columns": [
+        "record_id",
+        "subject",
+        "body"
+      ]
+    },
+    {
+      "check": "forbidden_features_rejected",
+      "status": "PASS",
+      "mandatory": true,
+      "tested": [
+        "answer",
+        "queue",
+        "priority",
+        "type",
+        "language",
+        "version",
+        "category",
+        "department",
+        "resolution",
+        "status",
+        "human_label",
+        "explanation",
+        "tag_1",
+        "tag_2",
+        "tag_3",
+        "tag_4",
+        "tag_5",
+        "tag_6",
+        "tag_7",
+        "tag_8"
+      ],
+      "accepted": []
+    },
+    {
+      "check": "labels_stored_separately",
+      "status": "PASS",
+      "mandatory": true,
+      "label_columns": [
+        "record_id",
+        "queue",
+        "priority"
+      ]
+    },
+    {
+      "check": "every_record_in_exactly_one_split",
+      "status": "PASS",
+      "mandatory": true,
+      "records": 16337
+    },
+    {
+      "check": "exact_text_overlap",
+      "status": "PASS",
+      "mandatory": true,
+      "crossing_groups": 0,
+      "groups": 16337
+    },
+    {
+      "check": "duplicate_cluster_overlap",
+      "status": "PASS",
+      "mandatory": true,
+      "crossing_groups": 0,
+      "groups": 11413
+    },
+    {
+      "check": "template_overlap",
+      "status": "PASS",
+      "mandatory": true,
+      "crossing_groups": 0,
+      "groups": 13059
+    },
+    {
+      "check": "combined_group_overlap",
+      "status": "PASS",
+      "mandatory": true,
+      "crossing_groups": 0,
+      "groups": 7016
+    },
+    {
+      "check": "recomputed_model_text_overlap",
+      "status": "PASS",
+      "mandatory": true,
+      "crossing": 0
+    },
+    {
+      "check": "recomputed_near_duplicate_overlap",
+      "status": "PASS",
+      "mandatory": true,
+      "crossing_pairs": 0,
+      "related_pairs": 4742
+    },
+    {
+      "check": "classifier_vocabulary_isolation",
+      "status": "PASS",
+      "mandatory": true,
+      "held_out_only_terms": 10376,
+      "leaked_terms": 0
+    },
+    {
+      "check": "classifier_idf_matches_training_only_fit",
+      "status": "PASS",
+      "mandatory": true,
+      "vocabulary_size": 30000
+    },
+    {
+      "check": "priority_vocabulary_isolation",
+      "status": "PASS",
+      "mandatory": true,
+      "held_out_only_terms": 10376,
+      "leaked_terms": 0
+    },
+    {
+      "check": "priority_idf_matches_training_only_fit",
+      "status": "PASS",
+      "mandatory": true,
+      "vocabulary_size": 30000
+    }
+  ],
+  "not_verifiable_checks": [
+    {
+      "check": "conversation_overlap_public_dataset",
+      "status": "NOT_VERIFIABLE",
+      "mandatory": false,
+      "reason": "Dataset has no conversation or customer identifiers; near-duplicate, template and paraphrase groups are the only available proxy."
+    },
+    {
+      "check": "chronological_split_public_dataset",
+      "status": "NOT_VERIFIABLE",
+      "mandatory": false,
+      "reason": "Dataset has no timestamps."
+    },
+    {
+      "check": "undetected_paraphrases",
+      "status": "NOT_VERIFIABLE",
+      "mandatory": false,
+      "reason": "Loose LLM paraphrases below the similarity thresholds cannot be identified because the dataset does not publish generation lineage."
+    }
+  ],
+  "dataset": "real",
+  "feature_allowlist": [
+    "subject",
+    "body"
+  ],
+  "models_audited": [
+    "classifier",
+    "priority"
+  ],
+  "duplicate_counts": {
+    "exact_duplicates_removed": 1,
+    "conflicting_label_records_quarantined": 0,
+    "near_duplicate_pairs": 6347,
+    "template_pairs": 3976,
+    "groups_with_multiple_records": 3747,
+    "records_in_multi_record_groups": 13068
+  },
+  "split_hashes": {
+    "train": {
+      "count": 13258,
+      "sha256": "7c1c0f0e6134401e148ae51b3bc55ba2bc477aa9687114e26536157c95c1d039"
+    },
+    "validation": {
+      "count": 1545,
+      "sha256": "13305e24de3b355eaa18aedb5559ef293e7a0ba46113cd7e49d21458718acaa9"
+    },
+    "test": {
+      "count": 1534,
+      "sha256": "bb364dffa835230f0e3f90c7a70154f53be35c794afdba1f921d49356915f2fd"
+    }
+  },
+  "temporal_checks": "Enforced at inference time and covered by tests/leakage/test_temporal.py; the public dataset itself has no timestamps."
+}

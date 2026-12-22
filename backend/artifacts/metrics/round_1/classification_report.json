@@ -1,0 +1,97 @@
+{
+  "generated_at": "2026-12-22T08:41:31+00:00",
+  "trained_on_real_dataset": true,
+  "model_version": "classifier-20261222T083852-db9c831e",
+  "split": "test (group-isolated, never used for fitting or selection)",
+  "samples": 1534,
+  "accuracy": 0.4198,
+  "macro_precision": 0.3058,
+  "macro_recall": 0.2733,
+  "macro_f1": 0.2615,
+  "weighted_f1": 0.3549,
+  "per_class": {
+    "Billing and Payments": {
+      "precision": 0.7748,
+      "recall": 0.7548,
+      "f1": 0.7647,
+      "support": 155
+    },
+    "Customer Service": {
+      "precision": 0.25,
+      "recall": 0.1658,
+      "f1": 0.1994,
+      "support": 199
+    },
+    "General Inquiry": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 22
+    },
+    "Human Resources": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 43
+    },
+    "IT Support": {
+      "precision": 0.0968,
+      "recall": 0.0163,
+      "f1": 0.0279,
+      "support": 184
+    },
+    "Product Support": {
+      "precision": 0.3317,
+      "recall": 0.2284,
+      "f1": 0.2705,
+      "support": 289
+    },
+    "Returns and Exchanges": {
+      "precision": 0.5,
+      "recall": 0.0656,
+      "f1": 0.1159,
+      "support": 61
+    },
+    "Sales and Pre-Sales": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 44
+    },
+    "Service Outages and Maintenance": {
+      "precision": 0.7077,
+      "recall": 0.7077,
+      "f1": 0.7077,
+      "support": 65
+    },
+    "Technical Support": {
+      "precision": 0.3968,
+      "recall": 0.7945,
+      "f1": 0.5293,
+      "support": 472
+    }
+  },
+  "definitions": "accuracy = correct / samples; macro averages cover classes with support > 0",
+  "accuracy_95pct_interval": [
+    0.395,
+    0.4427
+  ],
+  "majority_class_accuracy": 0.3077,
+  "review_policy": {
+    "min_probability": 0.4,
+    "min_margin": 0.0,
+    "share_accepted": 0.307,
+    "accuracy_when_accepted": 0.6221,
+    "accuracy_when_sent_to_review": 0.3302
+  },
+  "latency": {
+    "single_email_ms_median": 0.379,
+    "single_email_ms_p95": 0.414,
+    "runs": 200
+  },
+  "routing_accuracy": {
+    "value": 0.5469,
+    "denominator": 1534,
+    "definition": "default department of predicted queue equals that of true queue"
+  }
+}
