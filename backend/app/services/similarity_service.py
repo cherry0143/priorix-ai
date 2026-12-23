@@ -30,6 +30,12 @@ class SimilarityIndex:
         self._times = np.empty(0, dtype=np.float64)
         self._matrix = np.empty((0, 0), dtype=np.float32)
 
+    def rebuild(self, session: Session) -> None:
+        """Start again after emails were deleted: the database may reuse their ids."""
+        with self._lock:
+            self._last_id = self._count = 0
+        self.refresh(session)
+
     def refresh(self, session: Session) -> None:
         """Append emails committed since the last call, for all users. Call only after a commit."""
         with self._lock:

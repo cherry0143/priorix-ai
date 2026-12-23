@@ -5,6 +5,8 @@ __pycache__/
 .coverage
 htmlcov/
 .env
+.env.online
+gmail-token.key
 *.db
 *.db-shm
 *.db-wal

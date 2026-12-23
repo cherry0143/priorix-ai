@@ -14,6 +14,7 @@ import { dailyVolume, firstDeadline, pendingWorkflows, prioritySlices } from "@/
 import { formatNumber, formatPercent, plural } from "@/lib/formatters";
 import { cn } from "@/lib/utils";
 import type { Dashboard } from "@/types/api";
+import { ConnectGmailOffer } from "../gmail/gmail-card";
 
 function Metric({ label, value, note, to, alert }: { label: string; value: number; note: string; to: string; alert?: boolean }) {
   return (
@@ -88,7 +89,7 @@ export default function DashboardPage() {
         actions={<Button loading={dashboard.isFetching} onClick={() => void client.invalidateQueries({ predicate: (q) => ["dashboard", "emails"].includes(String(q.queryKey[0])) })}>{!dashboard.isFetching && <RefreshCw />}Refresh</Button>} />
       {dashboard.isPending ? <div className="space-y-3" role="status" aria-label="Loading dashboard"><Skeleton className="h-21 rounded-card" /><div className="grid gap-3 lg:grid-cols-[1fr_19rem]"><Card><RowsSkeleton rows={8} /></Card><Skeleton className="h-96 rounded-card" /></div></div>
         :  dashboard.isError ? <Card><ErrorState error={dashboard.error} onRetry={() => void dashboard.refetch()} /></Card>
-          : dashboard.data.total_emails === 0 ? <Card><EmptyState icon={Inbox} title="No emails yet" action={<div className="flex gap-2"><Button onClick={() => setImporting(true)}><Upload />Import CSV</Button><Button asChild variant="primary"><Link to="/analyze">Analyze an email</Link></Button></div>}>Import a CSV file or analyze a single email to fill this overview.</EmptyState></Card>
+          : dashboard.data.total_emails === 0 ? <Card><EmptyState icon={Inbox} title="No emails yet" action={<div className="flex flex-wrap justify-center gap-2"><ConnectGmailOffer /><Button onClick={() => setImporting(true)}><Upload />Import CSV</Button><Button asChild variant="primary"><Link to="/analyze">Analyze an email</Link></Button></div>}>Import a CSV file or analyze a single email to fill this overview.</EmptyState></Card>
             : <Content data={dashboard.data} />}
       <CsvUploadDialog open={importing} onOpenChange={setImporting} />
     </>

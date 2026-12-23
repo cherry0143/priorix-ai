@@ -61,7 +61,7 @@ def test_old_data_moves_to_the_demo_account_and_a_copy_is_kept(tmp_path):
         first, second = session.scalars(select(Email).order_by(Email.id))
         assert second.duplicate_of_id == first.id and first.entities[0].original_value == "Asha" and first.conversation.owner_id == demo.id
         assert session.get(SimulationState, demo.id).simulated_time.day == 15
-    (copy,) = tmp_path.glob("old-before-0002-*.db")
+    (copy,) = tmp_path.glob("old-before-0004-*.db")
     with sqlite3.connect(copy) as saved:
         assert saved.execute("SELECT count(*) FROM emails").fetchone() == (2,)
         assert "owner_id" not in {row[1] for row in saved.execute("PRAGMA table_info(emails)")}

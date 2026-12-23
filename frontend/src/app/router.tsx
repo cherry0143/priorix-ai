@@ -15,10 +15,10 @@ const NotFound = () => <EmptyState icon={FileQuestion} title="Page not found" ac
 const page = (path: string, handle: RouteHandle, load: () => Promise<{ default: ComponentType }>): RouteObject => ({
   path, handle, errorElement: <RouteError />, hydrateFallbackElement: <PageLoader />, lazy: async () => ({ Component: (await load()).default }),
 });
-const accountPage = (path: string, name: "LoginPage" | "SignupPage"): RouteObject => ({
-  path, errorElement: <RouteError />, hydrateFallbackElement: <PageLoader />, lazy: async () => ({ Component: (await import("@/features/account/account-pages"))[name] }),
+const accountPage = (path: string): RouteObject => ({
+  path, errorElement: <RouteError />, hydrateFallbackElement: <PageLoader />, lazy: async () => ({ Component: (await import("@/features/account/account-pages")).AccountPage }),
 });
-export const routes: RouteObject[] = [accountPage("/login", "LoginPage"), accountPage("/signup", "SignupPage"), {
+export const routes: RouteObject[] = [accountPage("/login"), accountPage("/signup"), {
   element: <RequireUser />, hydrateFallbackElement: <PageLoader />,
   children: [
     page("/", { title: "Overview" }, () => import("@/features/dashboard/dashboard-page")),
@@ -30,6 +30,7 @@ export const routes: RouteObject[] = [accountPage("/login", "LoginPage"), accoun
     page("/analytics", { title: "Model Analytics" }, () => import("@/features/analytics/analytics-page")),
     page("/simulator", { title: "Time Simulator" }, () => import("@/features/simulation/simulation-page")),
     page("/categories", { title: "Categories" }, () => import("@/features/categories/categories-page")),
+    page("/account", { title: "Account security" }, () => import("@/features/account/security-page")),
     page("/settings", { title: "Settings" }, () => import("@/features/settings/settings-page")),
     { path: "*", handle: { title: "Not found" }, element: <NotFound /> },
   ],

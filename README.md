@@ -37,7 +37,8 @@ It found 6 of 15 hidden critical emails, so it must not be used as an emergency 
 
 ## Limits
 
-Each person signs in and sees only their own emails and tasks. Open the app and create the first account before you share a link: that account becomes the administrator, and sign-up then closes.
+Each person signs in with a password or Google, optionally with two-step verification, and sees only their own emails and tasks. Open the app and create the first account before you share a link: that account becomes the administrator, and sign-up then closes.
+Your own Gmail inbox can be connected, read-only: see [Connect Gmail](backend/README.md#connect-gmail).
 Served over plain HTTP on one computer, so it is still a demonstration and not a hardened deployment. All demo emails are fictional.
 
 ## Data

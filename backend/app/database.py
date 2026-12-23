@@ -11,9 +11,11 @@ from alembic import command
 from alembic.config import Config
 from alembic.runtime.migration import MigrationContext
 from alembic.script import ScriptDirectory
-from sqlalchemy import DateTime, Engine, ForeignKey, create_engine, event, inspect, select
+from sqlalchemy import DateTime, Engine, ForeignKey, String, create_engine, event, inspect, select
+from sqlalchemy.ext.compiler import compiles
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, sessionmaker, with_loader_criteria
 from sqlalchemy.pool import StaticPool
+from sqlalchemy.sql.functions import FunctionElement
 from sqlalchemy.types import TypeDecorator
 
 
@@ -48,8 +50,33 @@ class UTCDateTime(TypeDecorator):
         return None if value is None else value.replace(tzinfo=timezone.utc)
 
 
+class utc_text(FunctionElement):  # noqa: N801  (used like an SQL function)
+    """An ISO 8601 text as `YYYY-MM-DD HH:MM:SS` in UTC, so that moments compare correctly as text."""
+
+    type = String()
+    inherit_cache = True
+
+
+@compiles(utc_text)
+def _utc_text_sqlite(element, compiler, **kw) -> str:
+    return f"datetime({compiler.process(element.clauses, **kw)})"
+
+
+@compiles(utc_text, "postgresql")
+def _utc_text_postgres(element, compiler, **kw) -> str:
+    return f"to_char(CAST({compiler.process(element.clauses, **kw)} AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE 'UTC', 'YYYY-MM-DD HH24:MI:SS')"
+
+
 def build_engine(url: str) -> Engine:
+    """SQLite, or Postgres from a plain `postgresql://` address such as Neon gives."""
     kwargs: dict = {}
+    for prefix in ("postgres://", "postgresql://"):
+        if url.startswith(prefix):
+            url = "postgresql+psycopg://" + url.removeprefix(prefix)
+    if url.startswith("postgresql"):
+        # A hosted database closes idle connections, so each is checked before use. Its connection pooler
+        # hands every transaction to another server process, which rules out prepared statements.
+        kwargs |= {"pool_pre_ping": True, "pool_recycle": 280, "pool_size": 5, "max_overflow": 5, "connect_args": {"prepare_threshold": None}}
     if url.startswith("sqlite"):
         kwargs["connect_args"] = {"check_same_thread": False, "timeout": 30}
         if url in ("sqlite://", "sqlite:///:memory:"):

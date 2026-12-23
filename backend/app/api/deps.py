@@ -14,6 +14,8 @@ from app.repositories import email_repository
 from app.services import accounts
 
 SESSION_COOKIE = "priorix_session"
+PENDING_COOKIE = "priorix_pending"  # password accepted, second step still missing
+GOOGLE_COOKIE = "priorix_google"  # ties Google's answer to the browser that asked
 
 
 def get_container(request: Request) -> Container:

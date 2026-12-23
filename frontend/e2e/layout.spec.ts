@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "./helpers";
 
-const PAGES = ["/", "/inbox", "/inbox?view=split", "/inbox/94", "/conversations", "/workflows", "/workflows?view=board", "/analyze", "/analytics", "/simulator", "/categories", "/settings"];
+const PAGES = ["/", "/inbox", "/inbox?view=split", "/inbox/94", "/conversations", "/workflows", "/workflows?view=board", "/analyze", "/analytics", "/simulator", "/categories", "/settings", "/account"];
 const SIZES = [[1920, 1080], [1440, 900], [1366, 768], [1280, 720], [1024, 768], [768, 1024], [390, 844]] as const;
 
 for (const [width, height] of SIZES) test(`no page scrolls sideways at ${width}x${height}`, async ({ page }) => {

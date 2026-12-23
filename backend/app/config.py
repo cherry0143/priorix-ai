@@ -57,6 +57,20 @@ class Settings(BaseSettings):
     allow_signup: bool = False
     session_days: int = Field(14, ge=1, le=90)
 
+    # A public demo: nobody can create an account or connect Google, not even the first visitor.
+    demo_only: bool = False
+    # From the Google Cloud console. Gmail can be connected only when both are set.
+    google_client_id: str = ""
+    google_client_secret: str = ""
+    # Must be listed, exactly like this, under the OAuth client's authorized redirect URIs.
+    google_redirect_uri: str = "http://localhost:8000/api/v1/gmail/callback"
+    # Where the browser returns to afterwards.
+    frontend_url: str = "http://localhost:5173"
+    token_key_file: Path = BACKEND_ROOT / "gmail-token.key"
+    gmail_first_days: int = Field(30, ge=1, le=365)
+    gmail_first_messages: int = Field(500, ge=1, le=5000)
+    gmail_sync_minutes: float = Field(5, ge=1)
+
     max_request_bytes: int = 12 * 1024 * 1024
     max_upload_bytes: int = 10 * 1024 * 1024
     max_upload_rows: int = 5000

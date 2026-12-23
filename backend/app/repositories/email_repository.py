@@ -8,6 +8,7 @@ from typing import Literal
 from sqlalchemy import Select, func, or_, select
 from sqlalchemy.orm import Session, selectinload
 
+from app.database import utc_text
 from app.models import ConversationEvent, Email, Feedback, Prediction, Workflow
 
 DeadlineStatus = Literal["overdue", "approaching"]
@@ -24,7 +25,7 @@ def scored_deadline():
     """SQL text of the deadline the priority engine used for an email, or NULL. Dates it set aside,
     as in advertisements and resolved cases, are not returned."""
     path = ("factors", "deadline", "evidence", 0, "deadline")
-    return (select(func.datetime(Prediction.priority_details[path].as_string())).where(Prediction.email_id == Email.id)
+    return (select(utc_text(Prediction.priority_details[path].as_string())).where(Prediction.email_id == Email.id)
             .order_by(Prediction.id.desc()).limit(1).correlate(Email).scalar_subquery())
 
 

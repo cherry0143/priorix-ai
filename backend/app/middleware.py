@@ -91,3 +91,20 @@ class SameSiteWrites:
             if site == b"cross-site" or (site == b"same-site" and origin not in self.origins):
                 return await _reject(send, 403, "cross_site", "This change was sent from another website")
         await self.app(scope, receive, send)
+
+
+class SafeHeaders:
+    """Personal answers are not cached, guessed to be another type, or shown inside other pages."""
+
+    HEADERS = [(b"cache-control", b"no-store"), (b"x-content-type-options", b"nosniff"), (b"x-frame-options", b"DENY"), (b"referrer-policy", b"no-referrer")]
+
+    def __init__(self, app: ASGIApp):
+        self.app = app
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        async def with_headers(message: Message) -> None:
+            if message["type"] == "http.response.start":
+                message = {**message, "headers": [*message.get("headers", []), *self.HEADERS]}
+            await send(message)
+
+        await self.app(scope, receive, with_headers if scope["type"] == "http" else send)

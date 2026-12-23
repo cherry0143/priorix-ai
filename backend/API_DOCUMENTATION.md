@@ -18,12 +18,12 @@ Runnable requests are in [postman_collection.json](postman_collection.json).
 | Status | Codes |
 |---|---|
 | 401 | `not_signed_in`, `invalid_credentials` |
-| 403 | `local_only`, `forbidden` (administrator only, or sign-up closed), `cross_site` |
+| 403 | `confirm_identity` (current password needed), `local_only`, `forbidden` (administrator only, or sign-up closed), `cross_site` |
 | 404 | `not_found` |
 | 409 | `conflict` (invalid state change, duplicate category, recalculation during a simulation) |
 | 413 | `payload_too_large` |
 | 422 | `validation_error`, `invalid_input` |
-| 429 | `too_many_attempts` (5 sign-in attempts per account in 15 minutes) |
+| 429 | `too_many_attempts` (5 wrong passwords or codes per account in 15 minutes) |
 | 500 | `internal_error`, `database_error` |
 | 503 | `service_unavailable` (a model or report is missing) |
 
@@ -36,8 +36,24 @@ Everything except `/health`, `/ready` and `/api/v1/auth/*` needs the `priorix_se
 | `GET /api/v1/auth/session` | The signed-in user or `null`, and whether sign-up is open |
 | `POST /api/v1/auth/signup` | `{"email", "password"}`; 10 to 128 characters. The first account is the administrator |
 | `POST /api/v1/auth/login`, `POST /api/v1/auth/logout` | Sign in, sign out |
+| `POST /api/v1/auth/second-step` | `{"code"}`, when signing in answered `second_step: true` |
+| `POST /api/v1/auth/google/start` | `{"link": false}`; returns `{"url"}`, Google's page. Google answers at the Gmail callback |
+| `GET /api/v1/auth/security` | Sign-in methods and signed-in browsers |
+| `POST /api/v1/auth/password`, `/google/unlink` | Change the password, unlink Google |
+| `POST /api/v1/auth/two-step/setup`, `/enable`, `/recovery-codes`, `/disable` | Two-step verification |
+| `POST /api/v1/auth/sessions/revoke` | `{"id"}` signs out one browser; `{}` all others |
 
 Categories and workflow rules are shared; only the administrator can change them. With curl, use `-c cookies.txt` when signing in and `-b cookies.txt` afterwards.
+
+## Gmail
+
+| Method and path | Purpose |
+|---|---|
+| `GET /api/v1/gmail` | Connection, progress and last problem |
+| `POST /api/v1/gmail/connect` | Returns `{"url"}`, Google's permission page |
+| `GET /api/v1/gmail/callback` | Google sends the browser here; redirects to the app with `gmail=connected` or `gmail_error=<code>` |
+| `POST /api/v1/gmail/sync` | 202; imports new mail in the background |
+| `POST /api/v1/gmail/disconnect` | `{"delete_emails": false}` |
 
 ## Endpoints
 

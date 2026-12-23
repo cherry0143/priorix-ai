@@ -16,6 +16,7 @@ import { exportEmails } from "@/services/emails";
 import { EmailReader } from "../email-review/email-reader";
 import { mainReason } from "../email-review/decision-strip";
 import { earning, FactorRows, ScoreTrack } from "../email-review/score-build";
+import { ConnectGmailOffer } from "../gmail/gmail-card";
 import { CsvUploadDialog } from "./csv-upload-dialog";
 import { EmailCards, EmailTable } from "./email-table";
 import { FilterBar } from "./filter-bar";
@@ -79,7 +80,7 @@ export default function InboxPage() {
       <Card className="overflow-clip">
         <div className="border-b px-4 py-2.5"><FilterBar params={params} onChange={change} /></div>
         {list.isPending ? <RowsSkeleton rows={12} /> : list.isError && !list.data ? <ErrorState error={list.error} onRetry={() => void list.refetch()} />
-          : !rows.length ? (filtered ? <EmptyState icon={SearchX} title="No emails match these filters" action={<Button onClick={() => setParams({})}>Clear all filters</Button>}>Try fewer filters or a different search.</EmptyState> : <EmptyState icon={Inbox} title="No emails yet" action={<Button variant="primary" onClick={() => setImporting(true)}><Upload />Import CSV</Button>}>Import a CSV file to start.</EmptyState>)
+          : !rows.length ? (filtered ? <EmptyState icon={SearchX} title="No emails match these filters" action={<Button onClick={() => setParams({})}>Clear all filters</Button>}>Try fewer filters or a different search.</EmptyState> : <EmptyState icon={Inbox} title="No emails yet" action={<div className="flex flex-wrap justify-center gap-2"><ConnectGmailOffer /><Button onClick={() => setImporting(true)}><Upload />Import CSV</Button></div>}>Emails appear here as soon as they are imported.</EmptyState>)
             : <div className={cn("transition-opacity", list.isPlaceholderData && "opacity-60")} aria-busy={list.isPlaceholderData}>
               {split ? <div className="grid grid-cols-1 lg:grid-cols-[22rem_1fr]"><div className="thin-scroll min-w-0 lg:sticky lg:top-14 lg:max-h-[calc(100dvh-3.5rem)] lg:overflow-y-auto lg:border-r"><EmailCards rows={rows} active={rows.findIndex((r) => r.id === selected)} link={link} onActive={() => {}} onOpen={select} /></div><div className="hidden min-w-0 lg:block">{selected && <Preview key={selected} id={selected} link={link(selected)} />}</div></div>
                 : <><div className="hidden md:block">{table}</div><div className="md:hidden"><EmailCards rows={rows} active={-1} link={link} onActive={() => {}} onOpen={open} /></div></>}

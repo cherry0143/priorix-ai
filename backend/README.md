@@ -122,16 +122,64 @@ More examples: [API_DOCUMENTATION.md](API_DOCUMENTATION.md) and [postman_collect
 - Each user has their own emails, conversations, tasks, corrections and simulated time. Categories and routing rules are shared, and only the administrator changes them.
 - `python -m scripts.set_password you@example.com` sets or resets a password and signs that account out everywhere.
 - The demo emails belong to `demo@priorix.local`, which cannot sign in until you set its password that way. `seed_database --owner you@example.com` loads them into another account.
+- **Google sign-in** uses the same Google client and redirect address as Gmail, so it needs no extra setup. An account made with a password is linked once its address is confirmed: by connecting Gmail, or with **Link Google** under Account security.
+- **Two-step verification** works with any authenticator app and gives 10 one-time recovery codes. Lost both: `python -m scripts.set_password you@example.com --turn-off-two-step`.
+- **Forgotten password:** sign in with Google, then set a new one under Account security within 10 minutes. Without Google, use the command above.
+- Sensitive changes ask for the password again and sign out other browsers. Account security lists every signed-in browser.
+- After 5 wrong passwords or codes, an account pauses for 15 minutes. The pause and unfinished sign-ins are kept in memory, so run one server process.
 - Passwords are stored as Argon2 hashes and sign-in cookies as SHA-256 hashes. `app/database.py` limits every query to the signed-in user.
 
-The schema is versioned in `app/migrations`. When the server starts on an older database it first saves a copy beside it (`priorix-before-0002-….db`), then upgrades it completely or not at all.
+The schema is versioned in `app/migrations`. When the server starts on an older database it first saves a copy beside it (`priorix-before-….db`), then upgrades it completely or not at all.
 Stop the running server before starting a newer one. To go back, stop the server and put the copy in place of `priorix.db`, removing the `-shm` and `-wal` files.
+
+## Online demo database (Neon)
+
+SQLite stays the default on your own computer. Any Postgres works as well: set `PRIORIX_DATABASE_URL=postgresql://...`.
+
+For a public demo with the 300 fictional emails:
+
+1. Create `backend/.env.online` with one line: `PRIORIX_DATABASE_URL=postgresql://...` (in Neon: **Connect**, choose the branch, copy the address). Git ignores this file.
+2. `python -m scripts.setup_online_demo --check` looks at the database and changes nothing.
+3. `python -m scripts.setup_online_demo` loads the demo and asks for the visitors' password. Run it again to return the demo to its first state.
+
+The script never reads `priorix.db`, and stops if the database holds other tables or real accounts. Run the public server with `PRIORIX_DEMO_ONLY=true`:
+then nobody can create an account or connect Google.
+
+## Connect Gmail
+
+Each user can connect the Gmail account with the address they signed in with. Access is read-only. The demo account cannot be connected.
+
+One-time setup in the [Google Cloud console](https://console.cloud.google.com):
+
+1. Create a project. Under **APIs & Services > Library**, enable the **Gmail API**.
+2. Open **Google Auth Platform** and choose **Get started**. Give an app name and your email address. For **Audience** choose **External**.
+3. Under **Audience > Test users**, add every Gmail address that will connect, your own included.
+4. Under **Data access**, add the scope `https://www.googleapis.com/auth/gmail.readonly`.
+5. Under **Clients**, create a client of type **Web application** with this authorized redirect URI, exactly:
+   `http://localhost:8000/api/v1/gmail/callback`
+6. Put the client ID and secret in `backend/.env`, then restart the backend:
+
+```
+PRIORIX_GOOGLE_CLIENT_ID=...
+PRIORIX_GOOGLE_CLIENT_SECRET=...
+PRIORIX_ALLOW_SIGNUP=true
+```
+
+The last line lets more than one person create an account. In the app, open **Settings > Gmail > Connect Gmail**. Google warns that the app is not verified, which is expected for your own test app.
+
+- While the Google app is in testing, at most 100 listed people can connect, and Google ends each connection after 7 days. Settings then shows **Connect again**.
+- The first import takes the inbox of the last 30 days, up to 500 emails. New mail is then imported every 5 minutes while the backend runs, or with **Sync now**.
+- Attachments are not downloaded. Long messages are cut at 50,000 characters.
+- Access tokens and authenticator keys are encrypted with `gmail-token.key`, created beside this file. Do not share or commit it, and keep it with your database backups. Without it everyone has to connect Gmail again, and use a recovery code to sign in.
+- **Disconnect** ends the permission at Google, and deletes the imported emails here if you ask it to.
+- Connecting works at `localhost`. For a tunnel, set `PRIORIX_GOOGLE_REDIRECT_URI` and `PRIORIX_FRONTEND_URL` to its address and add that redirect URI at Google.
 
 ## Test
 
 ```bash
 python -m pytest
 python -m pytest --cov=app --cov=training
+PRIORIX_TEST_POSTGRES=postgresql://... python -m pytest   # the same tests on Postgres
 python -m scripts.smoke_test --email you@example.com   # needs a running server and the administrator's password
 ```
 
@@ -184,7 +232,7 @@ Speed on an Apple Silicon laptop with 16 GB: 300 emails uploaded and analysed in
 - Category accuracy is modest, and about four in five demo emails are flagged for review.
 - The training data is synthetic IT support mail; organisational email differs from it.
 - Demo labels are provisional and need independent human annotation.
-- English only. No password reset by email. SQLite allows one writer at a time.
+- English only. No emails are sent, so there is no password reset by email. SQLite allows one writer at a time.
 - The optional external LLM integration was not built.
 
 ## Dependency versions

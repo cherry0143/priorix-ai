@@ -4,6 +4,7 @@ import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { Link, Outlet, ScrollRestoration, useLocation, useMatches } from "react-router";
 import { toast } from "sonner";
 import { useResetSimulation, useSimulationStatus } from "@/hooks/queries";
+import { useGmailRefresh } from "@/hooks/gmail";
 import { useApplyTheme, useDatePreferences, usePreferences } from "@/hooks/use-preferences";
 import { formatDateTime } from "@/lib/date-utils";
 import { formatHours } from "@/lib/formatters";
@@ -38,7 +39,7 @@ function DocumentTitle() {
 }
 
 export function AppShell() {
-  useApplyTheme();
+  useApplyTheme(); useGmailRefresh();
   const [title, setTitle] = useState<HTMLElement | null>(null), [actions, setActions] = useState<HTMLElement | null>(null);
   const slots = useMemo(() => ({ title, actions }), [title, actions]);
   const collapsed = usePreferences((s) => s.sidebarCollapsed); const [palette, setPalette] = useState(false), [drawer, setDrawer] = useState(false);

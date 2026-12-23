@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import os
 import re
+import uuid
 import zlib
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
@@ -72,9 +73,25 @@ def extractor():
 
 
 @pytest.fixture
-def settings(tmp_path, fixture_run):
-    return Settings(_env_file=None, database_url=f"sqlite:///{tmp_path / 'test.db'}", artifacts_dir=fixture_run / "artifacts",
-                    embedding_model="test-bag-of-words", local_only=False, log_level="CRITICAL")
+def database_url(tmp_path):
+    """SQLite by default. With PRIORIX_TEST_POSTGRES set, an empty schema of that server for each test."""
+    server = os.environ.get("PRIORIX_TEST_POSTGRES")
+    if not server:
+        yield f"sqlite:///{tmp_path / 'test.db'}"
+        return
+    import psycopg
+
+    schema = f"t_{uuid.uuid4().hex[:12]}"
+    with psycopg.connect(server, autocommit=True) as admin:
+        admin.execute(f"CREATE SCHEMA {schema}")
+        yield f"{server}{'&' if '?' in server else '?'}options=-csearch_path%3D{schema}"
+        admin.execute(f"DROP SCHEMA {schema} CASCADE")
+
+
+@pytest.fixture
+def settings(tmp_path, database_url, fixture_run):
+    return Settings(_env_file=None, database_url=database_url, artifacts_dir=fixture_run / "artifacts",
+                    embedding_model="test-bag-of-words", local_only=False, log_level="CRITICAL", token_key_file=tmp_path / "gmail.key")
 
 
 @pytest.fixture

@@ -51,6 +51,11 @@ class EmailInput(BaseModel):
     def _recipients(cls, value: list[str]) -> list[str]:
         return [parse_address(v) for v in value]
 
+    @field_validator("subject", "body")
+    @classmethod
+    def _no_null_characters(cls, value: str) -> str:
+        return value.replace("\x00", "")  # Postgres cannot store them
+
     @field_validator("message_id", "in_reply_to")
     @classmethod
     def _blank_is_none(cls, value: str | None) -> str | None:

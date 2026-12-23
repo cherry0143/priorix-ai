@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import { CircleCheck, CircleX, ExternalLink, RefreshCw } from "lucide-react";
 import type { ReactNode } from "react";
 import { ErrorState, PageHeader, RowsSkeleton } from "@/components/common/states";
@@ -8,6 +9,7 @@ import { useDatePreferences, usePreferences, type Density, type Theme } from "@/
 import { formatDateTime } from "@/lib/date-utils";
 import { API_BASE_URL, API_DOCS_URL } from "@/services/api-client";
 import type { Readiness } from "@/types/api";
+import { GmailCard } from "../gmail/gmail-card";
 
 const COMPONENTS: [keyof Readiness["components"], string, string][] = [["database", "Database", "Stores emails, predictions and tasks"], ["classification_model", "Classification model", "Predicts the category"], ["priority_model", "Priority model", "Supplies the ML part of the score"], ["nlp_model", "NLP model", "Finds names, organizations and places"], ["embedding_model", "Embedding model", "Similarity, custom categories and incident detection"]];
 const ZONES = ["Asia/Kolkata", "UTC", "Asia/Dubai", "Asia/Singapore", "Europe/London", "Europe/Berlin", "America/New_York", "America/Los_Angeles"];
@@ -19,12 +21,14 @@ export default function SettingsPage() {
     <>
       <PageHeader title="Settings" description="Display choices are saved in this browser only." />
       <div className="grid items-start gap-3 lg:grid-cols-2">
+        <div className="grid min-w-0 gap-3"><GmailCard />
+        <Card><CardHeader title="Account" description="Password, Google sign-in, two-step verification and signed-in browsers." action={<Button asChild size="sm"><Link to="/account">Account security</Link></Button>} /></Card>
         <Card><CardHeader title="Display" />
           <Row label="Theme"><Segmented<Theme> label="Theme" value={p.theme} onChange={(theme) => p.set({ theme })} options={[{ value: "light", label: "Light" }, { value: "dark", label: "Dark" }, { value: "system", label: "System" }]} /></Row>
           <Row label="Timezone" note={<span className="tnum">Now {formatDateTime(now, prefs)}</span>}><Select aria-label="Timezone" className="h-9 w-52" value={p.timeZone} onChange={(e) => p.set({ timeZone: e.target.value })}>{[...new Set([...ZONES, zone, p.timeZone])].map((z) => <option key={z}>{z}</option>)}</Select></Row>
           <Row label="12-hour clock"><Switch aria-label="12-hour clock" checked={p.hour12} onCheckedChange={(hour12) => p.set({ hour12 })} /></Row>
           <Row label="Inbox density"><Segmented<Density> label="Inbox density" value={p.density} onChange={(density) => p.set({ density })} options={[{ value: "comfortable", label: "Comfortable" }, { value: "compact", label: "Compact" }]} /></Row>
-        </Card>
+        </Card></div>
         <Card><CardHeader title="System health" description={<span className="font-mono">{API_BASE_URL}</span>} action={<Button size="sm" loading={ready.isFetching} onClick={() => void ready.refetch()}>{!ready.isFetching && <RefreshCw />}Check again</Button>} />
           {ready.isPending ? <RowsSkeleton rows={5} /> : ready.isError ? <div className="border-t"><ErrorState error={ready.error} onRetry={() => void ready.refetch()} /></div>
             : <>{ready.data.status !== "ready" && <p role="status" className="border-t bg-medium-bg px-5 py-2.5 text-[13px] text-medium-ink">{ready.data.status === "degraded" ? "The backend works, but some features are limited. See the components below." : "The database is not usable, so the backend cannot serve requests."}</p>}

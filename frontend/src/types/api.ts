@@ -23,6 +23,10 @@ export type Feedback = Schemas["FeedbackOut"];
 export type FeedbackCreate = Schemas["FeedbackCreate"];
 export type Dashboard = Schemas["Dashboard"];
 export type SessionInfo = Schemas["SessionOut"];
+export type Security = Schemas["SecurityOut"];
+export type TotpSetup = Schemas["TotpSetup"];
+export type RecoveryCodes = Schemas["RecoveryCodes"];
+export type GmailStatus = Schemas["GmailStatus"];
 export type Credentials = Schemas["LoginRequest"];
 export type AnalyzeRequest = Schemas["AnalyzeRequest"];
 

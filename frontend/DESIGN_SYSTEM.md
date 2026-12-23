@@ -35,6 +35,7 @@ for colour-blind readers (standard orange and amber were too close). Priority al
 
 - **Score track** (`score-build.tsx`): the whole score on one 0 to 100 line. Solid blocks are points earned by factors, the hatched block is what a rule added, a dashed line marks the original during a what-if. Each factor has its evidence and its what-if switch in the same row.
 - **Time stage** (`time-stage.tsx`): always dark, so simulated time never looks like the ordinary workspace. The clock runs through the hours while each changed case moves from its old score to its new one. Trails grow over successive steps. Positions come only from the backend's change records.
+- **Envelope family** (`envelope-stage.tsx`): the only playful element, on the sign-in pages. One envelope for each priority level, on an always dark stage. Their eyes follow the pointer and the typed address, their flaps close over their eyes while a password is entered, and they shake on a mistake and jump on success. Decoration only: the form says everything in words, and reduced motion keeps them still.
 - **Priority score** (`PriorityScore`): number and level as one mark, used in every list.
 
 ## Components

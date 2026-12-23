@@ -27,6 +27,11 @@ class InvalidCredentialsError(PriorixError):
     code = "invalid_credentials"
 
 
+class ConfirmIdentityError(PriorixError):
+    status_code = 403
+    code = "confirm_identity"
+
+
 class ForbiddenError(PriorixError):
     status_code = 403
     code = "forbidden"

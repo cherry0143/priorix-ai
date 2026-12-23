@@ -180,7 +180,7 @@ class AnalysisPipeline:
         session.flush()
 
     # ------------------------------------------------------------------ ingestion
-    def ingest(self, session: Session, sources: list[EmailInput], on_progress=None) -> tuple[list[Email], int, list[dict]]:
+    def ingest(self, session: Session, sources: list[EmailInput], on_progress=None, gmail_ids: dict[str, str] | None = None) -> tuple[list[Email], int, list[dict]]:
         """Process a batch in chronological order. Each email is its own transaction."""
         created, skipped, errors = [], 0, []
         ordered = sorted(enumerate(sources), key=lambda pair: pair[1].received_at)
@@ -201,6 +201,7 @@ class AnalysisPipeline:
                             skipped += 1
                             continue
                         email = self.process(session, item)
+                        email.gmail_id = (gmail_ids or {}).get(email.ingest_key)
                         session.commit()
                         created.append(email)
                     except Exception as exc:  # one bad record must not lose the rest of the batch

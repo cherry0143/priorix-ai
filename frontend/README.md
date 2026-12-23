@@ -76,7 +76,8 @@ After a backend API change: `curl -s localhost:8000/openapi.json -o openapi.json
 | `/analytics` | Measured model results |
 | `/simulator` | Move time forward and compare priorities |
 | `/categories` | Create, edit and disable categories |
-| `/settings` | Display choices and system health |
+| `/account` | Password, Google sign-in, two-step verification, signed-in browsers |
+| `/settings` | Gmail connection, display choices and system health |
 
 Shortcuts: Ctrl/Cmd+K searches; J and K move through the inbox; Enter opens; Escape closes dialogs.
 

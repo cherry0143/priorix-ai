@@ -20,6 +20,7 @@ class Email(Owned, Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     # Idempotency key, unique per owner: Message-ID when present, otherwise a hash of the message itself.
     ingest_key: Mapped[str] = mapped_column(String(80))
+    gmail_id: Mapped[str | None] = mapped_column(String(40), index=True)  # set when imported from Gmail
     message_id: Mapped[str | None] = mapped_column(String(300))
     in_reply_to: Mapped[str | None] = mapped_column(String(300), index=True)
     references: Mapped[list] = mapped_column(JSON, default=list)

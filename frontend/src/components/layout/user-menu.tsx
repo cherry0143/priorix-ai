@@ -1,4 +1,5 @@
-import { CircleUserRound, LogOut } from "lucide-react";
+import { CircleUserRound, LogOut, ShieldCheck } from "lucide-react";
+import { Link } from "react-router";
 import { toast } from "sonner";
 import { useLogout, useSession } from "@/hooks/session";
 import { cn } from "@/lib/utils";
@@ -16,7 +17,8 @@ export function UserMenu({ collapsed }: { collapsed?: boolean }) {
       </button>}>
       <p className="truncate text-[13px] font-medium" title={user.email}>{user.email}</p>
       <p className="text-xs text-muted">{user.is_admin ? "Administrator" : "Member"}</p>
-      <Button className="mt-3 w-full" size="sm" loading={logout.isPending} onClick={() => logout.mutate(undefined, { onError: (e) => toast.error(errorMessage(e)) })}>{!logout.isPending && <LogOut />}Sign out</Button>
+      <Button asChild className="mt-3 w-full" size="sm"><Link to="/account"><ShieldCheck />Account security</Link></Button>
+      <Button className="mt-2 w-full" size="sm" loading={logout.isPending} onClick={() => logout.mutate(undefined, { onError: (e) => toast.error(errorMessage(e)) })}>{!logout.isPending && <LogOut />}Sign out</Button>
     </Popover>
   );
 }

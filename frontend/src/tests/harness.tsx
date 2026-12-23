@@ -21,13 +21,18 @@ export interface Call { method: string; path: string; query: URLSearchParams; bo
 type Handler = (call: Call) => { status?: number; body: unknown } | "offline" | "pending" | undefined;
 export const failure = (status: number, code: string, message: string, details: unknown = null) => ({ status, body: { error: { code, message, details } } });
 
+export const security = { editable: true, has_password: true, google_available: true, google_linked: false, email_verified: false, two_step: false, recovery_codes_left: 0, sessions: [
+  { id: "a1", browser: "Chrome on macOS", method: "password", created_at: "2026-12-20T06:00:00Z", last_seen_at: "2026-12-20T06:00:00Z", current: true },
+  { id: "b2", browser: "Safari on iPhone", method: "google", created_at: "2026-12-19T06:00:00Z", last_seen_at: "2026-12-19T08:00:00Z", current: false }] };
+export const gmailOff = { available: true, configured: true, address: null, needs_reconnect: false, last_synced_at: null, last_error: null, syncing: false, done: 0, total: 0 };
 const defaults: Handler = ({ path, method }) => {
   const id = Number(/\/emails\/(\d+)$/.exec(path)?.[1]);
   if (id && method === "GET") return { body: id === 220 ? critical : { ...review, id } };
   if (path.endsWith("/similar")) return { body: { email_id: 1, minimum_cosine: 0.6, items: [] } };
   if (path.endsWith("/export.csv")) return { body: "id,received_at\n1,2026-12-14T04:30:00+00:00\n" };
   const table: Record<string, unknown> = { "/api/v1/emails": emails, "/api/v1/dashboard": dashboard, "/api/v1/categories": categories, "/api/v1/analytics": analytics, "/api/v1/analytics/confusion-matrix": confusion,
-    "/api/v1/analytics/misclassifications": misclassifications, "/api/v1/simulation/status": simulation, "/ready": ready, "/api/v1/auth/session": { user: { id: 1, email: "asha@example.com", is_admin: true }, signup_open: false }, "/api/v1/workflow-rules": [], "/api/v1/workflows": workflows };
+    "/api/v1/analytics/misclassifications": misclassifications, "/api/v1/simulation/status": simulation, "/ready": ready, "/api/v1/auth/session": { user: { id: 1, email: "asha@example.com", is_admin: true }, second_step: false, signup_open: false, google: true },
+    "/api/v1/auth/security": security, "/api/v1/gmail": gmailOff, "/api/v1/workflow-rules": [], "/api/v1/workflows": workflows };
   return path in table ? { body: table[path] } : undefined;
 };
 

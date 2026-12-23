@@ -13,12 +13,12 @@ from sqlalchemy.exc import SQLAlchemyError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.api.deps import get_user
-from app.api.routes import analytics, auth, categories, conversations, emails, feedback, health, simulation, workflows
+from app.api.routes import analytics, auth, categories, conversations, emails, feedback, gmail, health, simulation, workflows
 from app.config import Settings, get_settings
 from app.container import Container
 from app.core.exceptions import PriorixError
 from app.core.logging_config import configure_logging
-from app.middleware import LocalOnly, RequestSizeLimit, SameSiteWrites
+from app.middleware import LocalOnly, RequestSizeLimit, SafeHeaders, SameSiteWrites
 from app.schemas.common import ErrorResponse
 
 logger = logging.getLogger("priorix")
@@ -63,8 +63,9 @@ def create_app(settings: Settings | None = None, container: Container | None = N
     async def lifespan(app: FastAPI):
         app.state.container = container or Container(settings)
         await run_in_threadpool(app.state.container.start)
+        app.state.container.gmail.start()
         yield
-        app.state.container.stop()
+        await run_in_threadpool(app.state.container.stop)
 
     app = FastAPI(
         title=settings.app_name, version="1.0.0", lifespan=lifespan,
@@ -74,6 +75,7 @@ def create_app(settings: Settings | None = None, container: Container | None = N
     )
     _register_error_handlers(app)
     app.add_middleware(RequestSizeLimit, max_bytes=settings.max_request_bytes)
+    app.add_middleware(SafeHeaders)
     app.add_middleware(SameSiteWrites, origins=settings.cors_origins)
     app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins, allow_credentials=True,
                        allow_methods=["GET", "POST", "PATCH"], allow_headers=["Content-Type", "Accept"])
@@ -81,6 +83,7 @@ def create_app(settings: Settings | None = None, container: Container | None = N
         app.add_middleware(LocalOnly)
     app.include_router(health.router)
     app.include_router(auth.router, prefix=API_PREFIX)
+    app.include_router(gmail.router, prefix=API_PREFIX)  # its callback answers signed-out browsers with a redirect
     for module in (emails, conversations, categories, workflows, feedback, analytics, simulation):
         app.include_router(module.router, prefix=API_PREFIX, dependencies=[Depends(get_user)], responses={401: {"model": ErrorResponse}})
     return app
