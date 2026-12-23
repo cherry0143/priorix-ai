@@ -2,11 +2,11 @@
 import { API, expect, test } from "./helpers";
 
 test.describe.configure({ mode: "serial" });
-const load = async (page: import("@playwright/test").Page, example: string) => { await page.goto("/analyze"); await page.getByRole("button", { name: example, exact: true }).click(); await page.getByRole("button", { name: "Analyze email" }).click(); };
+const load = async (page: import("@playwright/test").Page, example: string) => { await page.goto("/analyze"); await page.getByRole("button", { name: example, exact: true }).click(); };
 const results = (page: import("@playwright/test").Page) => page.getByRole("region", { name: "Analysis results" });
 
 test("a hidden outage is analyzed by the backend and can be reviewed", async ({ page }) => {
-  await load(page, "Hidden production outage"); await expect(results(page).getByText(/Analyzed by the backend in/)).toBeVisible(); await expect(results(page).getByText("without any urgent wording")).toBeVisible();
+  await load(page, "Hidden production outage"); await expect(results(page).getByText("Analyzed without saving.")).toBeVisible(); await page.getByRole("switch", { name: "Save to inbox" }).click(); await page.getByRole("button", { name: "Analyze email" }).click(); await expect(results(page).getByText(/Analyzed by the backend in/)).toBeVisible(); await expect(results(page).getByText("without any urgent wording")).toBeVisible();
   await results(page).getByRole("link", { name: "Open full review" }).click(); await expect(page.getByRole("img", { name: /of 100, Critical/ })).toBeVisible();
 });
 test("promotional urgency stays low and three requests give three tasks", async ({ page }) => {
@@ -15,7 +15,7 @@ test("promotional urgency stays low and three requests give three tasks", async 
 });
 test("analyzing without saving stores nothing", async ({ page, request }) => {
   const count = async () => (await (await request.get(`${API}/emails?page_size=1`)).json()).total, before = await count();
-  await page.goto("/analyze"); await page.getByRole("button", { name: "Financial deadline", exact: true }).click(); await page.getByRole("switch", { name: "Save to inbox" }).click(); await page.getByRole("button", { name: "Analyze email" }).click();
+  await page.goto("/analyze"); await page.getByRole("button", { name: "Financial deadline", exact: true }).click();
   await expect(results(page).getByText("Analyzed without saving.")).toBeVisible(); await expect(results(page).getByRole("link", { name: "Open full review" })).toHaveCount(0); expect(await count()).toBe(before);
 });
 test("a short follow-up joins its real conversation", async ({ page }) => {

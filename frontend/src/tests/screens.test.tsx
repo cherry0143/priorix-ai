@@ -121,7 +121,7 @@ describe("analyze", () => {
     const calls = stubBackend(({ path }) => (path.endsWith("/analyze") ? failure(422, "validation_error", "Request validation failed", [{ field: "body.recipients", message: "Value error, not a valid email address" }]) : undefined));
     openApp("/analyze"); await user.click(await screen.findByRole("button", { name: "Analyze email" }));
     expect(await screen.findByText("Enter the sender's email address")).toBeInTheDocument(); expect(calls.some((c) => c.path.endsWith("/analyze"))).toBe(false);
-    await user.click(screen.getByRole("button", { name: "Hidden production outage" })); await user.click(screen.getByRole("button", { name: "Analyze email" }));
+    await user.click(screen.getByRole("button", { name: "Hidden production outage" }));
     expect(await screen.findByText("not a valid email address")).toBeInTheDocument();
     const sent = calls.filter((c) => c.path.endsWith("/analyze")); expect(sent).toHaveLength(1);
     expect(Object.keys(sent[0]!.body as object).sort()).toEqual(["body", "in_reply_to", "persist", "received_at", "recipients", "sender", "subject"]);

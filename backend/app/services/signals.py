@@ -37,9 +37,30 @@ class ImpactRule:
     pattern: re.Pattern
 
 
+# Dangers told in calm words. A place, machine or person has to be named too, so a dripping tap or a full inbox does not count.
+_WATER = r"(?:(?:water|rain ?water|sewage)\b[\w\s,']{0,30}\b(?:leaking|pouring|dripping|entering|rising|reach(?:ed|ing)|(?:coming|running|flowing|getting) (?:out |down |in |up )?(?:of|from|into|onto|through|over|under|down|near|close))|(?:flood(?:ed|ing)|under ?water|burst (?:pipe|main)|pipe (?:has |have )?burst|roof (?:is )?leaking))"
+_ELECTRICAL = r"(?:servers?|racks?|data cent(?:er|re)|electric(?:al|ity)|transformer|switch ?(?:board|gear|room)|wiring|sockets?|ups\b|fuse box|control panel|generator)"
+_NO_POWER = r"(?:(?:no|without|lost) (?:electricity|power)\b|(?:power|electricity) (?:is|has|went|has been|have been) (?:out(?! of)|gone|off|cut|failed|down)\b|power (?:failure|outage)\b|blackout\b)"
+_NEEDS_POWER = r"(?:hospital|ward|intensive care|icu|operating (?:room|theat(?:re|er))|patients?|(?:whole|entire) (?:building|office|site|plant|factory|floor|campus)|factory|plant|data cent(?:er|re)|server room|cold (?:storage|store|room))"
+_PEOPLE_DATA = r"(?:customer|client|patient|employee|staff|salary|payroll|personal|confidential|card|bank|passport)s?'?s?"
+
 IMPACT_RULES: tuple[ImpactRule, ...] = (
     ImpactRule("safety_hazard", 1.0, True, re.compile(
-        r"\b(?:gas leak|smell(?:ing)? (?:of )?(?:gas|smoke|burning)|(?:caught|on) fire|smoke (?:is )?(?:coming|rising|filling)|electric(?:al)? shock|"
+        rf"\b(?:{_WATER}\b[^.!?\n]{{0,80}}\b{_ELECTRICAL}|{_ELECTRICAL}\b[^.!?\n]{{0,60}}\b(?:flooded|under ?water|getting wet|soaked))", I)),
+    ImpactRule("safety_hazard", 1.0, True, re.compile(
+        r"\b(?:fire (?:has |have |just )?(?:broken out|broke out|started|is spreading|spreading)|there(?:'s| is) a fire\b|flames (?:are|coming|from|in)|full of smoke|"
+        r"(?:chemical|strong|toxic) (?:smell|fumes?|gas)\b[^.!?\n]{0,80}\b(?:collapsed|fainted|dizzy|sick|vomiting|coughing))\b", I)),
+    ImpactRule("safety_hazard", 1.0, True, re.compile(
+        r"\b(?:(?:i|he|she|they|we|people|persons?|workers?|colleagues?|visitors?|patients?|child(?:ren)?|employees?|staff|driver|guard|operator|cleaner|technician) (?:\w+ ){0,3}?"
+        r"(?:collapsed|fainted|electrocuted|bleeding(?! edge)|unresponsive|not breathing|(?:can(?:not|'t)|can (?:hardly|barely)) breathe)|"
+        r"(?:has|having|had) (?:a |an )?(?:severe |sudden |bad )?(?:chest pains?|heart attack|stroke(?! of)|seizure)|"
+        r"(?:hand|arm|leg|foot|fingers?|hair|sleeve) (?:is|are|got|was|has been) (?:\w+ )?(?:caught|stuck|crushed|trapped) (?:in|under|between))\b", I)),
+    ImpactRule("business_stopped", 1.0, True, re.compile(rf"\b(?:{_NO_POWER}[^.!?\n]{{0,60}}\b{_NEEDS_POWER}|{_NEEDS_POWER}\b[^.!?\n]{{0,60}}\b{_NO_POWER})", I)),
+    ImpactRule("security_breach", 1.0, True, re.compile(
+        rf"\b(?:(?:selling|sold|leaked|posted|published|dumped) [^.!?\n]{{0,30}}\b{_PEOPLE_DATA} (?:\w+ )?(?:numbers|data|details|records|list|database|files|information)|"
+        rf"(?:former|ex-?|dismissed|departing|unknown|a) ?(?:employee|colleague|person|contractor|staff member)[^.!?\n]{{0,30}}\b(?:copied|downloaded|took|exported|stole|sent)\b[^.!?\n]{{0,40}}\b{_PEOPLE_DATA} (?:\w+ )?(?:data|details|records|list|database|files|information))\b", I)),
+    ImpactRule("safety_hazard", 1.0, True, re.compile(
+        r"\b(?:gas leak|smell(?:ing)? (?:of )?(?:gas|smoke|burning)|(?:caught|on) fire(?! (?:on|across|over) (?:social|the internet|the web|linkedin|instagram|twitter))|smoke (?:is )?(?:coming|rising|filling)|electric(?:al)? shock|"
         r"sparks? (?:from|coming)|(?:been |was |were |got )?(?:seriously |badly )?injured|collapsed (?:on|at|near)|unconscious|chemical spill|exposed (?:live )?wir(?:e|ing)|"
         r"ceiling (?:has )?(?:collapsed|caved)|lift (?:is )?stuck with)\b", I)),
     ImpactRule("security_breach", 1.0, True, re.compile(
@@ -80,13 +101,16 @@ IMPACT_RULES: tuple[ImpactRule, ...] = (
         r"\b(?:(?:i|he|she) (?:am |is |was |have been |has been |still )?(?:cannot|can't|can not|unable to|not able to|locked out|couldn'?t)|locked out of (?:my|the)|account (?:is |has been |got )?(?:locked|blocked|suspended|disabled))\b", I)),
 )
 
+_DEVICE_WITH_DATA = re.compile(
+    rf"\b(?:stolen|was taken|got taken|snatched|robbed|left (?:it )?(?:in|on) (?:the|a) (?:train|taxi|cab|bus|plane))\b.{{0,120}}\b(?:laptop|phone|drive|usb|tablet|computer)\b.{{0,60}}\b{_PEOPLE_DATA} (?:\w+ )?(?:data|details|records|list|database|files|information)\b|"
+    rf"\b(?:laptop|phone|drive|usb stick|tablet|computer) (?!charger|bag|case|cover|stand)(?:\w+ ){{0,3}}?(?:stolen|taken|snatched|lost|missing)(?=[.,;!]| (?:from|in|on|at|since|with|yesterday|last|today|this|and)\b).{{0,120}}\b{_PEOPLE_DATA} (?:\w+ )?(?:data|details|records|list|database|files|information)\b", I | re.S)
 _CONTEXT_NEGATION = re.compile(
     r"\b(?:no|without|never|avoid(?:s|ing)?|prevent(?:s|ing)?|in case of|if there (?:is|was|were)|not (?:a|an|any)|isn'?t (?:a|an|any)|wasn'?t (?:a|an|any)|"
     r"there (?:is|was|were) no|zero|rather than|instead of|what if|should|if (?:the|your|our|a|any))\s+(?:[\w'-]+\s+){0,3}$", I)
 _INFORMATIONAL = re.compile(
     r"\b(?:webinar|white ?paper|guide|article|blog|newsletter|workshop|learn how|tips|best practices|mock|drill|(?:training|awareness) (?:session|module|program(?:me)?|course)|"
     r"tabletop|simulat(?:ion|ed)|hypothetical|case study|(?:planned|scheduled|upcoming|routine) (?:maintenance|downtime|shutdown|test)|test environment|staging|sandbox|"
-    r"insurance|protect(?:s|ing)? (?:your|against|yourself)|last year'?s?|years ago|post-?mortem|retrospective)\b", I)
+    r"(?:first[- ]aid|safety|fire) (?:course|class|training|certificate)|(?:the|a|this|our) (?:film|movie|novel|play|documentary) (?:is|was|tells|shows|about)|insurance|protect(?:s|ing)? (?:your|against|yourself)|last year'?s?|years ago|post-?mortem|retrospective)\b", I)
 _SENTENCE_RESOLVED = re.compile(
     r"\b(?:(?:has|have|had|was|were|is|are) (?:now |since |already |all |been |fully )*(?:resolved|fixed|restored|recovered|rectified|sorted|contained|closed|back (?:online|up|to normal))|"
     r"(?:up and running|working (?:fine|again|normally|perfectly)|back online|back to normal))\b", I)
@@ -176,6 +200,9 @@ def _impact(parts: list[Span], promotional: bool) -> list[dict]:
         scope = re.search(_SCOPE, whole, I)
         if scope and not _INFORMATIONAL.search(whole):
             hits["system_down"] |= {"severity": 1.0, "critical": True, "scope_phrase": scope.group()}
+    if "security_breach" not in hits and not _INFORMATIONAL.search(whole) and (stolen := _DEVICE_WITH_DATA.search(whole)):
+        sentence = next((p for p in parts if re.search(_PEOPLE_DATA + r" (?:\w+ )?(?:data|details|records|list|database|files|information)", p.text, I)), parts[0])
+        hits["security_breach"] = _hit("security_breach", sentence, stolen, severity=1.0, critical=True)
     return sorted(hits.values(), key=lambda h: -h["severity"])
 
 

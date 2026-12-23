@@ -52,7 +52,7 @@ function Results({ data, onAgain }: { data: AnalyzeResponse; onAgain: () => void
 
 function Examples({ onPick }: { onPick: (index: number) => void }) {
   return (
-    <div className="p-5"><h2 className="text-sm font-semibold tracking-tight">Try an example</h2><p className="mt-0.5 text-[13px] text-muted">Each one fills the form. {DEMO ? "The answers were saved from the real engine." : "The answer always comes from the backend."}</p>
+    <div className="p-5"><h2 className="text-sm font-semibold tracking-tight">Try an example</h2><p className="mt-0.5 text-[13px] text-muted">One click fills the form and shows the score. {DEMO ? "The answers were saved from the real engine." : "The answer always comes from the backend."}</p>
       <ul className="-mx-2 mt-3">{EXAMPLES.map((x, i) => <li key={x.label} className="border-b last:border-0"><button type="button" aria-label={x.label} onClick={() => onPick(i)} className="group flex w-full items-center gap-3 rounded-lg px-2 py-2.5 text-left hover:bg-surface-2"><span className="min-w-0 flex-1"><span className="block text-[13px] font-medium">{x.label}</span><span className="block truncate text-xs text-muted">{x.subject}</span></span><ArrowRight className="size-4 text-muted opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden /></button></li>)}</ul></div>
   );
 }
@@ -80,7 +80,7 @@ export default function AnalyzePage() {
     });
   })();
   const clear = () => { reset(blank()); analyze.reset(); setFocus("sender"); };
-  const load = (index: number) => { const example = EXAMPLES[index]; if (!example) return; const { sender, recipients, subject, body } = example; reset({ ...blank(), sender, recipients, subject, body }); analyze.reset(); };
+  const load = (index: number) => { const example = EXAMPLES[index]; if (!example) return; const { sender, recipients, subject, body } = example; reset({ ...blank(), sender, recipients, subject, body, persist: false }); submit(); };
   const plain = "h-10 rounded-none border-0 bg-transparent px-0 hover:border-0 focus:outline-none";
   return (
     <>
