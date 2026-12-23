@@ -1,6 +1,6 @@
 import { DEMO } from "@/demo/config";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Check, Eye, EyeOff, Zap } from "lucide-react";
+import { Check, Eye, EyeOff } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useMemo, useState, type ComponentProps, type FocusEvent, type FormEvent, type ReactNode } from "react";
 import { useForm } from "react-hook-form";
@@ -15,6 +15,7 @@ import { ApiError } from "@/services/api-client";
 import { EnvelopeStage, type Mood } from "./envelope-stage";
 import { GoogleButton, googleProblem, GoogleUnavailable } from "./google-button";
 import { LiveDemoOffline, SAVED_DEMO, WakingUp } from "./live-demo";
+import { QuickLoginButton } from "./quick-login-button";
 
 /** What the envelopes react to. The forms report, the stage shows. */
 interface Reactions { feel: (mood: Mood, typed?: number) => void; refuse: () => void; celebrate: () => Promise<void>; celebrating: boolean; watch: { onFocusCapture: (e: FocusEvent) => void; onBlurCapture: () => void; onInput: (e: FormEvent) => void } }
@@ -88,7 +89,7 @@ function CredentialsForm({ creating, reactions }: { creating: boolean; reactions
       </form>
       {shared && <Rise order={7}>
         <p className="mt-5 flex items-center gap-3 text-xs text-muted before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border">New here?</p>
-        <Button className="mt-4 h-11 w-full text-sm" disabled={filling || reactions.celebrating} onClick={() => void quickLogin()}><Zap />Quick login</Button>
+        <QuickLoginButton disabled={filling || reactions.celebrating} onClick={() => void quickLogin()} />
         {enter.isError && <p role="alert" className="mt-3 text-[13px] text-critical-ink">{errorMessage(enter.error)}</p>}
         <p role="note" className="mt-3 text-center text-xs text-muted">{DEMO ? "Opens a guest account with real saved results for 300 fictional emails. New emails are not scored in this version." : "Opens a shared guest account with 300 fictional emails. Please do not enter real emails there."}</p>
       </Rise>}
@@ -123,15 +124,15 @@ export function AccountPage() {
   if (session.data?.user) return <Navigate to={from} replace />;
   if (creating && step !== "code" && session.data && !session.data.signup_open) return <Navigate to="/login" replace state={location.state} />;
   return (
-    <div className="grid min-h-dvh grid-rows-[13rem_1fr] bg-surface lg:grid-cols-[1.15fr_1fr] lg:grid-rows-1">
+    <div className="grid min-h-dvh grid-rows-[8.5rem_1fr] bg-surface lg:grid-cols-[1.15fr_1fr] lg:grid-rows-1">
       <div className="relative overflow-hidden bg-[#3b32c4] text-white lg:sticky lg:top-0 lg:h-dvh">
         <div aria-hidden className="absolute -top-1/4 -left-1/4 size-[90%] rounded-full bg-[#4a41d8]" /><div aria-hidden className="absolute -right-1/4 -bottom-1/3 size-[80%] rounded-full bg-[#3129a8]" />
         <div className="relative z-10 hidden p-10 lg:block xl:p-12"><span className="flex items-center gap-2.5 text-[15px] font-bold tracking-[0.06em]"><LogoMark />PRIORIX</span>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, duration: 0.5 }} className="mt-8 text-3xl leading-[1.1] font-semibold tracking-tight xl:text-[42px]"><span className="block">Every email understood.</span> <span className="block">Every commitment tracked.</span></motion.p></div>
         <div className="absolute inset-x-0 bottom-0 h-[88%] px-4 lg:h-[62%] lg:px-10"><div className="relative h-full"><EnvelopeStage mood={mood} typed={typed} shakes={shakes} /></div></div>
       </div>
-      <main className="flex items-start justify-center px-5 py-8 sm:items-center lg:py-12"><div className="w-full max-w-sm">
-        <div className="mb-8 hidden justify-start max-lg:flex"><Logo /></div>
+      <main className="flex items-start justify-center px-5 py-5 sm:items-center sm:py-8 lg:py-12"><div className="w-full max-w-sm">
+        <div className="mb-5 hidden justify-start max-lg:flex"><Logo /></div>
         <div key={step}>{step === "code" ? <SecondStep reactions={reactions} /> : <CredentialsForm creating={creating} reactions={reactions} />}</div>
       </div></main>
     </div>
