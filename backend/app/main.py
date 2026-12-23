@@ -13,7 +13,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.api.deps import get_user
-from app.api.routes import analytics, auth, categories, conversations, emails, feedback, gmail, health, simulation, workflows
+from app.api.routes import analytics, auth, categories, conversations, demo, emails, feedback, gmail, health, simulation, workflows
 from app.config import Settings, get_settings
 from app.container import Container
 from app.core.exceptions import PriorixError
@@ -62,7 +62,8 @@ def create_app(settings: Settings | None = None, container: Container | None = N
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         app.state.container = container or Container(settings)
-        await run_in_threadpool(app.state.container.start)
+        if not app.state.container.started:
+            await run_in_threadpool(app.state.container.start)
         app.state.container.gmail.start()
         yield
         await run_in_threadpool(app.state.container.stop)
@@ -73,6 +74,8 @@ def create_app(settings: Settings | None = None, container: Container | None = N
                     "Every route except health and accounts needs a signed-in user, and returns only that user's data.",
         responses={code: {"model": ErrorResponse} for code in (422, 500)},
     )
+    if container is not None and container.started:  # ready before any start-up event, which some hosts never send
+        app.state.container = container
     _register_error_handlers(app)
     app.add_middleware(RequestSizeLimit, max_bytes=settings.max_request_bytes)
     app.add_middleware(SafeHeaders)
@@ -83,10 +86,16 @@ def create_app(settings: Settings | None = None, container: Container | None = N
         app.add_middleware(LocalOnly)
     app.include_router(health.router)
     app.include_router(auth.router, prefix=API_PREFIX)
+    app.include_router(demo.router, prefix=API_PREFIX)
     app.include_router(gmail.router, prefix=API_PREFIX)  # its callback answers signed-out browsers with a redirect
     for module in (emails, conversations, categories, workflows, feedback, analytics, simulation):
         app.include_router(module.router, prefix=API_PREFIX, dependencies=[Depends(get_user)], responses={401: {"model": ErrorResponse}})
     return app
 
 
-app = create_app()
+def __getattr__(name: str):
+    """`app.main:app` for uvicorn, created only when it is asked for."""
+    if name == "app":
+        globals()["app"] = create_app()
+        return globals()["app"]
+    raise AttributeError(name)

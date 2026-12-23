@@ -1,6 +1,7 @@
 """Meaning-based incident check. Uses the real embedding model when it is cached."""
 import pytest
 
+from app.config import BACKEND_ROOT
 from app.services.embedding_service import EmbeddingService
 from app.services.incident_detector import IncidentDetector
 from app.services.preprocessing import clean_email
@@ -31,7 +32,7 @@ def test_unavailable_embeddings_give_no_match():
 
 @pytest.fixture(scope="module")
 def detector():
-    service = EmbeddingService("sentence-transformers/all-MiniLM-L6-v2", offline=True)
+    service = EmbeddingService("sentence-transformers/all-MiniLM-L6-v2", offline=True, folder=BACKEND_ROOT / "artifacts" / "embedding")
     if not service.load():
         pytest.skip("Embedding model is not cached")
     return IncidentDetector(service)

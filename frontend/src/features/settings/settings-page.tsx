@@ -1,4 +1,5 @@
 import { DEMO } from "@/demo/config";
+import { useSession } from "@/hooks/session";
 import { AboutDemo } from "@/demo/parts";
 import { Link } from "react-router";
 import { CircleCheck, CircleX, ExternalLink, RefreshCw } from "lucide-react";
@@ -18,12 +19,13 @@ const ZONES = ["Asia/Kolkata", "UTC", "Asia/Dubai", "Asia/Singapore", "Europe/Lo
 const Row = ({ label, note, children }: { label: string; note?: ReactNode; children: ReactNode }) => <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t px-5 py-3"><div className="min-w-0"><p className="text-[13px] font-medium">{label}</p>{note && <p className="text-xs text-muted">{note}</p>}</div>{children}</div>;
 
 export default function SettingsPage() {
+  const shared = useSession().data?.demo;
   const p = usePreferences(), prefs = useDatePreferences(), ready = useReadiness(), now = useNow(), zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
   return (
     <>
       <PageHeader title="Settings" description="Display choices are saved in this browser only." />
       <div className="grid items-start gap-3 lg:grid-cols-2">
-        <div className="grid min-w-0 gap-3">{!DEMO && <><GmailCard />
+        <div className="grid min-w-0 gap-3">{!DEMO && !shared && <><GmailCard />
         <Card><CardHeader title="Account" description="Password, Google sign-in, two-step verification and signed-in browsers." action={<Button asChild size="sm"><Link to="/account">Account security</Link></Button>} /></Card></>}
         <Card><CardHeader title="Display" />
           <Row label="Theme"><Segmented<Theme> label="Theme" value={p.theme} onChange={(theme) => p.set({ theme })} options={[{ value: "light", label: "Light" }, { value: "dark", label: "Dark" }, { value: "system", label: "System" }]} /></Row>

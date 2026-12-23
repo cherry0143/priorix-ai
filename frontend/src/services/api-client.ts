@@ -3,7 +3,8 @@ const configured = import.meta.env.VITE_API_BASE_URL as string | undefined;
 const BASE_URL = configured === "same-origin" ? window.location.origin : (configured?.replace(/\/$/, "") ?? "http://localhost:8000");
 export const API_DOCS_URL = `${BASE_URL}/docs`;
 export const API_BASE_URL = BASE_URL;
-const TIMEOUT_MS = 30_000;
+// The public demo's server may have to start first.
+const TIMEOUT_MS = import.meta.env.VITE_SAVED_DEMO_URL ? 90_000 : 30_000;
 
 export type ErrorKind = "http" | "network" | "timeout" | "invalid_response" | "outdated";
 

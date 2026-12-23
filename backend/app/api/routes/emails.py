@@ -66,7 +66,7 @@ def upload(container: ContainerDep, session: SessionDep, tasks: BackgroundTasks,
                        skipped_existing=0, failed=len(errors), errors=errors[:100], ignored_columns=ignored, started_at=container.clock.real_now())
     session.add(job)
     session.commit()
-    if background:
+    if background and not container.settings.demo_only:  # servers started on demand stop after answering
         tasks.add_task(_run_job, container, job.owner_id, job.id, sources)
         response.status_code = 202
     else:
@@ -172,6 +172,7 @@ def similar(email: EmailDep, container: ContainerDep, session: SessionDep, limit
     if vectors is None:
         raise UnavailableError("Embedding model is unavailable, so similarity search cannot run", {"component": "embedding_model"})
     session.commit()
+    container.pipeline.index.refresh(session)
     hits = container.pipeline.index.search(email.owner_id, vectors[0], email.received_at, email.id, threshold, limit)
     found = {e.id: e for e in session.scalars(select(Email).where(Email.id.in_([h.email_id for h in hits])))}
     return {"email_id": email.id, "minimum_cosine": threshold, "items": [{

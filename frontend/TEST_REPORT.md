@@ -6,7 +6,7 @@ Tests, types and lint run on 23 December 2026, other checks on 22 December, on m
 |---|---|
 | `npm run typecheck` (strict) | Passed |
 | `npm run lint` | 0 errors, 0 warnings |
-| `npm test` | **243 of 243 passed** |
+| `npm test` | **245 of 245 passed** |
 | `npm run e2e` | **35 of 35 passed** in 50 s |
 | `npm run build` | Passed. First load about 185 kB of compressed script; charts and screens load on demand |
 | `npm audit --omit=dev` | 0 known vulnerabilities |

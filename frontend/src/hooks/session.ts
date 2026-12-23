@@ -36,6 +36,7 @@ function useAccountAction<T>(mutationFn: (input: T) => Promise<SessionInfo>, wel
   });
 }
 export const useLogin = (welcome?: () => Promise<void>) => useAccountAction(account.login, welcome);
+export const useEnterDemo = (welcome?: () => Promise<void>) => useAccountAction<void>(account.enterDemo, welcome);
 export const useSignup = (welcome?: () => Promise<void>) => useAccountAction(account.signup, welcome);
 export const useLogout = () => useAccountAction<void>(account.logout);
 export const useSecondStep = (welcome?: () => Promise<void>) => useAccountAction(account.secondStep, welcome);

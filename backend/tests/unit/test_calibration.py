@@ -1,7 +1,7 @@
 import numpy as np
 from sklearn.linear_model import LogisticRegression
 
-from app.core.calibration import TemperatureScaledClassifier
+from training.calibration import TemperatureScaledClassifier
 
 
 def test_temperature_changes_confidence_but_never_the_predicted_class():

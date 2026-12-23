@@ -51,6 +51,10 @@ It is marked as a saved demo on every screen, does not score new emails, and con
 - It is built for the address `/priorix-ai/` of GitHub Pages. For Vercel or another address: `DEMO_BASE=/ npm run build:demo`.
 - `src/tests/demo.test.ts` compares its filtering and paging with 138 answers of the real backend.
 
+### Live demo
+
+`npm run build:live` builds the app for the live backend at the same address, with the saved demo beside it under `/saved/`. If the backend does not answer, visitors are offered the saved demo.
+
 ### Fixed address on Vercel
 
 Vercel hosts the screens only; the backend stays on this computer behind the open tunnel (not one limited with `--allowed-mail`).

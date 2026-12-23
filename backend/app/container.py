@@ -28,6 +28,7 @@ class Container:
     def __init__(self, settings: Settings, clock: Clock | None = None, embeddings: EmbeddingService | None = None,
                  extractor: EntityExtractor | None = None):
         self.settings = settings
+        self.started = False
         self.clock = clock or Clock()
         self.login_guard = LoginGuard()
         self.sign_in_flow = SignInFlow()
@@ -35,7 +36,7 @@ class Container:
         self.engine = build_engine(settings.database_url)
         self.session_factory = build_session_factory(self.engine)
         self.registry = ModelRegistry(settings.artifacts_dir)
-        self.embeddings = embeddings or EmbeddingService(settings.embedding_model, settings.embeddings_offline)
+        self.embeddings = embeddings or EmbeddingService(settings.embedding_model, settings.embeddings_offline, settings.artifacts_dir / "embedding")
         self.extractor = extractor or EntityExtractor(settings.default_timezone, settings.spacy_model)
         self.pipeline = AnalysisPipeline(settings, self.clock, self.registry, self.embeddings, self.extractor)
         self.simulation = SimulationService(self.clock, self.pipeline)
@@ -58,6 +59,7 @@ class Container:
                                               details=model.metadata, loaded_at=self.clock.real_now()))
             session.commit()
             self.pipeline.index.refresh(session)
+        self.started = True
 
     def session_for(self, owner_id: int) -> Session:
         """A database session that reads and writes only this user's data."""

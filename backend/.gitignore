@@ -20,3 +20,5 @@ data/fixture_run/
 # Fitted vocabularies derive from the dataset; retrain locally.
 artifacts/models/*
 !artifacts/models/.gitkeep
+# Public model, downloaded once.
+artifacts/embedding/

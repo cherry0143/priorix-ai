@@ -96,4 +96,5 @@ class SessionOut(BaseModel):
     user: UserOut | None
     second_step: bool = Field(False, description="The password or Google was accepted, and a code is needed now")
     google: bool = Field(description="Whether signing in with Google is possible")
+    demo: bool = Field(False, description="A public demo with one shared account of fictional emails")
     signup_open: bool = Field(description="True until the first account exists, or when sign-up is enabled")

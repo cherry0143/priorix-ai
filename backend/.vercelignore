@@ -1,0 +1,13 @@
+# Only what the live demo needs is uploaded. Everything else, above all databases, keys and .env files, stays here.
+/*
+!/index.py
+!/requirements.txt
+!/vercel.json
+!/app
+!/artifacts
+!/data
+/data/*
+!/data/demo
+/artifacts/models/*.joblib
+/artifacts/metrics/round_1
+**/__pycache__

@@ -62,7 +62,7 @@ def evaluate_public(dataset: str, registry: ModelRegistry) -> tuple[dict, dict, 
             "review_policy": {**{k: thresholds[k] for k in ("min_probability", "min_margin")}, "share_accepted": round(float(accepted.mean()), 4),
                               "accuracy_when_accepted": round(float(correct[accepted].mean()), 4) if accepted.any() else None,
                               "accuracy_when_sent_to_review": round(float(correct[~accepted].mean()), 4) if (~accepted).any() else None},
-            "latency": latency(model.pipeline.predict_proba, test.texts),
+            "latency": latency(model.model.predict_proba, test.texts),
         }
         base = classification_summary(truth, baseline, labels)
         comparison[task] = {"records": "identical test records for both models", "model_a_keyword_baseline": {k: base[k] for k in SHORT},

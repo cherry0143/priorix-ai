@@ -12,7 +12,7 @@ from tests.conftest import cookie_for
 from tests.integration.test_api import HEADER, ROWS, analyze, error, upload
 
 OWNER = {"email": "Asha@Example.com", "password": "correct horse battery"}
-PUBLIC = {"/health", "/ready", "/api/v1/auth/session", "/api/v1/auth/signup", "/api/v1/auth/login", "/api/v1/auth/logout", "/api/v1/gmail/callback", "/api/v1/auth/google/start", "/api/v1/auth/second-step"}
+PUBLIC = {"/health", "/ready", "/api/v1/auth/session", "/api/v1/auth/signup", "/api/v1/auth/login", "/api/v1/auth/logout", "/api/v1/gmail/callback", "/api/v1/auth/google/start", "/api/v1/auth/second-step", "/api/v1/demo/enter", "/api/v1/demo/reset"}
 
 
 @pytest.fixture
@@ -24,7 +24,7 @@ def other(settings, container):
 
 # ---------------------------------------------------------------- signing in
 def test_first_account_is_the_administrator_and_then_signup_closes(anonymous):
-    assert anonymous.get("/api/v1/auth/session").json() == {"user": None, "second_step": False, "signup_open": True, "google": False}
+    assert anonymous.get("/api/v1/auth/session").json() == {"user": None, "second_step": False, "signup_open": True, "google": False, "demo": False}
     response = anonymous.post("/api/v1/auth/signup", json=OWNER)
     assert response.status_code == 201 and response.json()["user"]["email"] == "asha@example.com" and response.json()["user"]["is_admin"]
     cookie = response.headers["set-cookie"].lower()
@@ -38,7 +38,7 @@ def test_signup_can_be_opened_for_ordinary_users(settings, container):
         container.settings.allow_signup = True
         client.post("/api/v1/auth/signup", json=OWNER)
         second = client.post("/api/v1/auth/signup", json={**OWNER, "email": "b@example.com"}).json()
-        assert second == {"user": {"id": second["user"]["id"], "email": "b@example.com", "is_admin": False}, "second_step": False, "signup_open": True, "google": False}
+        assert second == {"user": {"id": second["user"]["id"], "email": "b@example.com", "is_admin": False}, "second_step": False, "signup_open": True, "google": False, "demo": False}
         error(client.post("/api/v1/auth/signup", json=OWNER), 409, "conflict")
 
 
@@ -185,5 +185,5 @@ def test_a_public_demo_never_offers_an_account(settings, make_container):
     public = settings.model_copy(update={"demo_only": True, "allow_signup": True, "google_client_id": "x", "google_client_secret": "y"})
     container = make_container(public)
     with TestClient(create_app(public, container)) as client:
-        assert client.get("/api/v1/auth/session").json() == {"user": None, "second_step": False, "signup_open": False, "google": False}
+        assert client.get("/api/v1/auth/session").json() == {"user": None, "second_step": False, "signup_open": False, "google": False, "demo": True}
         error(client.post("/api/v1/auth/signup", json=OWNER), 403, "forbidden")

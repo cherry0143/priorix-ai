@@ -14,7 +14,8 @@ from sklearn.model_selection import StratifiedGroupKFold
 from sklearn.pipeline import Pipeline
 from sklearn.svm import LinearSVC
 
-from app.core.calibration import TemperatureScaledClassifier
+from training.calibration import TemperatureScaledClassifier
+from training.export_runtime import export
 from app.services.preprocessing import MODEL_INPUT_FEATURES
 from training.common import DATASET_INFO, SEED, read_json, sha256_file, workspace, write_json
 from training.dataset import SplitData, load
@@ -110,6 +111,7 @@ def train_model(name: str, target: str, configs: list[dict], dataset: str) -> di
     model_path.parent.mkdir(parents=True, exist_ok=True)
     joblib.dump(pipeline, model_path, compress=3)
     digest = sha256_file(model_path)
+    runtime_digest = export(pipeline, model_path.parent, name)
     trained_at = datetime.now(timezone.utc)
     metadata = {
         "name": name,
@@ -117,6 +119,7 @@ def train_model(name: str, target: str, configs: list[dict], dataset: str) -> di
         "trained_at": trained_at.isoformat(timespec="seconds"),
         "trained_on_real_dataset": dataset == "real",
         "artifact_sha256": digest,
+        "runtime_sha256": runtime_digest,
         "target_column": target,
         "labels": [str(c) for c in pipeline.classes_],
         "feature_schema": {"inputs": list(MODEL_INPUT_FEATURES), "builder": "app.services.preprocessing.build_model_text"},

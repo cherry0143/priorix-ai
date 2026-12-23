@@ -5,7 +5,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Annotated
 
-from pydantic import BaseModel, Field, field_validator, model_validator
+from pydantic import AliasChoices, BaseModel, Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 BACKEND_ROOT = Path(__file__).resolve().parent.parent
@@ -59,6 +59,8 @@ class Settings(BaseSettings):
 
     # A public demo: nobody can create an account or connect Google, not even the first visitor.
     demo_only: bool = False
+    # Vercel sends CRON_SECRET with its scheduled requests.
+    cron_secret: str = Field("", validation_alias=AliasChoices("PRIORIX_CRON_SECRET", "CRON_SECRET"))
     # From the Google Cloud console. Gmail can be connected only when both are set.
     google_client_id: str = ""
     google_client_secret: str = ""

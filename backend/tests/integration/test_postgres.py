@@ -2,15 +2,17 @@
 import os
 
 import pytest
+from fastapi.testclient import TestClient
 from alembic.autogenerate import compare_metadata
 from alembic.migration import MigrationContext
 from sqlalchemy import text
 
 from app.database import Base, build_engine, init_database
+from app.main import create_app
 from app.models import DEMO_EMAIL
 from app.schemas.email import EmailInput
 from app.services import accounts
-from scripts.setup_online_demo import check_target, load
+from app.services.demo_data import check_target, load
 
 pytestmark = pytest.mark.skipif(not os.environ.get("PRIORIX_TEST_POSTGRES"), reason="needs a Postgres server")
 
@@ -73,3 +75,27 @@ def test_a_hosts_public_api_role_can_read_nothing(settings, database_url):
             assert not connection.execute(text("SELECT has_table_privilege('anon', :t, 'SELECT, INSERT, UPDATE, DELETE')"), {"t": f"{schema}.{table}"}).scalar(), table
             assert connection.execute(text("SELECT relrowsecurity FROM pg_class WHERE oid = CAST(:t AS regclass)"), {"t": f"{schema}.{table}"}).scalar(), table
     engine.dispose()
+
+
+def test_live_demo_opens_with_one_click_and_returns_to_its_first_state(settings, make_container):
+    public = settings.model_copy(update={"demo_only": True, "cron_secret": "a-secret-for-the-schedule"})
+    load(public, "a password for visitors", build=make_container)
+    first, second = make_container(public), make_container(public)  # two servers on one database
+    for container in (first, second):
+        container.start()
+    with TestClient(create_app(public, first)) as visitor, TestClient(create_app(public, second)) as other:
+        for client in (visitor, other):
+            assert client.post("/api/v1/demo/enter").json()["user"] == {"id": 1, "email": DEMO_EMAIL, "is_admin": False}
+        body = {"sender": "judge@example.com", "subject": "Quokka feeding rota", "body": "Please send the quokka feeding rota.", "received_at": "2026-12-20T10:00:00+05:30"}
+        added = visitor.post("/api/v1/emails/analyze", json=body).json()["id"]
+        later = other.post("/api/v1/emails/analyze", json={**body, "sender": "b@example.com", "received_at": "2026-12-20T11:00:00+05:30"}).json()["id"]
+        assert other.get(f"/api/v1/emails/{later}/similar").json()["items"][0]["email_id"] == added  # one server finds what the other stored
+        for wrong in ({}, {"Authorization": "Bearer wrong"}):
+            assert visitor.get("/api/v1/demo/reset", headers=wrong).status_code == 403
+        assert visitor.get("/api/v1/demo/reset", headers={"Authorization": "Bearer a-secret-for-the-schedule"}).json() == {"emails": 300}
+        for client in (visitor, other):
+            client.post("/api/v1/demo/enter").raise_for_status()
+            assert client.get("/api/v1/emails").json()["total"] == 300
+        for _ in range(7):  # wrong guesses do not close the shared account
+            assert other.post("/api/v1/auth/login", json={"email": DEMO_EMAIL, "password": "wrong"}).status_code == 401
+        assert other.post("/api/v1/auth/login", json={"email": DEMO_EMAIL, "password": "a password for visitors"}).status_code == 200

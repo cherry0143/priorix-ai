@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from datetime import datetime
 
 import numpy as np
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.models import Email, Embedding
@@ -37,8 +37,13 @@ class SimilarityIndex:
         self.refresh(session)
 
     def refresh(self, session: Session) -> None:
-        """Append emails committed since the last call, for all users. Call only after a commit."""
+        """Append emails committed since the last call, by any server and for all users. Call only after a commit."""
         with self._lock:
+            newest = session.scalar(select(func.max(Email.id)), execution_options={"all_owners": True}) or 0
+            if newest < self._last_id:  # another server replaced the emails
+                self._last_id = self._count = 0
+            if newest == self._last_id:
+                return
             rows = session.execute(
                 select(Email.id, Email.owner_id, Email.received_at, Embedding.vector)
                 .join(Embedding, (Embedding.text_hash == Email.text_hash) & (Embedding.model_name == self.model_name))

@@ -197,7 +197,7 @@ def test_explanation_uses_real_evidence(client, container):
     email = analyze(client, subject="Invoice", body="The invoice payment and bank transaction show a wrong tax balance. Please refund the charge.").json()
     body = client.get(f"/api/v1/emails/{email['id']}/explain").json()
     terms = body["model_evidence"]["category_terms"]
-    vocabulary = container.registry.get("classifier").pipeline.named_steps["tfidf"].vocabulary_
+    vocabulary = container.registry.get("classifier").model.vocabulary
     assert terms and all(t["term"] in vocabulary and t["contribution"] > 0 for t in terms)
     assert {"invoice", "refund"} & {t["original_phrase"].lower() for t in terms if t["original_phrase"]}
     assert {"rule_evidence", "conversation_evidence", "department"} <= set(body)
@@ -389,7 +389,7 @@ def test_missing_models_are_declared_not_hidden(settings, make_container, tmp_pa
 
 def test_tampered_artifact_is_not_loaded(settings, make_container, tmp_path):
     shutil.copytree(settings.artifacts_dir, tmp_path / "a")
-    with (tmp_path / "a" / "models" / "classifier.joblib").open("ab") as handle:
+    with (tmp_path / "a" / "models" / "classifier.npz").open("ab") as handle:
         handle.write(b"x")
     changed = settings.model_copy(update={"artifacts_dir": tmp_path / "a"})
     container = make_container(changed)

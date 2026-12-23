@@ -34,7 +34,7 @@ def _signup_open(container: Container, session: Session) -> bool:
 
 
 def _answer(container: Container, session: Session, user: User | None = None, second_step: bool = False) -> dict:
-    return {"user": user, "second_step": second_step, "signup_open": _signup_open(container, session), "google": container.gmail.client is not None}
+    return {"user": user, "second_step": second_step, "signup_open": _signup_open(container, session), "google": container.gmail.client is not None, "demo": container.settings.demo_only}
 
 
 def _set_cookie(request: Request, response: Response, name: str, value: str, lifetime: timedelta) -> None:
@@ -89,7 +89,9 @@ def signup(body: SignupRequest, container: ContainerDep, session: PublicSessionD
 @router.post("/login", response_model=SessionOut, summary="Sign in")
 def login(body: LoginRequest, container: ContainerDep, session: PublicSessionDep, request: Request, response: Response):
     """With two-step verification on, `user` is null and `second_step` true: send the code to `/auth/second-step`."""
-    container.login_guard.attempt(body.email, container.clock.real_now())
+    # Everyone may open the public demo account, so a stranger's wrong guesses must not close it for the others.
+    if not (container.settings.demo_only and body.email == DEMO_EMAIL):
+        container.login_guard.attempt(body.email, container.clock.real_now())
     user = accounts.check_password(session, body.email, body.password)
     container.login_guard.succeeded(body.email)
     with container.pipeline.write_lock:

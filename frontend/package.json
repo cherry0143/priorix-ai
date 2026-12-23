@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "share": "vite build --config vite.share.config.ts && vite preview --config vite.share.config.ts",
     "build:demo": "vite build --config vite.demo.config.ts",
+    "build:live": "VITE_API_BASE_URL=same-origin VITE_SAVED_DEMO_URL=/saved/ vite build && DEMO_BASE=/saved/ DEMO_OUT=dist/saved npm run build:demo",
     "demo": "npm run build:demo && vite preview --config vite.demo.config.ts --outDir dist-demo --port 4180 --strictPort",
     "vercel:config": "node scripts/vercel-config.mjs",
     "typecheck": "tsc -b",

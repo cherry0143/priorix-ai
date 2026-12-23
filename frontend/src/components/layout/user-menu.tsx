@@ -9,7 +9,7 @@ import { Button } from "../ui/core";
 import { Popover } from "../ui/overlays";
 
 export function UserMenu({ collapsed }: { collapsed?: boolean }) {
-  const user = useSession().data?.user, logout = useLogout();
+  const session = useSession().data, user = session?.user, visitor = DEMO || session?.demo, logout = useLogout();
   if (!user) return null;
   return (
     <Popover align="start" className="w-60 p-3" trigger={
@@ -17,9 +17,9 @@ export function UserMenu({ collapsed }: { collapsed?: boolean }) {
         <CircleUserRound className="size-4 shrink-0" aria-hidden />{!collapsed && <span className="truncate">{user.email}</span>}
       </button>}>
       <p className="truncate text-[13px] font-medium" title={user.email}>{user.email}</p>
-      <p className="text-xs text-muted">{DEMO ? "Demo visitor" : user.is_admin ? "Administrator" : "Member"}</p>
-      {!DEMO && <Button asChild className="mt-3 w-full" size="sm"><Link to="/account"><ShieldCheck />Account security</Link></Button>}
-      <Button className="mt-2 w-full" size="sm" loading={logout.isPending} onClick={() => logout.mutate(undefined, { onError: (e) => toast.error(errorMessage(e)) })}>{!logout.isPending && <LogOut />}{DEMO ? "Leave the demo" : "Sign out"}</Button>
+      <p className="text-xs text-muted">{visitor ? "Demo visitor" : user.is_admin ? "Administrator" : "Member"}</p>
+      {!visitor && <Button asChild className="mt-3 w-full" size="sm"><Link to="/account"><ShieldCheck />Account security</Link></Button>}
+      <Button className="mt-2 w-full" size="sm" loading={logout.isPending} onClick={() => logout.mutate(undefined, { onError: (e) => toast.error(errorMessage(e)) })}>{!logout.isPending && <LogOut />}{visitor ? "Leave the demo" : "Sign out"}</Button>
     </Popover>
   );
 }

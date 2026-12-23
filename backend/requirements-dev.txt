@@ -1,0 +1,8 @@
+# Training, evaluation and tests, pinned to the versions this project was tested with (Python 3.11).
+-r requirements.txt
+joblib==1.6.0
+pandas==2.3.3
+pytest==8.4.2
+pytest-cov==7.1.0
+scikit-learn==1.7.2
+scipy==1.17.1

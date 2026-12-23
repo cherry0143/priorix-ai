@@ -7,14 +7,15 @@ import { useCallback, useEffect, useMemo, useState, type ComponentProps, type Fo
 import { useForm } from "react-hook-form";
 import { Link, Navigate, useLocation, useSearchParams } from "react-router";
 import { errorMessage } from "@/components/common/states";
-import { Logo, LogoMark, PageLoader } from "@/components/layout/logo";
+import { Logo, LogoMark } from "@/components/layout/logo";
 import { Button, describe, Field, Input } from "@/components/ui/core";
-import { useLogin, useLogout, useSecondStep, useSession, useSignup } from "@/hooks/session";
+import { useEnterDemo, useLogin, useLogout, useSecondStep, useSession, useSignup } from "@/hooks/session";
 import { useApplyTheme } from "@/hooks/use-preferences";
 import { loginSchema, signupSchema, type SignupForm } from "@/lib/validation";
 import { ApiError } from "@/services/api-client";
 import { EnvelopeStage, type Mood } from "./envelope-stage";
 import { GoogleButton, googleProblem } from "./google-button";
+import { LiveDemoOffline, SAVED_DEMO, WakingUp } from "./live-demo";
 
 /** What the envelopes react to. The forms report, the stage shows. */
 interface Reactions { feel: (mood: Mood) => void; refuse: () => void; celebrate: () => Promise<void>; celebrating: boolean; watch: { onFocusCapture: (e: FocusEvent) => void; onBlurCapture: () => void; onInput: (e: FormEvent) => void } }
@@ -96,6 +97,21 @@ function DemoEntry({ reactions }: { reactions: Reactions }) {
   );
 }
 
+/** The public live demo has no password field, so nobody types a real one. */
+function LiveEntry({ reactions }: { reactions: Reactions }) {
+  const enter = useEnterDemo(reactions.celebrate);
+  return (
+    <>
+      <Rise order={0}><h1 className="text-[28px] leading-tight font-semibold tracking-tight">Try PRIORIX AI live</h1></Rise>
+      <Rise order={1}><p className="mt-2 text-muted">Explore 300 fictional emails, or write your own and watch the engine score it. No account needed.</p></Rise>
+      <form className="mt-7" onSubmit={(e) => { e.preventDefault(); enter.mutate(undefined, { onError: reactions.refuse }); }}><Rise order={2}><SubmitButton pending={enter.isPending} done={reactions.celebrating} doneLabel="Welcome">Open the live demo</SubmitButton></Rise></form>
+      {enter.isError && <p role="alert" className="mt-3 text-[13px] text-critical-ink">{errorMessage(enter.error)}</p>}
+      <Rise order={3}><p role="note" className="mt-6 rounded-lg bg-primary-subtle px-4 py-3 text-[13px] text-primary-ink"><strong className="font-semibold">This demo is shared.</strong> Everyone sees what you add, so do not enter real emails. It is reset every night.</p></Rise>
+      {SAVED_DEMO && <Rise order={4}><p className="mt-5 text-center text-[13px] text-muted">Slow connection? <a href={SAVED_DEMO} className="font-medium text-primary-ink underline-offset-4 hover:underline">Open the saved demo</a></p></Rise>}
+    </>
+  );
+}
+
 /** Serves /login and /signup, so the envelopes stay in place when changing between them. */
 export function AccountPage() {
   useApplyTheme();
@@ -111,11 +127,12 @@ export function AccountPage() {
     };
     return { feel: setMood, refuse, celebrate, celebrating: mood === "success", watch: { onFocusCapture: (e) => react(e.target as HTMLInputElement), onInput: (e) => react(e.target as HTMLInputElement), onBlurCapture: () => setMood((m) => (m === "success" || m === "error" ? m : "watching")) } };
   }, [mood, refuse, celebrate]);
-  const step = session.data?.second_step ? "code" : creating ? "signup" : "login", title = DEMO ? "Demo" : step === "code" ? "Enter your code" : creating ? "Create your account" : "Sign in";
+  const step = session.data?.second_step ? "code" : creating ? "signup" : "login", title = DEMO || session.data?.demo ? "Demo" : step === "code" ? "Enter your code" : creating ? "Create your account" : "Sign in";
   useEffect(() => { document.title = `${title} · PRIORIX AI`; }, [title]);
   // The mistake is over once the person has seen it.
   useEffect(() => { if (mood !== "error") return; const timer = setTimeout(() => setMood("watching"), 1600); return () => clearTimeout(timer); }, [mood, shakes]);
-  if (session.isPending && !session.errorUpdateCount) return <PageLoader />;
+  if (session.isPending && !session.errorUpdateCount) return <WakingUp />;
+  if (!session.data && SAVED_DEMO) return <LiveDemoOffline onRetry={() => void session.refetch()} />;
   if (session.data?.user) return <Navigate to={from} replace />;
   if (creating && step !== "code" && session.data && !session.data.signup_open) return <Navigate to="/login" replace state={location.state} />;
   return (
@@ -128,7 +145,7 @@ export function AccountPage() {
       </div>
       <main className="flex items-start justify-center px-5 py-8 sm:items-center lg:py-12"><div className="w-full max-w-sm">
         <div className="mb-8 hidden justify-start max-lg:flex"><Logo /></div>
-        <div key={step}>{DEMO ? <DemoEntry reactions={reactions} /> : step === "code" ? <SecondStep reactions={reactions} /> : <CredentialsForm creating={creating} reactions={reactions} />}</div>
+        <div key={step}>{DEMO ? <DemoEntry reactions={reactions} /> : session.data?.demo ? <LiveEntry reactions={reactions} /> : step === "code" ? <SecondStep reactions={reactions} /> : <CredentialsForm creating={creating} reactions={reactions} />}</div>
       </div></main>
     </div>
   );

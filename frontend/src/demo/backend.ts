@@ -94,7 +94,7 @@ export function createDemoBackend(load: Loader = fromSite) {
     return saved;
   }
 
-  const session = () => ({ user: sessionStorage.getItem(OPEN) ? { id: 1, email: DEMO_USER, is_admin: false } : null, second_step: false, signup_open: false, google: false });
+  const session = () => ({ user: sessionStorage.getItem(OPEN) ? { id: 1, email: DEMO_USER, is_admin: false } : null, second_step: false, signup_open: false, google: false, demo: false });
   function reset() { day = null; clock = null; return status(); }
 
   return async function answer({ method, path, query: q, body }: Call): Promise<unknown> {

@@ -4,7 +4,7 @@ Tests and smoke test run on 23 December 2026, the leakage audit on 22 December, 
 
 | Command | Result |
 |---|---|
-| `python -m pytest --cov=app --cov=training` | **336 passed**, 0 failed, 3 skipped (they need Postgres). The integration tests also pass on Postgres 16; coverage was 90% at the last measurement, before the 72 newest tests |
+| `python -m pytest --cov=app --cov=training` | **336 passed**, 0 failed, 5 skipped (they need Postgres). The integration tests also pass on Postgres 16; coverage was 90% at the last measurement, before the 72 newest tests |
 | `python -m scripts.smoke_test` against a live server | **21 of 21 checks passed** |
 | `python -m training.leakage_audit` | **PASS** (14 verified, 3 not verifiable) |
 

@@ -16,5 +16,5 @@ class PriorityClassifier:
         model = self.registry.get("priority")
         if model is None or not model_texts:
             return [None] * len(model_texts)
-        known_terms = model.pipeline.named_steps["tfidf"].transform(model_texts).getnnz(axis=1)
+        known_terms = [len(model.model.features(text)[0]) for text in model_texts]
         return [p if n >= MIN_KNOWN_TERMS else None for p, n in zip(predict_many(model, model_texts), known_terms)]

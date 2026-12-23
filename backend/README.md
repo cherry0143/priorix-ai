@@ -41,14 +41,15 @@ Conversation state is computed from timestamped messages and events for any mome
 
 ## Install
 
-Python 3.11 is required. Run everything from `backend/`. The first install downloads about 1 GB, including PyTorch.
+Python 3.11 or newer; training was done with 3.11. Run everything from `backend/`. The server needs about 360 MB of packages. It runs the trained models with
+NumPy and ONNX Runtime; scikit-learn is needed only for training, and PyTorch not at all.
 
 Linux and macOS:
 
 ```bash
 python3.11 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements-dev.txt     # requirements.txt alone is enough to run the server
 cp .env.example .env
 ```
 
@@ -57,12 +58,9 @@ Windows (PowerShell):
 ```powershell
 py -3.11 -m venv .venv
 .venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 Copy-Item .env.example .env
 ```
-
-On Linux, install the CPU build of PyTorch first to avoid the large CUDA packages:
-`pip install torch --index-url https://download.pytorch.org/whl/cpu`.
 
 The embedding model (about 90 MB) downloads once, at first use.
 
@@ -145,6 +143,12 @@ For a public demo with the 300 fictional emails:
 The script never reads `priorix.db`, and stops if the database holds other tables or real accounts. Run the public server with `PRIORIX_DEMO_ONLY=true`:
 then nobody can create an account or connect Google.
 
+## Live demo on Vercel
+
+`index.py` is the entry point of the public demo: the full engine with one shared account of fictional emails. Sign-up and Google are closed there, whatever the settings say.
+Deploy it from this folder with `npx vercel deploy --prod`, because the trained models are not in the repository. `.vercelignore` uploads only what it needs, never a database, key or `.env` file.
+It needs two environment variables: `PRIORIX_DATABASE_URL` and `CRON_SECRET` (at least 16 characters). Every night `/api/v1/demo/reset` returns the demo to its first state.
+
 ## Connect Gmail
 
 Each user can connect the Gmail account with the address they signed in with. Access is read-only. The demo account cannot be connected.
@@ -205,7 +209,6 @@ Weights, bands and floors are engineering assumptions. Change the weights in `.e
 | Problem | Fix |
 |---|---|
 | `/ready` says `degraded` | The response names the component. Models: run the training commands. NLP: reinstall requirements |
-| "trained with scikit-learn X" | Retrain after changing versions |
 | "does not match its recorded checksum" | The model file changed; retrain it |
 | 503 from `/analytics` | Run `python -m training.evaluate` |
 | 403 `local_only` | Use `localhost` or `127.0.0.1`, or set `PRIORIX_LOCAL_ONLY=false` on a trusted network |
@@ -238,5 +241,5 @@ Speed on an Apple Silicon laptop with 16 GB: 300 emails uploaded and analysed in
 ## Dependency versions
 
 Pinned in [requirements.txt](requirements.txt). Main ones: FastAPI 0.168.4, Pydantic 2.14.4, SQLAlchemy 2.0.59, scikit-learn 1.7.2, spaCy 3.8.21,
-sentence-transformers 5.7.0, PyTorch 2.16.0.
+ONNX Runtime 1.32.0.
 

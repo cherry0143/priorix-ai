@@ -112,6 +112,8 @@ class AnalysisPipeline:
             text_hash=text_key(embedding_text(clean)), received_at=as_of, ingested_at=now, is_auto_reply=clean.is_auto_reply,
             reference_ids=reference_ids(entities),
         )
+        if item.vector is not None and session.bind.dialect.name != "sqlite":
+            self.index.refresh(session)  # other servers may share this database
         similar = [] if item.vector is None else self.index.search(
             session.info["owner_id"], item.vector, as_of, None, min(self.settings.similar_email_min_cosine, self.settings.same_sender_thread_min_cosine), limit=20)
         amounts = {e.normalized_value for e in entities if e.entity_type == "MONETARY_AMOUNT"}
