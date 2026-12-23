@@ -1,3 +1,4 @@
+import { DEMO } from "@/demo/config";
 import { ArrowRight, FastForward, RotateCcw, TriangleAlert } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router";
@@ -73,9 +74,9 @@ export default function SimulationPage() {
           </div>
           {history.length > 1 && <div className="border-t border-border px-6 py-3"><StepRail history={history} selected={index} onSelect={setPicked} /></div>}
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-border px-6 py-3.5">
-            <div role="group" aria-label="Advance time" className="flex flex-wrap gap-2">{STEPS.map(([amount, label]) => <Button key={amount} variant={amount === 24 ? "primary" : "outline"} loading={advance.isPending && advance.variables.hours === amount} disabled={busy || (!active && !begin)} onClick={() => run(amount)}>{label}</Button>)}</div>
-            <form className="flex items-center gap-2" onSubmit={(e) => { e.preventDefault(); if (valid) run(step); }}><Input aria-label="Custom hours" type="number" min={0.5} max={8760} step={0.5} placeholder="Hours" value={hours} onChange={(e) => setHours(e.target.value)} className="h-9 w-22" />{valid && <Button type="submit" disabled={busy}><FastForward />Advance</Button>}</form>
-            {!active && <div className="ml-auto flex flex-wrap items-center gap-2 text-[13px]"><span className="text-muted">Start from</span><Segmented<Start> label="Starting point" value={start} onChange={setStart} options={[{ value: "weeks", label: "3 weeks before the last email" }, { value: "week", label: "1 week" }, { value: "latest", label: "Last email" }, { value: "custom", label: "Other" }]} />
+            <div role="group" aria-label="Advance time" className="flex flex-wrap gap-2">{STEPS.filter(([amount]) => !DEMO || amount === 24 || amount === 72).map(([amount, label]) => <Button key={amount} variant={amount === 24 ? "primary" : "outline"} loading={advance.isPending && advance.variables.hours === amount} disabled={busy || (!active && !begin)} onClick={() => run(amount)}>{label}</Button>)}</div>
+            {!DEMO && <form className="flex items-center gap-2" onSubmit={(e) => { e.preventDefault(); if (valid) run(step); }}><Input aria-label="Custom hours" type="number" min={0.5} max={8760} step={0.5} placeholder="Hours" value={hours} onChange={(e) => setHours(e.target.value)} className="h-9 w-22" />{valid && <Button type="submit" disabled={busy}><FastForward />Advance</Button>}</form>}
+            {!active && !DEMO && <div className="ml-auto flex flex-wrap items-center gap-2 text-[13px]"><span className="text-muted">Start from</span><Segmented<Start> label="Starting point" value={start} onChange={setStart} options={[{ value: "weeks", label: "3 weeks before the last email" }, { value: "week", label: "1 week" }, { value: "latest", label: "Last email" }, { value: "custom", label: "Other" }]} />
               {start === "custom" && <Input aria-label="Start from" type="datetime-local" value={custom} max={status.data && isoToWallTime(status.data.real_time, prefs.timeZone)} onChange={(e) => setCustom(e.target.value)} className="h-9 w-52 text-[13px]" />}</div>}
           </div>
         </section>

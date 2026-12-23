@@ -22,6 +22,7 @@ import { ClassificationContent, ReviewFlags, WorkflowContent } from "../email-re
 import { PriorityGauge } from "../email-review/priority-panel";
 import { earning, FactorRows, RuleSteps, ScoreTrack } from "../email-review/score-build";
 import { ThreadContext } from "../email-review/thread-context";
+import { DEMO, presentTime } from "@/demo/config";
 import { EXAMPLES } from "./examples";
 
 const API_FIELDS: Record<string, keyof AnalyzeForm> = { sender: "sender", recipients: "recipients", subject: "subject", body: "body", received_at: "receivedAt", in_reply_to: "inReplyTo" };
@@ -33,7 +34,7 @@ function Results({ data, onAgain }: { data: AnalyzeResponse; onAgain: () => void
   const sections = [
     <div key="score" className="flex items-center gap-4"><PriorityGauge score={p.score} level={p.level} size={84} />
       <div className="min-w-0 text-[13px]"><p className="text-lg leading-6 font-semibold tracking-tight">{PRIORITY_STYLE[p.level].label}<span className="text-[13px] font-medium">{p.hidden_critical ? " without any urgent wording" : p.fake_urgency ? " despite urgent wording" : ""}</span></p><p>{reason.text}</p>{reason.quote && <p className="line-clamp-2 text-xs text-muted">“{reason.quote}”</p>}
-        <p className="mt-0.5 text-xs text-muted">{data.already_existed ? "This email was already stored, so its saved analysis is shown." : data.processing_ms !== undefined ? `Analyzed by the backend in ${formatNumber(data.processing_ms)} ms.` : "Analyzed without saving."}</p></div></div>,
+        <p className="mt-0.5 text-xs text-muted">{data.already_existed ? "This email was already stored, so its saved analysis is shown." : data.processing_ms !== undefined ? `Analyzed by the backend in ${formatNumber(data.processing_ms)} ms.` : DEMO ? "Saved result from the real engine." : "Analyzed without saving."}</p></div></div>,
     <Block key="flow" title="Recommended workflow"><WorkflowContent review={data} readOnly /></Block>,
     <Block key="why" title="Why this priority?"><ScoreTrack calculation={calculation} order={order} /><div className="mt-2"><FactorRows factors={p.factors} order={order} /></div>{!!p.applied_rules.length && <div className="mt-3 border-t pt-3"><RuleSteps rules={p.applied_rules} /></div>}</Block>,
     data.prediction.review_reasons.length ? <ReviewFlags key="flags" reasons={data.prediction.review_reasons} /> : null,
@@ -51,7 +52,7 @@ function Results({ data, onAgain }: { data: AnalyzeResponse; onAgain: () => void
 
 function Examples({ onPick }: { onPick: (index: number) => void }) {
   return (
-    <div className="p-5"><h2 className="text-sm font-semibold tracking-tight">Try an example</h2><p className="mt-0.5 text-[13px] text-muted">Each one fills the form. The answer always comes from the backend.</p>
+    <div className="p-5"><h2 className="text-sm font-semibold tracking-tight">Try an example</h2><p className="mt-0.5 text-[13px] text-muted">Each one fills the form. {DEMO ? "The answers were saved from the real engine." : "The answer always comes from the backend."}</p>
       <ul className="-mx-2 mt-3">{EXAMPLES.map((x, i) => <li key={x.label} className="border-b last:border-0"><button type="button" aria-label={x.label} onClick={() => onPick(i)} className="group flex w-full items-center gap-3 rounded-lg px-2 py-2.5 text-left hover:bg-surface-2"><span className="min-w-0 flex-1"><span className="block text-[13px] font-medium">{x.label}</span><span className="block truncate text-xs text-muted">{x.subject}</span></span><ArrowRight className="size-4 text-muted opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden /></button></li>)}</ul></div>
   );
 }
@@ -64,7 +65,7 @@ function Line({ id, label, error, children }: { id: string; label: string; error
 
 export default function AnalyzePage() {
   const { timeZone } = useDatePreferences(), analyze = useAnalyze(), followUp = useLocation().state as FollowUpState | null, results = useRef<HTMLDivElement>(null);
-  const blank = (): AnalyzeForm => ({ sender: "", recipients: "", subject: "", body: "", receivedAt: isoToWallTime(Date.now(), timeZone), inReplyTo: "", persist: true });
+  const blank = (): AnalyzeForm => ({ sender: "", recipients: "", subject: "", body: "", receivedAt: isoToWallTime(presentTime(), timeZone), inReplyTo: "", persist: true });
   const [defaults] = useState(() => ({ ...blank(), ...(followUp ?? {}) }));
   const form = useForm<AnalyzeForm>({ resolver: zodResolver(analyzeSchema), defaultValues: defaults });
   const { register, handleSubmit, reset, setError, setFocus, setValue, control, formState: { errors } } = form;
@@ -83,7 +84,7 @@ export default function AnalyzePage() {
   const plain = "h-10 rounded-none border-0 bg-transparent px-0 hover:border-0 focus:outline-none";
   return (
     <>
-      <PageHeader title="Analyze Email" description="Run one email through the live engine." />
+      <PageHeader title="Analyze Email" description={DEMO ? "Saved results for six example emails. Live scoring needs the full version." : "Run one email through the live engine."} />
       <div className="grid items-start gap-3 lg:grid-cols-2">
         <Card className="lg:sticky lg:top-18">
           <form noValidate onSubmit={(e) => { e.preventDefault(); void submit(); }}>
@@ -93,7 +94,7 @@ export default function AnalyzePage() {
             <div className="px-5 pt-3"><label htmlFor="body" className="sr-only">Message</label><Textarea {...describe("body", errors.body?.message)} placeholder="Write or paste the email" className="h-[clamp(9rem,34vh,22rem)] resize-none rounded-none border-0 bg-transparent px-0 py-0 text-[15px] focus:outline-none" {...register("body")} />{errors.body && <p id="body-error" role="alert" className="pb-2 text-xs text-critical-ink">{errors.body.message}</p>}</div>
             <Line id="receivedAt" label="Received" error={errors.receivedAt?.message}><Input {...describe("receivedAt", errors.receivedAt?.message)} type="datetime-local" className={`${plain} w-52 flex-none text-[13px]`} {...register("receivedAt")} /><span className="hidden truncate text-xs text-muted sm:block" title={`“Tomorrow” in the email is counted from this time, in ${timeZone}`}>“Tomorrow” counts from here</span></Line>
             <Line id="inReplyTo" label="In reply to" error={errors.inReplyTo?.message}><Input {...describe("inReplyTo", errors.inReplyTo?.message)} autoComplete="off" placeholder="Message ID, optional" className={`${plain} font-mono text-xs`} {...register("inReplyTo")} /></Line>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3"><label htmlFor="persist" className="mr-auto flex cursor-pointer items-center gap-2 text-[13px]"><Switch id="persist" aria-label="Save to inbox" checked={persist} onCheckedChange={(v) => setValue("persist", v)} />Save to inbox</label><Button variant="ghost" onClick={clear} disabled={analyze.isPending}>Clear</Button><Button type="submit" variant="primary" loading={analyze.isPending}>{!analyze.isPending && <ScanText />}Analyze email</Button></div>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3">{DEMO ? <span className="mr-auto" /> : <label htmlFor="persist" className="mr-auto flex cursor-pointer items-center gap-2 text-[13px]"><Switch id="persist" aria-label="Save to inbox" checked={persist} onCheckedChange={(v) => setValue("persist", v)} />Save to inbox</label>}<Button variant="ghost" onClick={clear} disabled={analyze.isPending}>Clear</Button><Button type="submit" variant="primary" loading={analyze.isPending}>{!analyze.isPending && <ScanText />}Analyze email</Button></div>
           </form>
         </Card>
         <Card className="scroll-mt-20" aria-label="Analysis results"><div ref={results} />

@@ -35,4 +35,4 @@ export const routes: RouteObject[] = [accountPage("/login"), accountPage("/signu
     { path: "*", handle: { title: "Not found" }, element: <NotFound /> },
   ],
 }];
-export const createRouter = () => createBrowserRouter(routes);
+export const createRouter = () => createBrowserRouter(routes, { basename: import.meta.env.BASE_URL });

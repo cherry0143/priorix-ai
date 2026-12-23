@@ -1,3 +1,4 @@
+import { DEMO } from "@/demo/config";
 import { useQueries } from "@tanstack/react-query";
 import { CircleCheck, Clock, ListChecks, Mail, MessageSquarePlus, MessagesSquare, RotateCcw, UserPen, type LucideIcon } from "lucide-react";
 import { useMemo, useState, type ReactNode } from "react";
@@ -85,7 +86,7 @@ function Detail({ data }: { data: ConversationDetail }) {
   return (
     <div className="min-w-0">
       <div className="flex flex-wrap items-start justify-between gap-3 border-b px-5 py-3"><div className="min-w-0"><h2 className="text-base font-semibold tracking-tight wrap-break-word">{data.subject || "(no subject)"}</h2><p className="mt-0.5 text-xs text-muted">{plural(data.message_count, "message")} {data.participants.length > 1 ? "between" : "from"} {data.participants.join(" and ")}</p></div>
-        <span className="flex items-center gap-2"><CaseBadge status={data.status} /><Button size="sm" onClick={reply} disabled={!last || !reviews.has(last.id)}><MessageSquarePlus />Analyze a follow-up</Button></span></div>
+        <span className="flex items-center gap-2"><CaseBadge status={data.status} />{!DEMO && <Button size="sm" onClick={reply} disabled={!last || !reviews.has(last.id)}><MessageSquarePlus />Analyze a follow-up</Button>}</span></div>
       <div className="grid xl:grid-cols-[1fr_17rem]">
         <ol aria-label="Case timeline" className="relative min-w-0 self-start px-5 pt-5 before:absolute before:top-6 before:bottom-8 before:left-9 before:w-px before:bg-border">{items.map((i) => i.node)}</ol>
         <aside aria-label="Case summary" className="order-first border-b px-5 py-5 xl:order-none xl:border-b-0 xl:border-l">{fromCustomer.length > 1 && <PriorityTrend messages={fromCustomer} />}<h3 className="mb-2.5 text-sm font-semibold tracking-tight">Case summary</h3>

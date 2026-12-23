@@ -8,6 +8,8 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "share": "vite build --config vite.share.config.ts && vite preview --config vite.share.config.ts",
+    "build:demo": "vite build --config vite.demo.config.ts",
+    "demo": "npm run build:demo && vite preview --config vite.demo.config.ts --outDir dist-demo --port 4180 --strictPort",
     "vercel:config": "node scripts/vercel-config.mjs",
     "typecheck": "tsc -b",
     "lint": "eslint .",

@@ -1,3 +1,5 @@
+import { DEMO } from "@/demo/config";
+import { DEMO_LOGIN } from "@/demo/parts";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Check, Eye, EyeOff } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
@@ -31,10 +33,10 @@ function PasswordInput({ shown, onToggle, ...props }: ComponentProps<"input"> & 
     </div>
   );
 }
-function SubmitButton({ children, pending, done, disabled }: { children: ReactNode; pending: boolean; done: boolean; disabled?: boolean }) {
+function SubmitButton({ children, pending, done, doneLabel = "Signed in", disabled }: { children: ReactNode; pending: boolean; done: boolean; doneLabel?: string; disabled?: boolean }) {
   return (
     <motion.div whileTap={{ scale: 0.98 }}><Button type="submit" variant="primary" className={`h-11 w-full text-sm ${done ? "disabled:opacity-100" : ""}`} loading={pending && !done} disabled={done || disabled}>
-      {done ? <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 420, damping: 14 }} className="flex items-center gap-2"><Check />Signed in</motion.span> : children}</Button></motion.div>
+      {done ? <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 420, damping: 14 }} className="flex items-center gap-2"><Check />{doneLabel}</motion.span> : children}</Button></motion.div>
   );
 }
 
@@ -82,6 +84,18 @@ function CredentialsForm({ creating, reactions }: { creating: boolean; reactions
   );
 }
 
+function DemoEntry({ reactions }: { reactions: Reactions }) {
+  const open = useLogin(reactions.celebrate);
+  return (
+    <>
+      <Rise order={0}><h1 className="text-[28px] leading-tight font-semibold tracking-tight">Explore PRIORIX AI</h1></Rise>
+      <Rise order={1}><p className="mt-2 text-muted">See how it scored 300 fictional emails, and why. No account needed.</p></Rise>
+      <form className="mt-7" onSubmit={(e) => { e.preventDefault(); open.mutate(DEMO_LOGIN); }}><Rise order={2}><SubmitButton pending={open.isPending} done={reactions.celebrating} doneLabel="Welcome">Open the demo</SubmitButton></Rise></form>
+      <Rise order={3}><p role="note" className="mt-6 rounded-lg bg-primary-subtle px-4 py-3 text-[13px] text-primary-ink"><strong className="font-semibold">This is a saved demo.</strong> It shows real results from the engine, as of 16 December 2026. It does not score new emails.</p></Rise>
+    </>
+  );
+}
+
 /** Serves /login and /signup, so the envelopes stay in place when changing between them. */
 export function AccountPage() {
   useApplyTheme();
@@ -97,7 +111,7 @@ export function AccountPage() {
     };
     return { feel: setMood, refuse, celebrate, celebrating: mood === "success", watch: { onFocusCapture: (e) => react(e.target as HTMLInputElement), onInput: (e) => react(e.target as HTMLInputElement), onBlurCapture: () => setMood((m) => (m === "success" || m === "error" ? m : "watching")) } };
   }, [mood, refuse, celebrate]);
-  const step = session.data?.second_step ? "code" : creating ? "signup" : "login", title = step === "code" ? "Enter your code" : creating ? "Create your account" : "Sign in";
+  const step = session.data?.second_step ? "code" : creating ? "signup" : "login", title = DEMO ? "Demo" : step === "code" ? "Enter your code" : creating ? "Create your account" : "Sign in";
   useEffect(() => { document.title = `${title} · PRIORIX AI`; }, [title]);
   // The mistake is over once the person has seen it.
   useEffect(() => { if (mood !== "error") return; const timer = setTimeout(() => setMood("watching"), 1600); return () => clearTimeout(timer); }, [mood, shakes]);
@@ -114,7 +128,7 @@ export function AccountPage() {
       </div>
       <main className="flex items-start justify-center px-5 py-8 sm:items-center lg:py-12"><div className="w-full max-w-sm">
         <div className="mb-8 hidden justify-start max-lg:flex"><Logo /></div>
-        <div key={step}>{step === "code" ? <SecondStep reactions={reactions} /> : <CredentialsForm creating={creating} reactions={reactions} />}</div>
+        <div key={step}>{DEMO ? <DemoEntry reactions={reactions} /> : step === "code" ? <SecondStep reactions={reactions} /> : <CredentialsForm creating={creating} reactions={reactions} />}</div>
       </div></main>
     </div>
   );

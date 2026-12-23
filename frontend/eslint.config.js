@@ -5,7 +5,7 @@ import globals from "globals";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["dist", "dist-share", ".e2e-dist", "node_modules", "src/types/api.generated.ts", "public"] },
+  { ignores: ["dist", "dist-share", "dist-demo", "test-results", "playwright-report", ".e2e-dist", "node_modules", "src/types/api.generated.ts", "public"] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   jsxA11y.flatConfigs.recommended,

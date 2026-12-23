@@ -50,6 +50,7 @@ export type Query = Record<string, string | number | boolean | null | undefined>
 interface Options { query?: Query; body?: unknown; signal?: AbortSignal; method?: "GET" | "POST" | "PATCH"; as?: "json" | "text" }
 
 export async function request<T>(path: string, { query, body, signal, method = body === undefined ? "GET" : "POST", as = "json" }: Options = {}): Promise<T> {
+  if (import.meta.env.VITE_DEMO === "true") return (await (await import("@/demo/backend")).answer({ method, path, query: query ?? {}, body })) as T;
   const url = new URL(BASE_URL + path);
   for (const [key, value] of Object.entries(query ?? {})) if (value !== undefined && value !== null && value !== "") url.searchParams.set(key, String(value));
   const timeout = AbortSignal.timeout(TIMEOUT_MS);

@@ -1,3 +1,4 @@
+import { DEMO } from "@/demo/config";
 import { ChartNoAxesColumn, FastForward, Inbox, LayoutDashboard, ListChecks, MessagesSquare, PanelLeftClose, PanelLeftOpen, ScanText, Settings, Tags, type LucideIcon } from "lucide-react";
 import { NavLink } from "react-router";
 import { useDashboard, useReadiness } from "@/hooks/queries";
@@ -22,11 +23,11 @@ export const NAVIGATION: { heading?: string; items: NavItem[] }[] = [
 
 export function BackendStatus({ collapsed }: { collapsed?: boolean }) {
   const { data, isError, isPending } = useReadiness();
-  const state = isPending ? { label: "Connecting", tone: "bg-none" } : isError ? { label: "Backend offline", tone: "bg-critical" }
+  const state = DEMO ? { label: "Saved demo", tone: "bg-primary" } : isPending ? { label: "Connecting", tone: "bg-none" } : isError ? { label: "Backend offline", tone: "bg-critical" }
     : data.status === "ready" ? { label: "Backend ready", tone: "bg-low" } : data.status === "degraded" ? { label: "Backend degraded", tone: "bg-medium" } : { label: "Backend not ready", tone: "bg-critical" };
   return (
-    <Tooltip content={collapsed ? state.label : "Open system health"} side="right">
-      <NavLink to="/settings" aria-label={`${state.label}. Open system health`} className={cn("flex h-8 items-center gap-2 rounded-lg px-2.5 text-xs text-muted hover:bg-surface-2 hover:text-foreground", collapsed && "justify-center px-0")}>
+    <Tooltip content={collapsed ? state.label : DEMO ? "About this demo" : "Open system health"} side="right">
+      <NavLink to="/settings" aria-label={DEMO ? "Saved demo. About this demo" : `${state.label}. Open system health`} className={cn("flex h-8 items-center gap-2 rounded-lg px-2.5 text-xs text-muted hover:bg-surface-2 hover:text-foreground", collapsed && "justify-center px-0")}>
         <span className={cn("size-2 rounded-full", state.tone)} aria-hidden />{!collapsed && <span role="status">{state.label}</span>}
       </NavLink>
     </Tooltip>

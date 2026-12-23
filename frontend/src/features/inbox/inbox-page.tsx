@@ -1,3 +1,4 @@
+import { DEMO } from "@/demo/config";
 import { Columns2, Download, Inbox, List, MailOpen, SearchX, Upload } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
@@ -76,7 +77,7 @@ export default function InboxPage() {
     <>
       <PageHeader title="Smart Inbox" description={list.data ? <span aria-live="polite">{plural(list.data.total, "email")}{filtered ? " match the current filters" : ""}</span> : "Loading emails"}
         actions={<><Segmented label="Inbox layout" className="hidden lg:block" value={split ? "split" : "table"} onChange={(v) => change({ view: v === "split" ? "split" : null, selected: null }, true)} options={[{ value: "table", name: "Table view", label: <List /> }, { value: "split", name: "Split view", label: <Columns2 /> }]} />
-          <Button onClick={() => void download()} loading={exporting}>{!exporting && <Download />}Export</Button><Button onClick={() => setImporting(true)}><Upload />Import CSV</Button></>} />
+          <Button onClick={() => void download()} loading={exporting}>{!exporting && <Download />}Export</Button>{!DEMO && <Button onClick={() => setImporting(true)}><Upload />Import CSV</Button>}</>} />
       <Card className="overflow-clip">
         <div className="border-b px-4 py-2.5"><FilterBar params={params} onChange={change} /></div>
         {list.isPending ? <RowsSkeleton rows={12} /> : list.isError && !list.data ? <ErrorState error={list.error} onRetry={() => void list.refetch()} />

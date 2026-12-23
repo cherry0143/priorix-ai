@@ -1,3 +1,5 @@
+import { DEMO } from "@/demo/config";
+import { DemoBanner } from "@/demo/parts";
 import { FastForward, Menu, RotateCcw, ScanText, Search } from "lucide-react";
 import { Dialog as RDialog } from "radix-ui";
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
@@ -71,6 +73,7 @@ export function AppShell() {
             <Button className="hidden text-muted md:inline-flex" aria-label="Search emails and pages" onClick={() => setPalette(true)}><Search />Search<Kbd>{/Mac|iPhone/.test(navigator.userAgent) ? "⌘K" : "Ctrl K"}</Kbd></Button>
             {pathname !== "/analyze" && <Button asChild variant="primary"><Link to="/analyze" aria-label="Analyze Email"><ScanText /><span className="hidden sm:inline">Analyze Email</span></Link></Button>}
           </div>
+          {DEMO && <DemoBanner />}
           {pathname !== "/simulator" && <SimulationBanner />}
         </header>
         <main id="main" tabIndex={-1} className="mx-auto max-w-[1600px] px-4 py-4 outline-none md:px-6"><DocumentTitle /><PageSlotsContext value={slots}><Suspense fallback={<PageLoader />}><Outlet /></Suspense></PageSlotsContext></main>

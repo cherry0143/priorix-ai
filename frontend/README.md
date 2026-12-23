@@ -42,6 +42,15 @@ One temporary public link, free, with everything still running on this computer.
 
 Create your account before sharing: the first person to sign up becomes the administrator, and sign-up then closes. Visitors need an account; set `PRIORIX_ALLOW_SIGNUP=true` in the backend's `.env` to let them create one. Press Ctrl+C in the third terminal to close the link.
 
+### Demo website without a server
+
+`npm run build:demo` builds `dist-demo`: the same app, answering from the engine's saved results for the 300 fictional emails. Any static host can serve it, day and night.
+It is marked as a saved demo on every screen, does not score new emails, and contacts no server. `npm run demo` shows it on http://localhost:4180/priorix-ai/.
+
+- Save the results again after a change to the engine: `.venv/bin/python -m scripts.export_saved_demo` in `backend`. It uses a temporary database, never your own.
+- It is built for the address `/priorix-ai/` of GitHub Pages. For Vercel or another address: `DEMO_BASE=/ npm run build:demo`.
+- `src/tests/demo.test.ts` compares its filtering and paging with 138 answers of the real backend.
+
 ### Fixed address on Vercel
 
 Vercel hosts the screens only; the backend stays on this computer behind the open tunnel (not one limited with `--allowed-mail`).

@@ -1,3 +1,4 @@
+import { DEMO } from "@/demo/config";
 import { ArrowLeft, ChevronLeft, ChevronRight, MailX, UserPen } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router";
@@ -64,7 +65,7 @@ function Review({ review, id, correct }: { review: EmailReview; id: number; corr
               {review.prediction.review_reasons.length > 0 && <div className="p-3"><ReviewFlags reasons={review.prediction.review_reasons} /></div>}
               {review.workflows.length > 1 && <Section title="Recommended workflow"><WorkflowContent review={review} /></Section>}
               <Section title="Classification"><ClassificationContent review={review} /></Section>
-              <Section title="Human feedback"><FeedbackContent review={review} id={id} onCorrect={correct} /></Section>
+              {!DEMO && <Section title="Human feedback"><FeedbackContent review={review} id={id} onCorrect={correct} /></Section>}
             </div>
           </Card>
         </div>
@@ -88,7 +89,7 @@ export default function ReviewPage() {
     <>
       <PageHeader title={data ? data.email.subject || "(no subject)" : "Loading email"} description={data?.duplicate.is_duplicate ? <Link to={`/inbox/${data.duplicate.duplicate_of}`} className="hover:underline">Duplicate of email {data.duplicate.duplicate_of}</Link> : undefined}
         leading={<Button asChild variant="ghost" size="sm" className="-ml-2"><Link to={`/inbox${context ? `?${context}` : ""}`}><ArrowLeft />Inbox</Link></Button>}
-        actions={<>{position && <span className="tnum text-xs text-muted">{position}</span>}<NavButton to={previous} label="Previous email"><ChevronLeft /></NavButton><NavButton to={next} label="Next email"><ChevronRight /></NavButton><Button disabled={!data} onClick={() => setCorrecting(true)}><UserPen />Correct</Button></>} />
+        actions={<>{position && <span className="tnum text-xs text-muted">{position}</span>}<NavButton to={previous} label="Previous email"><ChevronLeft /></NavButton><NavButton to={next} label="Next email"><ChevronRight /></NavButton>{!DEMO && <Button disabled={!data} onClick={() => setCorrecting(true)}><UserPen />Correct</Button>}</>} />
       {isPending ? <LoadingReview /> : error ? <Card><ErrorState error={error} onRetry={() => void refetch()} /></Card> : <><Review key={id} review={data} id={id} correct={() => setCorrecting(true)} /><HumanFeedbackDialog review={data} id={id} open={correcting} onOpenChange={setCorrecting} /></>}
     </>
   );

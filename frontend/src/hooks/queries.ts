@@ -1,5 +1,6 @@
 import { keepPreviousData, useMutation, useQueries, useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import { useMemo, useSyncExternalStore } from "react";
+import { presentTime } from "@/demo/config";
 import { keys } from "@/lib/query-keys";
 import { analyzeEmail, exportEmails, getEmail, getSimilar, getUpload, listEmails, runCounterfactual, uploadCsv, type EmailListQuery } from "@/services/emails";
 import { analytics, categories, conversations, feedback, health, simulation, workflows, type ConversationQuery, type EvaluationTask, type WorkflowQuery } from "@/services/resources";
@@ -54,11 +55,11 @@ export const useCounterfactual = (id: number, disabled: FactorName[]) => useQuer
 
 // ------------------------------------------------------------------ time
 const listeners = new Set<() => void>();
-let minute = Date.now();
+let minute = presentTime();
 let timer: ReturnType<typeof setInterval> | undefined;
 const subscribeMinute = (notify: () => void) => {
   listeners.add(notify);
-  timer ??= setInterval(() => { minute = Date.now(); listeners.forEach((l) => l()); }, 30_000);
+  timer ??= setInterval(() => { minute = presentTime(); listeners.forEach((l) => l()); }, 30_000);
   return () => { listeners.delete(notify); if (!listeners.size) { clearInterval(timer); timer = undefined; } };
 };
 /** Simulated time while a simulation is active, otherwise real time. */
