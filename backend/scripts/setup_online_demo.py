@@ -10,14 +10,15 @@ from __future__ import annotations
 
 import argparse
 import getpass
+import tempfile
 import time
 
-from sqlalchemy import inspect, select, text
+from sqlalchemy import Integer, insert, inspect, select, text
 
 from app import models  # noqa: F401  (registers every table)
 from app.config import BACKEND_ROOT, Settings
 from app.container import Container
-from app.database import Base, build_engine
+from app.database import Base, build_engine, init_database
 from app.models import DEMO_EMAIL, User
 from app.schemas.account import MAX_PASSWORD, MIN_PASSWORD
 from app.services import accounts
@@ -43,30 +44,37 @@ def check_target(engine) -> str | None:
     return users[0].password_hash if users else None
 
 
-def load(settings: Settings, container: Container | None = None, password: str | None = None, keep_hash: str | None = None) -> int:
-    engine = build_engine(settings.database_url)
-    check_target(engine)
-    if inspect(engine).has_table("users"):
-        names = ", ".join(f'"{t}"' for t in Base.metadata.tables)
-        with engine.begin() as connection:
-            connection.execute(text(f"TRUNCATE {names} RESTART IDENTITY CASCADE"))
-    engine.dispose()
-    container = container or Container(settings)
-    container.start()
-    try:
-        with container.session_factory() as session:
-            demo = accounts.create_user(session, DEMO_EMAIL, password, container.clock.real_now())
-            demo.password_hash = demo.password_hash or keep_hash
-            session.commit()
-        sources, _, _ = parse_upload((settings.data_dir / "demo" / "emails.csv").read_bytes(), settings)
-        with container.session_for(demo.id) as session:
-            created, _, failed = container.pipeline.ingest(session, sources, lambda done, *_: print(f"\r{done}/{len(sources)} emails", end="", flush=True))
-        print()
-        if failed:
-            raise SystemExit(f"{len(failed)} emails could not be stored")
-        return len(created)
-    finally:
-        container.stop()
+def load(settings: Settings, password: str | None = None, keep_hash: str | None = None, build=Container) -> int:
+    """Analyse on this computer, then replace the online data in one transaction: quick over a slow line, and all or nothing."""
+    online = build_engine(settings.database_url)
+    check_target(online)
+    with tempfile.TemporaryDirectory() as folder:
+        container = build(settings.model_copy(update={"database_url": f"sqlite:///{folder}/demo.db"}))
+        container.start()
+        try:
+            with container.session_factory() as session:
+                demo = accounts.create_user(session, DEMO_EMAIL, password, container.clock.real_now())
+                demo.password_hash = demo.password_hash or keep_hash
+                session.commit()
+            sources, _, _ = parse_upload((settings.data_dir / "demo" / "emails.csv").read_bytes(), settings)
+            with container.session_for(demo.id) as session:
+                created, _, failed = container.pipeline.ingest(session, sources)
+            if failed or len(created) != len(sources):
+                raise SystemExit(f"{len(failed)} emails could not be analysed")
+            print(f"{len(created)} emails analysed. Sending them to the online database ...", flush=True)
+            init_database(online)
+            with container.engine.connect() as local, online.begin() as target:
+                target.execute(text("TRUNCATE {} RESTART IDENTITY CASCADE".format(", ".join(f'"{t}"' for t in Base.metadata.tables))))
+                for table in Base.metadata.sorted_tables:
+                    order = [c for c in table.primary_key.columns]
+                    if rows := [dict(r) for r in local.execute(select(table).order_by(*order)).mappings()]:
+                        target.execute(insert(table), rows)
+                        if "id" in table.c and isinstance(table.c.id.type, Integer):  # later rows continue after the copied ones
+                            target.execute(text(f"SELECT setval(pg_get_serial_sequence('\"{table.name}\"', 'id'), (SELECT max(id) FROM \"{table.name}\"))"))
+        finally:
+            container.stop()
+            online.dispose()
+    return len(created)
 
 
 def main() -> None:

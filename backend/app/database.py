@@ -137,6 +137,15 @@ def _back_up(engine: Engine, revision: str) -> None:
     logger.warning("Database will be upgraded. A copy was saved as %s", target)
 
 
+def _close_public_api(connection) -> None:
+    """Hosts such as Supabase let their public web API read every new table. Row-level security without
+    any policy shuts it out; this application owns the tables, so it is not affected."""
+    for table in (*Base.metadata.tables, "alembic_version"):
+        connection.exec_driver_sql(f'ALTER TABLE "{table}" ENABLE ROW LEVEL SECURITY')
+        for role in connection.exec_driver_sql("SELECT rolname FROM pg_roles WHERE rolname IN ('anon', 'authenticated')").scalars().all():
+            connection.exec_driver_sql(f'REVOKE ALL ON TABLE "{table}" FROM {role}')
+
+
 def init_database(engine: Engine) -> None:
     """Create the tables, or upgrade an older database after saving a copy of it."""
     config = Config()
@@ -162,6 +171,8 @@ def init_database(engine: Engine) -> None:
             command.upgrade(config, "head")
             if sqlite and (broken := connection.exec_driver_sql("PRAGMA foreign_key_check").fetchall()):
                 raise RuntimeError(f"Database upgrade stopped: {len(broken)} rows refer to missing rows")
+            if engine.dialect.name == "postgresql":
+                _close_public_api(connection)
             connection.commit()
         except BaseException:
             connection.rollback()
