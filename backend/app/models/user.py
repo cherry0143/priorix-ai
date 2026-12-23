@@ -7,7 +7,9 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database import Base, UTCDateTime
 
-DEMO_EMAIL = "demo@priorix.local"
+DEMO_EMAIL = "demo@priorix.local"  # the fictional emails on your own computer
+GUEST_EMAIL = "guest@priorix.local"  # the shared account of the public website
+SHARED_ACCOUNTS = (DEMO_EMAIL, GUEST_EMAIL)  # nobody may change these or connect a mailbox to them
 
 
 class User(Base):

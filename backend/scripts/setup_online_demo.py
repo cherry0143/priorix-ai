@@ -15,7 +15,7 @@ import time
 
 from app.config import BACKEND_ROOT, Settings
 from app.database import build_engine
-from app.models import DEMO_EMAIL
+from app.models import GUEST_EMAIL
 from app.schemas.account import MAX_PASSWORD, MIN_PASSWORD
 from app.services.demo_data import check_target, load
 
@@ -46,7 +46,7 @@ def main() -> None:
         if password != getpass.getpass("Repeat it: "):
             raise SystemExit("The passwords do not match")
     started = time.perf_counter()
-    print(f"{load(settings, password=password, keep_hash=present)} fictional emails online in {time.perf_counter() - started:.0f} s. Visitors sign in as {DEMO_EMAIL}")
+    print(f"{load(settings, password=password, keep_hash=present)} fictional emails online in {time.perf_counter() - started:.0f} s. Visitors sign in as {GUEST_EMAIL}")
 
 
 if __name__ == "__main__":

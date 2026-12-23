@@ -50,7 +50,7 @@ export function GmailCard() {
     <Card><CardHeader title="Gmail" description="Imports your inbox. PRIORIX can only read: it never sends, changes or deletes mail." />
       {problem && <Notice>{PROBLEMS[problem] ?? "Gmail could not be connected. Try again."} <button type="button" className="font-medium underline" onClick={clear}>Dismiss</button></Notice>}
       {status.isPending ? <RowsSkeleton rows={1} /> : !g ? <div className="border-t"><ErrorState error={status.error} onRetry={() => void status.refetch()} /></div>
-        : !g.available ? <Body><p className="text-muted">The demo account keeps its fictional emails. Sign in with your own account to connect Gmail.</p></Body>
+        : !g.available ? <Body><p className="text-muted">This shared account keeps its fictional emails. Sign in with your own account to connect Gmail.</p></Body>
           : !g.address ? <Body>{g.configured ? <><p className="min-w-0 text-muted">Choose <span className="font-medium break-all text-foreground">{user?.email}</span> on Google's page. The last 30 days are imported first.</p><ConnectGmailButton /></>
             : <p className="text-muted">Gmail is not set up on this server yet. It needs a Google client ID and secret, as described under "Connect Gmail" in backend/README.md.</p>}</Body>
             : <>

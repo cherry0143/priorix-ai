@@ -5,11 +5,12 @@ import secrets
 from typing import Annotated
 
 from fastapi import APIRouter, Header, Request, Response
+from sqlalchemy import select
 
 from app.api.deps import ContainerDep, PublicSessionDep
 from app.api.routes.auth import _answer, _start
 from app.core.exceptions import ForbiddenError, NotFoundError, UnavailableError
-from app.models import DEMO_EMAIL
+from app.models import SHARED_ACCOUNTS, User
 from app.schemas.account import SessionOut
 from app.services import accounts, demo_data
 
@@ -21,11 +22,11 @@ def enter(container: ContainerDep, session: PublicSessionDep, request: Request, 
     """The account holds only fictional emails, is never an administrator and cannot be changed."""
     if not container.settings.demo_only:
         raise NotFoundError("This server is not a demo")
-    user = accounts.find_user(session, DEMO_EMAIL)
+    user = session.scalars(select(User).where(User.email.in_(SHARED_ACCOUNTS))).first()
     if user is None:
-        raise UnavailableError("The demo emails have not been loaded yet")
+        raise UnavailableError("The emails have not been loaded yet")
     with container.pipeline.write_lock:
-        _start(container, session, user, request, response, "demo")
+        _start(container, session, user, request, response, "quick")
     return _answer(container, session, user)
 
 

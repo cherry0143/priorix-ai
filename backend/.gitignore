@@ -22,3 +22,5 @@ artifacts/models/*
 !artifacts/models/.gitkeep
 # Public model, downloaded once.
 artifacts/embedding/
+
+.vercel

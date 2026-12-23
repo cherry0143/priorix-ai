@@ -14,7 +14,7 @@ from sqlalchemy import delete, select, update
 from sqlalchemy.orm import Session
 
 from app.core.exceptions import ConflictError, ForbiddenError, UnavailableError
-from app.models import (DEMO_EMAIL, Conversation, ConversationEvent, Email, Embedding, ExtractedEntity, Feedback, GmailConnection, Prediction,
+from app.models import (SHARED_ACCOUNTS, Conversation, ConversationEvent, Email, Embedding, ExtractedEntity, Feedback, GmailConnection, Prediction,
                         PriorityHistory, User, Workflow, WorkflowEvent)
 from app.services.gmail_client import GmailClient, GmailError, to_email_input
 from app.services.pipeline import ingest_key
@@ -79,14 +79,14 @@ class GmailService:
     def status(self, session: Session, user: User) -> dict:
         connection, work = session.get(GmailConnection, user.id), self._of(user.id)
         return {
-            "available": user.email != DEMO_EMAIL, "configured": self.client is not None, "address": connection.address if connection else None,
+            "available": user.email not in SHARED_ACCOUNTS, "configured": self.client is not None, "address": connection.address if connection else None,
             "needs_reconnect": bool(connection and connection.needs_reconnect), "last_synced_at": connection.last_synced_at if connection else None,
             "last_error": connection.last_error if connection else None, "syncing": bool(connection) and work.running, "done": work.done, "total": work.total}
 
     def begin(self, user: User) -> str:
         """The Google page where the user gives permission."""
-        if user.email == DEMO_EMAIL:
-            raise ForbiddenError("The demo account shows fictional emails and cannot be connected to Gmail")
+        if user.email in SHARED_ACCOUNTS:
+            raise ForbiddenError("This shared account shows fictional emails and cannot be connected to Gmail")
         if self.client is None:
             raise UnavailableError("Gmail is not set up on this server. See backend/README.md.")
         now, state, verifier = self.container.clock.real_now(), secrets.token_urlsafe(32), secrets.token_urlsafe(64)

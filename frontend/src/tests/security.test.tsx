@@ -49,6 +49,6 @@ describe("account security", () => {
   });
   it("leaves the demo account unchanged", async () => {
     stubBackend(({ path }) => (path.endsWith("/auth/security") ? { body: { ...security, editable: false } } : undefined)); openApp("/account");
-    expect(await screen.findByText("The demo account cannot be changed here.")).toBeInTheDocument(); for (const name of ["Change", "Turn on", "Link Google"]) expect(screen.queryByRole("button", { name })).not.toBeInTheDocument();
+    expect(await screen.findByText("This shared account cannot be changed here.")).toBeInTheDocument(); for (const name of ["Change", "Turn on", "Link Google"]) expect(screen.queryByRole("button", { name })).not.toBeInTheDocument();
   });
 });

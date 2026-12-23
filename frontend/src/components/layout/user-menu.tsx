@@ -17,9 +17,9 @@ export function UserMenu({ collapsed }: { collapsed?: boolean }) {
         <CircleUserRound className="size-4 shrink-0" aria-hidden />{!collapsed && <span className="truncate">{user.email}</span>}
       </button>}>
       <p className="truncate text-[13px] font-medium" title={user.email}>{user.email}</p>
-      <p className="text-xs text-muted">{visitor ? "Demo visitor" : user.is_admin ? "Administrator" : "Member"}</p>
+      <p className="text-xs text-muted">{visitor ? "Guest" : user.is_admin ? "Administrator" : "Member"}</p>
       {!visitor && <Button asChild className="mt-3 w-full" size="sm"><Link to="/account"><ShieldCheck />Account security</Link></Button>}
-      <Button className="mt-2 w-full" size="sm" loading={logout.isPending} onClick={() => logout.mutate(undefined, { onError: (e) => toast.error(errorMessage(e)) })}>{!logout.isPending && <LogOut />}{visitor ? "Leave the demo" : "Sign out"}</Button>
+      <Button className="mt-2 w-full" size="sm" loading={logout.isPending} onClick={() => logout.mutate(undefined, { onError: (e) => toast.error(errorMessage(e)) })}>{!logout.isPending && <LogOut />}{visitor ? "Sign out" : "Sign out"}</Button>
     </Popover>
   );
 }

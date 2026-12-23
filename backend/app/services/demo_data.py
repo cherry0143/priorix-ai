@@ -7,7 +7,7 @@ from sqlalchemy import Integer, insert, inspect, select, text
 
 from app.config import Settings
 from app.database import Base, build_engine, init_database
-from app.models import DEMO_EMAIL, User
+from app.models import GUEST_EMAIL, SHARED_ACCOUNTS, User
 from app.services import accounts
 from app.services.csv_io import parse_upload
 
@@ -24,7 +24,7 @@ def check_target(engine) -> str | None:
         return None
     with engine.connect() as connection:
         users = connection.execute(select(User.email, User.password_hash)).all()
-    if any(email != DEMO_EMAIL for email, _ in users):
+    if any(email not in SHARED_ACCOUNTS for email, _ in users):
         raise SystemExit("Stopped: this database holds real accounts, so it is not a demo.")
     return users[0].password_hash if users else None
 
@@ -40,7 +40,7 @@ def load(settings: Settings, password: str | None = None, keep_hash: str | None 
         container.start()
         try:
             with container.session_factory() as session:
-                demo = accounts.create_user(session, DEMO_EMAIL, password, container.clock.real_now())
+                demo = accounts.create_user(session, GUEST_EMAIL, password, container.clock.real_now())
                 demo.password_hash = demo.password_hash or keep_hash
                 session.commit()
             sources, _, _ = parse_upload((settings.data_dir / "demo" / "emails.csv").read_bytes(), settings)

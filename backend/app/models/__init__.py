@@ -4,11 +4,11 @@ from app.models.email import Email, Embedding, ExtractedEntity, IngestionJob
 from app.models.feedback import Feedback
 from app.models.gmail import GmailConnection
 from app.models.prediction import ModelMetadata, Prediction, PriorityHistory, SimulationState
-from app.models.user import DEMO_EMAIL, RecoveryCode, User, UserSession
+from app.models.user import DEMO_EMAIL, GUEST_EMAIL, SHARED_ACCOUNTS, RecoveryCode, User, UserSession
 from app.models.workflow import Workflow, WorkflowEvent, WorkflowRule
 
 __all__ = [
-    "DEMO_EMAIL", "Category", "Conversation", "ConversationEvent", "Email", "Embedding", "ExtractedEntity",
+    "DEMO_EMAIL", "GUEST_EMAIL", "SHARED_ACCOUNTS", "Category", "Conversation", "ConversationEvent", "Email", "Embedding", "ExtractedEntity",
     "Feedback", "GmailConnection", "IngestionJob", "ModelMetadata", "Prediction", "PriorityHistory", "RecoveryCode",
     "SimulationState", "User", "UserSession", "Workflow", "WorkflowEvent", "WorkflowRule",
 ]

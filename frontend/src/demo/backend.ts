@@ -22,8 +22,8 @@ const fromSite: Loader = async (file) => {
 };
 
 const OPEN = "priorix-demo-open", DAYS = 14, STATE_ORDER: WorkflowState[] = ["REOPENED", "RECEIVED", "CLASSIFIED", "ASSIGNED", "IN_PROGRESS", "RESOLVED"];
-const unavailable = (what: string) => new ApiError("http", `This is a saved demo without a server, so ${what}.`, 501, "saved_demo");
-const missing = () => new ApiError("http", "This item is not part of the saved demo.", 404, "not_found");
+const unavailable = (what: string) => new ApiError("http", `This saved version has no server, so ${what}.`, 501, "saved_demo");
+const missing = () => new ApiError("http", "This item is not part of the saved version.", 404, "not_found");
 const like = (needle: unknown, ...texts: string[]) => texts.some((t) => t.toLowerCase().includes(String(needle).toLowerCase()));
 const given = (value: unknown) => value !== undefined && value !== null && value !== "";
 const compare = (a: string | number, b: string | number) => (a < b ? -1 : a > b ? 1 : 0);
@@ -125,7 +125,8 @@ export function createDemoBackend(load: Loader = fromSite) {
       if (/^\/feedback\/\d+$/.test(route)) return [];
       throw missing();
     }
-    if (route === "/auth/login") { sessionStorage.setItem(OPEN, "1"); return session(); }
+    if (route === "/auth/login") throw new ApiError("http", "The email address or password is not correct", 401, "invalid_credentials");
+    if (route === "/demo/enter") { sessionStorage.setItem(OPEN, "1"); return session(); }
     if (route === "/auth/logout") { sessionStorage.removeItem(OPEN); moved.clear(); reset(); return session(); }
     if (method === "PATCH" && /^\/workflows\/\d+$/.test(route)) return changeTask(id, body as Parameters<typeof changeTask>[1]);
     if (/^\/emails\/\d+\/counterfactual$/.test(route)) {
@@ -137,7 +138,7 @@ export function createDemoBackend(load: Loader = fromSite) {
     if (route === "/emails/analyze") {
       const { subject, body: text } = body as { subject: string; body: string }, plain = (s: string) => s.replace(/\r\n/g, "\n").trim();
       const found = (await file<{ subject: string; body: string; answer: unknown }[]>("examples.json")).find((x) => plain(x.subject) === plain(subject) && plain(x.body) === plain(text));
-      if (!found) throw unavailable("it cannot score a new email. Choose one of the six examples, or ask the team for the live version");
+      if (!found) throw unavailable("it cannot score a new email. Choose one of the six examples, or use the live version");
       return found.answer;
     }
     if (route === "/simulation/advance") return advance(body as { hours: number });

@@ -9,7 +9,7 @@ from sqlalchemy import text
 
 from app.database import Base, build_engine, init_database
 from app.main import create_app
-from app.models import DEMO_EMAIL
+from app.models import GUEST_EMAIL
 from app.schemas.email import EmailInput
 from app.services import accounts
 from app.services.demo_data import check_target, load
@@ -36,7 +36,7 @@ def test_demo_can_be_loaded_and_returned_to_its_first_state(settings, make_conta
         assert load(public, password, present, make_container) == 300
         container = make_container(public)
         with container.session_factory() as db:
-            assert accounts.check_password(db, DEMO_EMAIL, "a password for visitors").id == 1
+            assert accounts.check_password(db, GUEST_EMAIL, "a password for visitors").id == 1
         container.start()  # the copied data must accept new emails and answer like the original
         with container.session_for(1) as db:
             source = EmailInput(sender="new@example.com", subject="New", body="Please send the form.", received_at="2026-12-20T10:00:00+05:30")
@@ -85,7 +85,7 @@ def test_live_demo_opens_with_one_click_and_returns_to_its_first_state(settings,
         container.start()
     with TestClient(create_app(public, first)) as visitor, TestClient(create_app(public, second)) as other:
         for client in (visitor, other):
-            assert client.post("/api/v1/demo/enter").json()["user"] == {"id": 1, "email": DEMO_EMAIL, "is_admin": False}
+            assert client.post("/api/v1/demo/enter").json()["user"] == {"id": 1, "email": GUEST_EMAIL, "is_admin": False}
         body = {"sender": "judge@example.com", "subject": "Quokka feeding rota", "body": "Please send the quokka feeding rota.", "received_at": "2026-12-20T10:00:00+05:30"}
         added = visitor.post("/api/v1/emails/analyze", json=body).json()["id"]
         later = other.post("/api/v1/emails/analyze", json={**body, "sender": "b@example.com", "received_at": "2026-12-20T11:00:00+05:30"}).json()["id"]
@@ -97,5 +97,5 @@ def test_live_demo_opens_with_one_click_and_returns_to_its_first_state(settings,
             client.post("/api/v1/demo/enter").raise_for_status()
             assert client.get("/api/v1/emails").json()["total"] == 300
         for _ in range(7):  # wrong guesses do not close the shared account
-            assert other.post("/api/v1/auth/login", json={"email": DEMO_EMAIL, "password": "wrong"}).status_code == 401
-        assert other.post("/api/v1/auth/login", json={"email": DEMO_EMAIL, "password": "a password for visitors"}).status_code == 200
+            assert other.post("/api/v1/auth/login", json={"email": GUEST_EMAIL, "password": "wrong"}).status_code == 401
+        assert other.post("/api/v1/auth/login", json={"email": GUEST_EMAIL, "password": "a password for visitors"}).status_code == 200

@@ -13,7 +13,7 @@ describe("Gmail in settings", () => {
   });
   it("explains the demo account and a server without Google setup", async () => {
     withGmail({ ...gmailOff, available: false }); openApp("/settings");
-    expect(await screen.findByText(/demo account keeps its fictional emails/)).toBeInTheDocument(); expect(screen.queryByRole("button", { name: "Connect Gmail" })).not.toBeInTheDocument();
+    expect(await screen.findByText(/shared account keeps its fictional emails/)).toBeInTheDocument(); expect(screen.queryByRole("button", { name: "Connect Gmail" })).not.toBeInTheDocument();
   });
   it("explains a server without Google setup", async () => { withGmail({ ...gmailOff, configured: false }); openApp("/settings"); expect(await screen.findByText(/not set up on this server/)).toBeInTheDocument(); });
   it("shows progress after a manual sync", async () => {

@@ -55,7 +55,7 @@ export default function SecurityPage() {
       {query.isPending ? <Card><RowsSkeleton rows={6} /></Card> : !s ? <Card><ErrorState error={query.error} onRetry={() => void query.refetch()} /></Card> : (
         <div className="grid items-start gap-3 lg:grid-cols-2">
           <div className="grid min-w-0 gap-3">
-            <Card><CardHeader title="Ways to sign in" description={s.editable ? undefined : "The demo account cannot be changed here."} />
+            <Card><CardHeader title="Ways to sign in" description={s.editable ? undefined : "This shared account cannot be changed here."} />
               <Row title="Password" note={s.has_password ? "Set" : "Not set. Add one so you are not locked out if Google is unavailable."}>{s.editable && <Button size="sm" onClick={() => setOpen("password")}><KeyRound />{s.has_password ? "Change" : "Set password"}</Button>}</Row>
               <Row title="Google" note={s.google_linked ? "Linked. It also lets you replace a forgotten password." : s.google_available ? "Not linked" : "Not set up on this server"}>
                 {s.editable && (s.google_linked ? s.has_password && <Button size="sm" onClick={() => setOpen("unlink")}>Unlink</Button> : s.google_available && <GoogleButton link />)}</Row>

@@ -13,7 +13,7 @@ from sqlalchemy.orm import Session
 from app.api.deps import GOOGLE_COOKIE, PENDING_COOKIE, SESSION_COOKIE, ContainerDep, OptionalUserDep, PublicSessionDep, TokenDep, UserDep
 from app.container import Container
 from app.core.exceptions import ConfirmIdentityError, ConflictError, ForbiddenError, InvalidCredentialsError, NotFoundError, NotSignedInError, UnavailableError
-from app.models import DEMO_EMAIL, User, UserSession
+from app.models import SHARED_ACCOUNTS, User, UserSession
 from app.schemas.account import (CodeRequest, ConfirmRequest, GoogleStart, LoginRequest, PasswordRequest, RecoveryCodes, RevokeRequest, SecurityOut,
                                  SessionOut, SignupRequest, TotpSetup, UrlOut)
 from app.schemas.email import parse_address
@@ -90,7 +90,7 @@ def signup(body: SignupRequest, container: ContainerDep, session: PublicSessionD
 def login(body: LoginRequest, container: ContainerDep, session: PublicSessionDep, request: Request, response: Response):
     """With two-step verification on, `user` is null and `second_step` true: send the code to `/auth/second-step`."""
     # Everyone may open the public demo account, so a stranger's wrong guesses must not close it for the others.
-    if not (container.settings.demo_only and body.email == DEMO_EMAIL):
+    if not (container.settings.demo_only and body.email in SHARED_ACCOUNTS):
         container.login_guard.attempt(body.email, container.clock.real_now())
     user = accounts.check_password(session, body.email, body.password)
     container.login_guard.succeeded(body.email)
@@ -137,8 +137,8 @@ def google_start(body: GoogleStart, container: ContainerDep, user: OptionalUserD
         raise UnavailableError("Signing in with Google is not set up on this server. See backend/README.md.")
     if body.link and user is None:
         raise NotSignedInError("Sign in to continue")
-    if body.link and user.email == DEMO_EMAIL:
-        raise ForbiddenError("The demo account cannot be changed here")
+    if body.link and user.email in SHARED_ACCOUNTS:
+        raise ForbiddenError("This shared account cannot be changed")
     now, verifier = container.clock.real_now(), secrets.token_urlsafe(64)
     state = container.sign_in_flow.add(GoogleAttempt(verifier, user.id if body.link else None, now + LIFETIME), now)
     _set_cookie(request, response, GOOGLE_COOKIE, state, LIFETIME)
@@ -200,8 +200,8 @@ def google_answer(container: Container, attempt: GoogleAttempt, user: User | Non
 def _confirmed(container: Container, session: Session, user: User, token: str | None, password: str) -> User:
     """The account to change, once the person proved again who they are: a borrowed, unlocked browser is not enough."""
     account, now = session.get(User, user.id), container.clock.real_now()
-    if account.email == DEMO_EMAIL:
-        raise ForbiddenError("The demo account cannot be changed here")
+    if account.email in SHARED_ACCOUNTS:
+        raise ForbiddenError("This shared account cannot be changed")
     if password:
         guard = f"confirm:{user.id}"
         container.login_guard.attempt(guard, now)
@@ -222,7 +222,7 @@ def _security(container: Container, session: Session, user: User, token: str | N
     mine = accounts.session_of(session, token, now)
     rows = session.scalars(select(UserSession).where(UserSession.user_id == user.id, UserSession.expires_at > now).order_by(UserSession.created_at.desc()))
     return {
-        "editable": account.email != DEMO_EMAIL, "has_password": account.password_hash is not None, "google_available": container.gmail.client is not None,
+        "editable": account.email not in SHARED_ACCOUNTS, "has_password": account.password_hash is not None, "google_available": container.gmail.client is not None,
         "google_linked": account.google_sub is not None, "email_verified": account.email_verified, "two_step": account.totp_enabled,
         "recovery_codes_left": second_factor.codes_left(session, account),
         "sessions": [{"id": s.public_id, "browser": s.browser, "method": s.method, "created_at": s.created_at, "last_seen_at": s.last_seen_at,
