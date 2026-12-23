@@ -69,6 +69,7 @@ class EmbeddingService:
             import onnxruntime
             from tokenizers import Tokenizer
 
+            onnxruntime.disable_telemetry_events()  # nothing about its use leaves this server
             if not self.offline:
                 fetch_model(self.folder)
             self._tokenizer = Tokenizer.from_file(str(self.folder / "tokenizer.json"))

@@ -11,3 +11,5 @@ for name in PRIORIX_DATABASE_URL CRON_SECRET; do npx --yes vercel@latest env rm 
 printf %s "$address" | npx --yes vercel@latest env add PRIORIX_DATABASE_URL production >/dev/null 2>&1
 openssl rand -hex 24 | tr -d '\n' | npx --yes vercel@latest env add CRON_SECRET production >/dev/null 2>&1
 echo "Done: both secrets are in Vercel."
+echo "Last question: answer y, so that GitHub pushes no longer start builds of this backend."
+npx --yes vercel@latest git disconnect || true
