@@ -24,7 +24,7 @@ interface Reactions { feel: (mood: Mood, typed?: number) => void; refuse: () => 
 const Rise = ({ order, children, className }: { order: number; children: ReactNode; className?: string }) => (
   <motion.div className={className} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ type: "spring", stiffness: 210, damping: 24, delay: 0.08 + order * 0.055 }}>{children}</motion.div>
 );
-const control = "h-11 text-[15px]", GUEST = "guest@priorix.local";
+const control = "h-11 text-[15px]";
 
 function PasswordInput({ shown, onToggle, ...props }: ComponentProps<"input"> & { shown: boolean; onToggle?: () => void }) {
   return (
@@ -57,43 +57,54 @@ function SecondStep({ reactions }: { reactions: Reactions }) {
   );
 }
 
+/** The public website has no passwords: a private account through Google, or the shared guest account. */
+function PublicSignIn({ reactions }: { reactions: Reactions }) {
+  const session = useSession(), enter = useEnterDemo(reactions.celebrate), still = useReducedMotion(), [noGoogle, setNoGoogle] = useState(false);
+  const refused = googleProblem(useSearchParams()[0].get("error")), google = session.data?.google ?? false, busy = enter.isPending || reactions.celebrating;
+  const quickLogin = () => { setNoGoogle(false); enter.mutate(undefined, { onError: reactions.refuse }); };
+  return (
+    <div className="flex flex-col items-stretch text-center">
+      <Rise order={0}><h1 className="text-[28px] leading-tight font-semibold tracking-tight">Sign in</h1></Rise>
+      <Rise order={1}><p className="mt-2 text-muted">Use your own Gmail, or look around as a guest.</p></Rise>
+      {refused && <p role="alert" className="mt-5 rounded-lg bg-medium-bg px-3 py-2 text-[13px] text-medium-ink">{refused}</p>}
+      <Rise order={2} className="mt-8">
+        <motion.div whileHover={still ? undefined : { scaleX: 1.02, scaleY: 1.04 }} whileTap={still ? undefined : { scaleX: 1.02, scaleY: 0.94 }} transition={{ type: "spring", stiffness: 420, damping: 12 }}>
+          <GoogleButton className="h-13 w-full rounded-xl text-base font-semibold [&_svg]:size-5" disabled={busy} onUnavailable={google ? undefined : () => setNoGoogle(true)} /></motion.div>
+        <p className="mt-3 text-xs text-balance text-muted">Your own private inbox. Only invited Google accounts for now.</p>
+      </Rise>
+      <Rise order={3}><p className="mt-7 flex items-center gap-3 text-xs text-muted before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border">or</p></Rise>
+      <Rise order={4}>
+        <QuickLoginButton disabled={busy} pending={enter.isPending} onClick={quickLogin} />
+        {enter.isError && <p role="alert" className="mt-3 text-[13px] text-critical-ink">{errorMessage(enter.error)}</p>}
+        <p role="note" className="mt-4 text-xs text-balance text-muted">{DEMO ? "Opens a guest account with real saved results for 300 fictional emails. New emails are not scored in this version." : "Opens a shared guest account with 300 fictional emails. Please do not enter real emails there."}</p>
+      </Rise>
+      <GoogleUnavailable open={noGoogle} onClose={() => setNoGoogle(false)} onQuickLogin={quickLogin} />
+    </div>
+  );
+}
+
 function CredentialsForm({ creating, reactions }: { creating: boolean; reactions: Reactions }) {
   const login = useLogin(reactions.celebrate), signup = useSignup(reactions.celebrate), action = creating ? signup : login;
   const session = useSession(), location = useLocation(), refused = googleProblem(useSearchParams()[0].get("error")), [shown, setShown] = useState(false);
-  const { register, handleSubmit, setError, setValue, clearErrors, formState: { errors: e } } = useForm<SignupForm>({ resolver: zodResolver(creating ? signupSchema : loginSchema), defaultValues: { email: "", password: "", repeat: "" } });
+  const { register, handleSubmit, setError, formState: { errors: e } } = useForm<SignupForm>({ resolver: zodResolver(creating ? signupSchema : loginSchema), defaultValues: { email: "", password: "", repeat: "" } });
   const submit = handleSubmit(({ email, password }) => action.mutate({ email, password }, {
     onError: (error) => { reactions.refuse(); if (error instanceof ApiError) for (const name of ["email", "password"] as const) if (error.fields[name]) setError(name, { message: error.fields[name] }); },
   }), reactions.refuse);
-  const shared = DEMO || (session.data?.demo ?? false), enter = useEnterDemo(reactions.celebrate), still = useReducedMotion(), [filling, setFilling] = useState(false), [noGoogle, setNoGoogle] = useState(false);
-  /** Fills both fields in view of the person, then opens the shared account. The dots are only a picture: that account needs no password. */
-  const quickLogin = async () => {
-    setNoGoogle(false); setFilling(true); setShown(false); clearErrors(); action.reset(); enter.reset(); setValue("email", ""); setValue("password", "");
-    const type = async (field: "email" | "password", text: string, mood: Mood) => { for (let n = still ? text.length : 1; n <= text.length; n += 1) { setValue(field, text.slice(0, n)); reactions.feel(mood, n); if (!still) await new Promise((next) => setTimeout(next, field === "email" ? 32 : 40)); } };
-    await type("email", GUEST, "reading"); await type("password", "quick-login", "hiding");
-    enter.mutate(undefined, { onError: () => { reactions.refuse(); setValue("password", ""); }, onSettled: () => setFilling(false) });
-  };
   const toggle = () => { setShown(!shown); reactions.feel(shown ? "hiding" : "away"); };
   return (
     <>
       <Rise order={0}><h1 className="text-[28px] leading-tight font-semibold tracking-tight">{creating ? "Create your account" : "Sign in"}</h1></Rise>
       <Rise order={1}><p className="mt-2 text-muted">{creating ? "Your emails and tasks are visible only to you." : "Use your PRIORIX email and password."}</p></Rise>
       {refused && <p role="alert" className="mt-5 rounded-lg bg-medium-bg px-3 py-2 text-[13px] text-medium-ink">{refused}</p>}
-      {(session.data?.google || shared) && <Rise order={2}><GoogleButton className="mt-7 h-11 w-full text-sm" onUnavailable={shared && !session.data?.google ? () => setNoGoogle(true) : undefined} />{shared && session.data?.google && <p className="mt-2 text-center text-xs text-muted">Your own private inbox. Only invited Google accounts for now.</p>}<p className="mt-5 flex items-center gap-3 text-xs text-muted before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border">or</p></Rise>}
+      {session.data?.google && <Rise order={2}><GoogleButton className="mt-7 h-11 w-full text-sm" /><p className="mt-5 flex items-center gap-3 text-xs text-muted before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border">or</p></Rise>}
       <form noValidate className="mt-5 space-y-4" {...reactions.watch} onSubmit={(event) => void submit(event)}>
         <Rise order={3}><Field id="email" label="Email" error={e.email?.message} hint={creating ? "Use your Gmail address if you want to connect Gmail." : undefined}><Input {...describe("email", e.email?.message, creating ? "x" : undefined)} type="email" autoComplete="username" className={control} {...register("email")} /></Field></Rise>
         <Rise order={4}><Field id="password" label="Password" error={e.password?.message} hint={creating ? "At least 10 characters." : undefined}>
           <PasswordInput {...describe("password", e.password?.message, creating ? "x" : undefined)} shown={shown} onToggle={toggle} autoComplete={creating ? "new-password" : "current-password"} {...register("password")} /></Field></Rise>
         {creating && <Rise order={5}><Field id="repeat" label="Repeat password" error={e.repeat?.message}><PasswordInput {...describe("repeat", e.repeat?.message)} shown={shown} autoComplete="new-password" {...register("repeat")} /></Field></Rise>}
         {action.isError && !Object.keys(e).length && <p role="alert" className="text-[13px] text-critical-ink">{errorMessage(action.error)}</p>}
-        <Rise order={6} className="pt-1"><SubmitButton pending={action.isPending || enter.isPending} done={reactions.celebrating} disabled={filling && !enter.isPending}>{creating ? "Create account" : "Sign in"}</SubmitButton></Rise>
+        <Rise order={6} className="pt-1"><SubmitButton pending={action.isPending} done={reactions.celebrating}>{creating ? "Create account" : "Sign in"}</SubmitButton></Rise>
       </form>
-      {shared && <Rise order={7}>
-        <p className="mt-5 flex items-center gap-3 text-xs text-muted before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border">New here?</p>
-        <QuickLoginButton disabled={filling || reactions.celebrating} onClick={() => void quickLogin()} />
-        {enter.isError && <p role="alert" className="mt-3 text-[13px] text-critical-ink">{errorMessage(enter.error)}</p>}
-        <p role="note" className="mt-3 text-center text-xs text-muted">{DEMO ? "Opens a guest account with real saved results for 300 fictional emails. New emails are not scored in this version." : "Opens a shared guest account with 300 fictional emails. Please do not enter real emails there."}</p>
-      </Rise>}
-      <GoogleUnavailable open={noGoogle} onClose={() => setNoGoogle(false)} onQuickLogin={() => void quickLogin()} />
       {(creating || session.data?.signup_open) && <Rise order={7}><p className="mt-6 text-center text-[13px] text-muted">{creating ? "Already have an account?" : "New here?"}{" "}
         <Link to={creating ? "/login" : "/signup"} state={location.state} className="font-medium text-primary-ink underline-offset-4 hover:underline">{creating ? "Sign in" : "Create an account"}</Link></p></Rise>}
     </>
@@ -115,6 +126,7 @@ export function AccountPage() {
     };
     return { feel: (next, length) => { setMood(next); if (length !== undefined) setTyped(length); }, refuse, celebrate, celebrating: mood === "success", watch: { onFocusCapture: (e) => react(e.target as HTMLInputElement), onInput: (e) => react(e.target as HTMLInputElement), onBlurCapture: () => setMood((m) => (m === "success" || m === "error" ? m : "watching")) } };
   }, [mood, refuse, celebrate]);
+  const passwordless = (DEMO || (session.data?.demo ?? false)) && !session.data?.second_step;
   const step = session.data?.second_step ? "code" : creating ? "signup" : "login", title = step === "code" ? "Enter your code" : creating ? "Create your account" : "Sign in";
   useEffect(() => { document.title = `${title} · PRIORIX AI`; }, [title]);
   // The mistake is over once the person has seen it.
@@ -132,8 +144,8 @@ export function AccountPage() {
         <div className="absolute inset-x-0 bottom-0 h-[88%] px-4 lg:h-[62%] lg:px-10"><div className="relative h-full"><EnvelopeStage mood={mood} typed={typed} shakes={shakes} /></div></div>
       </div>
       <main className="flex items-start justify-center px-5 py-5 sm:items-center sm:py-8 lg:py-12"><div className="w-full max-w-sm">
-        <div className="mb-5 hidden justify-start max-lg:flex"><Logo /></div>
-        <div key={step}>{step === "code" ? <SecondStep reactions={reactions} /> : <CredentialsForm creating={creating} reactions={reactions} />}</div>
+        <div className={`mb-5 hidden max-lg:flex ${passwordless ? "justify-center" : "justify-start"}`}><Logo /></div>
+        <div key={step}>{step === "code" ? <SecondStep reactions={reactions} /> : passwordless ? <PublicSignIn reactions={reactions} /> : <CredentialsForm creating={creating} reactions={reactions} />}</div>
       </div></main>
     </div>
   );
