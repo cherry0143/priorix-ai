@@ -24,7 +24,7 @@ export const failure = (status: number, code: string, message: string, details: 
 export const security = { editable: true, has_password: true, google_available: true, google_linked: false, email_verified: false, two_step: false, recovery_codes_left: 0, sessions: [
   { id: "a1", browser: "Chrome on macOS", method: "password", created_at: "2026-12-20T06:00:00Z", last_seen_at: "2026-12-20T06:00:00Z", current: true },
   { id: "b2", browser: "Safari on iPhone", method: "google", created_at: "2026-12-19T06:00:00Z", last_seen_at: "2026-12-19T08:00:00Z", current: false }] };
-export const gmailOff = { available: true, configured: true, address: null, needs_reconnect: false, last_synced_at: null, last_error: null, syncing: false, done: 0, total: 0 };
+export const gmailOff = { available: true, configured: true, address: null, needs_reconnect: false, last_synced_at: null, last_error: null, syncing: false, on_demand: false, done: 0, total: 0 };
 const defaults: Handler = ({ path, method }) => {
   const id = Number(/\/emails\/(\d+)$/.exec(path)?.[1]);
   if (id && method === "GET") return { body: id === 220 ? critical : { ...review, id } };

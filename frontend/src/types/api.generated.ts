@@ -1312,6 +1312,11 @@ export interface components {
             done: number;
             /** Total */
             total: number;
+            /**
+             * On Demand
+             * @description The import runs only while it is asked for: repeat `POST /gmail/sync` until `syncing` is false
+             */
+            on_demand: boolean;
         };
         /** GoogleStart */
         GoogleStart: {

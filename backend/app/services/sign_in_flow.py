@@ -1,59 +1,55 @@
-"""Sign-ins that take more than one request: through Google, and those waiting for a second step.
+"""Sign-ins that take more than one request: through Google, connecting Gmail, and those waiting for a second step.
 
-Kept in memory for a few minutes. A restart only means starting the sign-in again.
+The browser keeps each unfinished step in an encrypted cookie that scripts cannot read, so any server can continue it
+and a restart loses nothing. Nobody can read, change or invent one without the server's key.
 """
 from __future__ import annotations
 
+import json
 import secrets
-import threading
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from datetime import datetime, timedelta
+
+from app.core.secret_box import SecretBox
 
 LIFETIME = timedelta(minutes=10)
 
 
 @dataclass(frozen=True)
 class GoogleAttempt:
+    purpose: str  # sign_in | link | gmail
+    user_id: int | None  # who asked, when somebody was signed in
+    state: str
     verifier: str
-    link_user_id: int | None  # set when a signed-in user adds Google to their account
-    expires: datetime
+
+    @classmethod
+    def new(cls, purpose: str, user_id: int | None = None) -> "GoogleAttempt":
+        return cls(purpose, user_id, secrets.token_urlsafe(32), secrets.token_urlsafe(64))
 
 
 @dataclass(frozen=True)
 class Waiting:
     user_id: int
     method: str
-    expires: datetime
 
 
 class SignInFlow:
-    def __init__(self):
-        self._items: dict[str, GoogleAttempt | Waiting] = {}
-        self._lock = threading.Lock()
+    def __init__(self, box: SecretBox):
+        self.box = box
 
-    def add(self, item: GoogleAttempt | Waiting, now: datetime) -> str:
-        key = secrets.token_urlsafe(32)
-        with self._lock:
-            self._items = {k: v for k, v in self._items.items() if v.expires > now}
-            self._items[key] = item
-        return key
+    def seal(self, step: GoogleAttempt | Waiting, now: datetime) -> str:
+        return self.box.seal(json.dumps({"kind": type(step).__name__, "until": (now + LIFETIME).timestamp(), **asdict(step)}))
 
-    def _find(self, key: str | None, kind: type, now: datetime):
-        item = self._items.get(key or "")
-        return item if isinstance(item, kind) and item.expires > now else None
+    def _open(self, cookie: str | None, kind: type, now: datetime):
+        saved = json.loads(self.box.open(cookie) or "{}") if cookie else {}
+        if saved.pop("kind", None) != kind.__name__ or saved.pop("until", 0) <= now.timestamp():
+            return None
+        return kind(**saved)
 
-    def google(self, state: str, now: datetime) -> GoogleAttempt | None:
-        """Each attempt can be answered once."""
-        with self._lock:
-            found = self._find(state, GoogleAttempt, now)
-            if found:
-                del self._items[state]
-            return found
+    def google(self, cookie: str | None, state: str, now: datetime) -> GoogleAttempt | None:
+        """The attempt this browser started, if Google's answer belongs to it."""
+        attempt = self._open(cookie, GoogleAttempt, now)
+        return attempt if attempt and secrets.compare_digest(attempt.state.encode(), state.encode()) else None
 
-    def waiting(self, token: str | None, now: datetime) -> Waiting | None:
-        with self._lock:
-            return self._find(token, Waiting, now)
-
-    def finish(self, token: str) -> bool:
-        with self._lock:
-            return self._items.pop(token, None) is not None
+    def waiting(self, cookie: str | None, now: datetime) -> Waiting | None:
+        return self._open(cookie, Waiting, now)

@@ -9,15 +9,17 @@ from cryptography.fernet import Fernet, InvalidToken
 
 
 class SecretBox:
-    """The key lives in its own file, so a copy of the database alone reveals none of them."""
+    """The key lives in its own file or in an environment variable, so a copy of the database alone reveals none of them."""
 
-    def __init__(self, key_file: Path):
-        self.key_file = Path(key_file)
+    def __init__(self, key_file: Path, key: str = ""):
+        self.key_file, self.key = Path(key_file), key
         self._cipher: Fernet | None = None
         self._lock = threading.Lock()
 
     def _fernet(self) -> Fernet:
         with self._lock:
+            if self._cipher is None and self.key:
+                self._cipher = Fernet(self.key.encode())
             if self._cipher is None:
                 try:
                     with os.fdopen(os.open(self.key_file, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "wb") as handle:

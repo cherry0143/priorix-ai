@@ -57,7 +57,7 @@ export function GmailCard() {
               {g.last_error && !g.syncing && <Notice>{g.last_error}</Notice>}
               <Body>
                 <div className="min-w-0"><p className="font-medium break-all">{g.address}</p>
-                  <p role="status" className="text-xs text-muted">{g.syncing ? g.total ? `Importing: ${g.done} of ${g.total} emails` : "Checking for new mail" : g.last_synced_at ? <>Last checked <Timestamp value={g.last_synced_at} />. New mail arrives every few minutes.</> : "Not imported yet"}</p></div>
+                  <p role="status" className="text-xs text-muted">{g.syncing ? g.total ? `Importing: ${g.done} of ${g.total} emails` : "Checking for new mail" : g.last_synced_at ? <>Last checked <Timestamp value={g.last_synced_at} />. New mail arrives every few minutes.</> : g.on_demand && !g.last_error ? "Importing your emails. Keep this page open." : "Not imported yet"}</p></div>
                 <div className="flex gap-2">{g.needs_reconnect ? <ConnectGmailButton label="Connect again" /> : <Button loading={g.syncing || sync.isPending} onClick={() => sync.mutate(undefined, { onError: (e) => toast.error(errorMessage(e)) })}>{!g.syncing && !sync.isPending && <RefreshCw />}Sync now</Button>}
                   <Button variant="ghost" onClick={() => setDisconnecting(true)}>Disconnect</Button></div>
               </Body>

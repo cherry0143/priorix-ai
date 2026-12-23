@@ -11,9 +11,16 @@ describe("dashboard", () => {
     const card = await screen.findByRole("link", { name: /Total emails/ });
     expect(card).toHaveTextContent(String(dashboard.total_emails));
     const count = dashboard.by_priority.find((p) => p.name === "CRITICAL")!.count;
-    expect(screen.getByRole("link", { name: /Critical unresolved/ })).toHaveTextContent(String(dashboard.critical_unresolved));
-    const due = screen.getByRole("link", { name: /Approaching deadlines/ }); expect(due).toHaveTextContent(`${dashboard.deadlines.overdue} overdue`); expect(due).toHaveAttribute("href", "/inbox?due=overdue");
+    expect(screen.getByRole("link", { name: /Urgent and not solved/ })).toHaveTextContent(String(dashboard.critical_unresolved));
+    const due = screen.getByRole("link", { name: /Deadlines coming up/ }); expect(due).toHaveTextContent(`${dashboard.deadlines.overdue} already late`); expect(due).toHaveAttribute("href", "/inbox?due=overdue");
     expect(screen.getByRole("link", { name: new RegExp(`^Critical: ${count} emails`) })).toBeInTheDocument();
+  });
+  it("tells newcomers where to start and keeps every section", async () => {
+    localStorage.clear(); stubBackend(); openApp("/"); expect(await screen.findByRole("link", { name: "Open the top email" })).toHaveAttribute("href", `/inbox/${(dashboard.top_priority_emails[0] as { id: number }).id}`);
+    for (const name of ["Do these first", "Emails per day", "How urgent are the emails?", "Emails for each department", "Also check"]) expect(screen.getByRole("heading", { name })).toBeInTheDocument();
+    for (const name of [/Tasks to do/, /Conversations still open/, /Need a person to check/, /Corrected by people/, /Duplicate emails/, /View all/]) expect(screen.getByRole("link", { name })).toBeInTheDocument();
+    const steps = screen.getByRole("region", { name: /three steps/ }); expect(within(steps).getAllByRole("listitem")).toHaveLength(3); await user.click(within(steps).getByRole("button", { name: "Hide the three steps" })); expect(steps).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "How it works" })); expect(screen.getByRole("region", { name: /three steps/ })).toBeInTheDocument();
   });
   it("shows a loading state", async () => { stubBackend(({ path }) => (path.endsWith("/dashboard") ? "pending" : undefined)); openApp("/"); expect(await screen.findByRole("status", { name: "Loading dashboard" })).toBeInTheDocument(); });
   it("offers an import when there are no emails", async () => {

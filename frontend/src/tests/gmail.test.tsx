@@ -35,6 +35,16 @@ describe("Gmail in settings", () => {
 });
 
 describe("Gmail elsewhere", () => {
+  it("asks for the next part until the import is done, on servers that stop between requests", async () => {
+    let step = 0; const fresh = { ...connected, on_demand: true, last_synced_at: null };
+    const calls = stubBackend(({ path }) => (path === GMAIL ? { body: fresh } : path === `${GMAIL}/sync` ? { body: (step += 1) < 3 ? { ...fresh, syncing: true, done: 32, total: 90 } : { ...fresh, last_synced_at: new Date().toISOString() } } : undefined));
+    openApp("/settings"); const asked = () => calls.filter((c) => c.path === `${GMAIL}/sync`).length;
+    await waitFor(() => expect(asked()).toBe(3)); expect(await screen.findByText(/Last checked/)).toBeInTheDocument(); await new Promise((done) => setTimeout(done, 100)); expect(asked()).toBe(3);
+  });
+  it("does not keep asking after a failure", async () => {
+    const calls = stubBackend(({ path }) => (path === GMAIL ? { body: { ...connected, on_demand: true, last_synced_at: null } } : path === `${GMAIL}/sync` ? { status: 500, body: { error: { code: "internal", message: "x" } } } : undefined));
+    openApp("/settings"); await waitFor(() => expect(calls.filter((c) => c.path === `${GMAIL}/sync`)).toHaveLength(1)); await new Promise((done) => setTimeout(done, 150)); expect(calls.filter((c) => c.path === `${GMAIL}/sync`)).toHaveLength(1);
+  });
   it("is offered on empty screens only until it is connected", async () => {
     const empty = { ...dashboard, total_emails: 0, by_priority: [], top_priority_emails: [] };
     stubBackend(({ path }) => (path.endsWith("/dashboard") ? { body: empty } : undefined)); openApp("/"); expect(await screen.findByRole("button", { name: "Connect Gmail" })).toBeInTheDocument();

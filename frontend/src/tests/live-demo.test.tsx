@@ -16,6 +16,11 @@ describe("public website", () => {
     const calls = site(); openApp("/login"); await user.click(await screen.findByRole("button", { name: "Continue with Google" })); const popup = await screen.findByRole("dialog"); expect(popup).toHaveTextContent("Gmail API has not been set up"); expect(calls.some((c) => c.path.includes("google"))).toBe(false);
     await user.click(within(popup).getByRole("button", { name: "Quick login" })); expect(await screen.findByRole("link", { name: /Total emails/ })).toBeInTheDocument();
   });
+  it("goes to Google once that is set up, and keeps quick login", async () => {
+    const calls = stubBackend(({ path }) => (path === SESSION ? { body: { ...shared(false).body, google: true } } : path.endsWith("/google/start") ? failure(503, "service_unavailable", "Google is busy") : undefined));
+    openApp("/login"); await user.click(await screen.findByRole("button", { name: "Continue with Google" })); await waitFor(() => expect(calls.some((c) => c.path.endsWith("/google/start"))).toBe(true));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument(); expect(screen.getByText(/Only invited Google accounts/)).toBeInTheDocument(); expect(screen.getByRole("button", { name: "Quick login" })).toBeInTheDocument();
+  });
   it("says so when quick login fails, and still refuses a wrong password", async () => {
     site(() => failure(503, "service_unavailable", "The emails have not been loaded yet")); openApp("/login"); await user.click(await screen.findByRole("button", { name: "Quick login" })); expect(await screen.findByRole("alert")).toHaveTextContent("not been loaded yet"); expect(screen.getByRole("button", { name: "Quick login" })).toBeEnabled();
     await user.clear(screen.getByLabelText("Email")); await user.type(screen.getByLabelText("Email"), "a@example.com"); await user.type(screen.getByLabelText("Password"), "wrong password{Enter}"); await waitFor(() => expect(screen.getAllByRole("alert").some((a) => a.textContent?.includes("not correct"))).toBe(true));

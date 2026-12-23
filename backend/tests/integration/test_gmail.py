@@ -136,10 +136,13 @@ def test_an_answer_is_accepted_once_and_only_from_the_same_user(settings, contai
     with TestClient(create_app(settings, container), cookies=cookie_for(container, "other@example.com", is_admin=False)) as other:
         assert connect(other, state) == "gmail_error=expired"
         assert status(other)["address"] is None
+    assert connect(client, "invented") == "gmail_error=expired"  # not the answer this browser waits for, which also ends the attempt
+    state = start(client)[1]["state"]
+    assert connect(client, state) == "gmail=connected"
     assert connect(client, state) == "gmail_error=expired"  # used up
-    assert connect(client, "invented") == "gmail_error=expired"
     client.cookies.clear()
-    assert connect(client, "x") == "gmail_error=signed_out"
+    signed_out = client.get("/api/v1/gmail/callback", params={"state": state, "code": "abc"}, follow_redirects=False)
+    assert signed_out.headers["location"] == "http://localhost:5173/login?error=expired"
 
 
 def test_refused_permission(client, google):

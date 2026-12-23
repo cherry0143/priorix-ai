@@ -249,8 +249,11 @@ def test_googles_answer_belongs_to_one_browser_and_works_once(owner, browser, go
     answer = {"state": state, "code": "attackers"}
     location = victim.get("/api/v1/gmail/callback", params=answer, follow_redirects=False).headers["location"]
     assert location.endswith("/login?error=expired") and me(victim)["user"] is None
+    changed = attacker.cookies["priorix_google"][:-6] + "AAAAA="
+    attacker.cookies.delete("priorix_google")  # or both would be sent
+    attacker.cookies.set("priorix_google", changed)
     location = attacker.get("/api/v1/gmail/callback", params=answer, follow_redirects=False).headers["location"]
-    assert "gmail_error" in location and me(attacker)["user"] is None  # used up
+    assert location.endswith("/login?error=expired") and me(attacker)["user"] is None  # a changed cookie is worthless
     error(browser().post(f"{A}/google/start", json={"link": True}), 401, "not_signed_in")
 
 

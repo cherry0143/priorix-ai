@@ -3,11 +3,12 @@ from __future__ import annotations
 
 import tempfile
 
-from sqlalchemy import Integer, insert, inspect, select, text
+from sqlalchemy import Integer, delete, insert, inspect, select, text
 
 from app.config import Settings
+from app.core.exceptions import UnavailableError
 from app.database import Base, build_engine, init_database
-from app.models import GUEST_EMAIL, SHARED_ACCOUNTS, User
+from app.models import GUEST_EMAIL, SHARED_ACCOUNTS, IngestionJob, SimulationState, User
 from app.services import accounts
 from app.services.csv_io import parse_upload
 
@@ -64,9 +65,23 @@ def load(settings: Settings, password: str | None = None, keep_hash: str | None 
     return len(created)
 
 
-def replace_online(settings: Settings, running) -> int:
-    """The same from inside the running server, which lends its loaded models and keeps the visitors' password."""
-    from app.container import Container
+def reset_guest(container) -> int:
+    """Return the shared account to its first state on the running server. Private accounts are not touched."""
+    from app.services.gmail_service import remove_emails
 
-    keep = check_target(running.engine)
-    return load(settings, keep_hash=keep, build=lambda local: Container(local, clock=running.clock, embeddings=running.embeddings, extractor=running.extractor))
+    settings = container.settings
+    with container.session_factory() as session:
+        guest = session.scalars(select(User).where(User.email.in_(SHARED_ACCOUNTS))).first()
+    if guest is None:
+        raise UnavailableError("The emails have not been loaded yet")
+    sources, _, _ = parse_upload((settings.data_dir / "demo" / "emails.csv").read_bytes(), settings)
+    with container.session_for(guest.id) as session:
+        remove_emails(session, only_gmail=False)
+        session.execute(delete(IngestionJob).where(IngestionJob.owner_id == guest.id))
+        session.execute(delete(SimulationState).where(SimulationState.owner_id == guest.id))
+        session.commit()
+        container.pipeline.index.rebuild(session)
+        created, _, failed = container.pipeline.ingest(session, sources)
+    if failed:
+        raise UnavailableError(f"{len(failed)} emails could not be stored")
+    return len(created)

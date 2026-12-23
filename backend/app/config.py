@@ -59,6 +59,8 @@ class Settings(BaseSettings):
 
     # A public demo: nobody can create an account or connect Google, not even the first visitor.
     demo_only: bool = False
+    # In a public demo: people may sign in with Google and then get a private account of their own.
+    google_accounts: bool = False
     # Vercel sends CRON_SECRET with its scheduled requests.
     cron_secret: str = Field("", validation_alias=AliasChoices("PRIORIX_CRON_SECRET", "CRON_SECRET"))
     # From the Google Cloud console. Gmail can be connected only when both are set.
@@ -68,6 +70,8 @@ class Settings(BaseSettings):
     google_redirect_uri: str = "http://localhost:8000/api/v1/gmail/callback"
     # Where the browser returns to afterwards.
     frontend_url: str = "http://localhost:5173"
+    # On hosts without a lasting disk the key comes from here instead of the file.
+    token_key: str = ""
     token_key_file: Path = BACKEND_ROOT / "gmail-token.key"
     gmail_first_days: int = Field(30, ge=1, le=365)
     gmail_first_messages: int = Field(500, ge=1, le=5000)

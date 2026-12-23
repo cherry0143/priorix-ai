@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import secrets
 from datetime import timedelta
 from typing import Annotated
 from urllib.parse import urlencode
@@ -34,7 +33,8 @@ def _signup_open(container: Container, session: Session) -> bool:
 
 
 def _answer(container: Container, session: Session, user: User | None = None, second_step: bool = False) -> dict:
-    return {"user": user, "second_step": second_step, "signup_open": _signup_open(container, session), "google": container.gmail.client is not None, "demo": container.settings.demo_only}
+    shared = container.settings.demo_only and (user is None or user.email in SHARED_ACCOUNTS)
+    return {"user": user, "second_step": second_step, "signup_open": _signup_open(container, session), "google": container.gmail.client is not None, "demo": shared}
 
 
 def _set_cookie(request: Request, response: Response, name: str, value: str, lifetime: timedelta) -> None:
@@ -63,7 +63,7 @@ def _first_step_done(container: Container, session: Session, user: User, request
         _start(container, session, user, request, response, method)
         return True
     now = container.clock.real_now()
-    _set_cookie(request, response, PENDING_COOKIE, container.sign_in_flow.add(Waiting(user.id, method, now + LIFETIME), now), LIFETIME)
+    _set_cookie(request, response, PENDING_COOKIE, container.sign_in_flow.seal(Waiting(user.id, method), now), LIFETIME)
     return False
 
 
@@ -113,8 +113,6 @@ def second_step(body: CodeRequest, container: ContainerDep, session: PublicSessi
         plain = code.replace(" ", "")
         if not (second_factor.check_app_code(user, plain, container.secrets, now) or second_factor.use_recovery_code(session, user, code)):
             raise InvalidCredentialsError("That code is not correct, or was already used")
-        if not container.sign_in_flow.finish(pending):
-            raise NotSignedInError("That took too long. Sign in again.")
         container.login_guard.succeeded(guard)
         _start(container, session, user, request, response, waiting.method)
         return _answer(container, session, user)
@@ -139,15 +137,18 @@ def google_start(body: GoogleStart, container: ContainerDep, user: OptionalUserD
         raise NotSignedInError("Sign in to continue")
     if body.link and user.email in SHARED_ACCOUNTS:
         raise ForbiddenError("This shared account cannot be changed")
-    now, verifier = container.clock.real_now(), secrets.token_urlsafe(64)
-    state = container.sign_in_flow.add(GoogleAttempt(verifier, user.id if body.link else None, now + LIFETIME), now)
-    _set_cookie(request, response, GOOGLE_COOKIE, state, LIFETIME)
-    return {"url": container.gmail.client.sign_in_url(state, verifier)}
+    attempt = GoogleAttempt.new("link" if body.link else "sign_in", user.id if body.link else None)
+    remember_attempt(container, request, response, attempt)
+    return {"url": container.gmail.client.sign_in_url(attempt.state, attempt.verifier)}
 
 
-def google_answer(container: Container, attempt: GoogleAttempt, user: User | None, state: str, code: str, request: Request) -> Response:
+def remember_attempt(container: Container, request: Request, response: Response, attempt: GoogleAttempt) -> None:
+    _set_cookie(request, response, GOOGLE_COOKIE, container.sign_in_flow.seal(attempt, container.clock.real_now()), LIFETIME)
+
+
+def google_answer(container: Container, attempt: GoogleAttempt, user: User | None, code: str, request: Request) -> Response:
     """Called by the shared Google callback. Always returns the browser to the app."""
-    page = "/login" if attempt.link_user_id is None else "/account"
+    page = "/account" if attempt.purpose == "link" else "/login"
     home = container.settings.frontend_url.rstrip("/")
     response = RedirectResponse(f"{home}{page}?{urlencode({'error': 'failed'})}", status_code=303)
 
@@ -156,8 +157,6 @@ def google_answer(container: Container, attempt: GoogleAttempt, user: User | Non
         return response
 
     _clear_cookie(response, GOOGLE_COOKIE)
-    if not secrets.compare_digest(request.cookies.get(GOOGLE_COOKIE, "").encode(), state.encode()):
-        return go(page, error="expired")
     if not code:
         return go(page, error="no_permission")
     try:
@@ -169,8 +168,8 @@ def google_answer(container: Container, attempt: GoogleAttempt, user: User | Non
         return go(page, error="failed")
     with container.pipeline.write_lock, container.session_factory() as session:
         owner = session.scalars(select(User).where(User.google_sub == person["sub"])).first()
-        if attempt.link_user_id is not None:
-            account = session.get(User, attempt.link_user_id)
+        if attempt.purpose == "link":
+            account = session.get(User, attempt.user_id)
             if user is None or account is None or user.id != account.id:
                 return go("/login", error="expired")
             if (owner and owner.id != account.id) or not same_mailbox(email, account.email):
@@ -181,9 +180,11 @@ def google_answer(container: Container, attempt: GoogleAttempt, user: User | Non
         if owner is None:
             owner = accounts.find_user(session, email)
             if owner is None:
-                if not _signup_open(container, session):
+                settings = container.settings
+                if not (_signup_open(container, session) or settings.demo_only and settings.google_accounts):
                     return go(page, error="signup_closed")
-                owner = accounts.create_user(session, email, None, container.clock.real_now(), is_admin=not accounts.has_admin(session))
+                first = not settings.demo_only and not accounts.has_admin(session)  # nobody is administrator of the public website
+                owner = accounts.create_user(session, email, None, container.clock.real_now(), is_admin=first)
             else:
                 # Google speaks for its own mailboxes and those of its business customers. And an unconfirmed
                 # account may have been made by someone else with this address, so its password must come first.

@@ -132,6 +132,8 @@ Stop the running server before starting a newer one. To go back, stop the server
 
 ## Online demo database (Neon)
 
+**Google sign-in on the public website.** Each person who signs in with Google gets a private account beside the shared guest account; nobody can sign up with a password and nobody is administrator. It switches on when `PRIORIX_GOOGLE_CLIENT_ID`, `PRIORIX_GOOGLE_CLIENT_SECRET` and `PRIORIX_TOKEN_KEY` are all set, which `scripts/send_google_to_vercel.sh` does. The website's callback address (`/api/v1/gmail/callback`) must also be listed in the Google client. Imports run in short steps while the page is open. The nightly reset renews only the guest account.
+
 SQLite stays the default on your own computer. Any Postgres works as well: set `PRIORIX_DATABASE_URL=postgresql://...`.
 
 For a public demo with the 300 fictional emails:

@@ -31,8 +31,8 @@ class Container:
         self.started = False
         self.clock = clock or Clock()
         self.login_guard = LoginGuard()
-        self.sign_in_flow = SignInFlow()
-        self.secrets = SecretBox(settings.token_key_file)
+        self.secrets = SecretBox(settings.token_key_file, settings.token_key)
+        self.sign_in_flow = SignInFlow(self.secrets)
         self.engine = build_engine(settings.database_url)
         self.session_factory = build_session_factory(self.engine)
         self.registry = ModelRegistry(settings.artifacts_dir)

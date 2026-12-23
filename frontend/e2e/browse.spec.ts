@@ -3,7 +3,7 @@ import { API, expect, test } from "./helpers";
 test("dashboard numbers equal the backend's and lead to filtered views", async ({ page, request }) => {
   const data = await (await request.get(`${API}/dashboard`)).json();
   await page.goto("/"); await expect(page.getByRole("link", { name: /Total emails/ })).toContainText(String(data.total_emails));
-  await page.getByRole("link", { name: /^Critical unresolved/ }).click();
+  await page.getByRole("link", { name: /^Urgent and not solved/ }).click();
   await expect(page).toHaveURL(/priority=CRITICAL&case=open/); await expect(page.getByText(`${data.critical_unresolved} emails match the current filters`)).toBeVisible();
 });
 test("inbox pages, searches, filters and keeps its state when returning", async ({ page }) => {
@@ -17,7 +17,7 @@ test("inbox pages, searches, filters and keeps its state when returning", async 
 });
 test("overdue emails and tasks match the backend's counts", async ({ page, request }) => {
   const { deadlines } = await (await request.get(`${API}/dashboard`)).json(); expect(deadlines.overdue).toBeGreaterThan(0);
-  await page.goto("/"); await page.getByRole("link", { name: /^Approaching deadlines/ }).click(); await expect(page.getByText(`${deadlines.overdue} emails match the current filters`)).toBeVisible();
+  await page.goto("/"); await page.getByRole("link", { name: /^Deadlines coming up/ }).click(); await expect(page.getByText(`${deadlines.overdue} emails match the current filters`)).toBeVisible();
   for (const row of await page.locator("tbody tr").all()) await expect(row).toContainText("overdue");
   const tasks = await (await request.get(`${API}/workflows?deadline_status=overdue&search=GST`)).json();
   await page.goto("/workflows?due=overdue"); await page.getByRole("searchbox", { name: "Search tasks" }).fill("GST"); await expect(page).toHaveURL(/q=GST/); await expect(page.locator("tbody tr")).toHaveCount(tasks.total);

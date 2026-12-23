@@ -36,7 +36,5 @@ def reset(container: ContainerDep, authorization: Annotated[str, Header()] = "")
     if not container.settings.demo_only or len(expected) < 16 or not secrets.compare_digest(authorization.encode(), f"Bearer {expected}".encode()):
         raise ForbiddenError("Only the schedule can do this")
     with container.pipeline.write_lock:
-        count = demo_data.replace_online(container.settings, container)
-        with container.session_factory() as session:
-            container.pipeline.index.rebuild(session)
+        count = demo_data.reset_guest(container)
     return {"emails": count}
